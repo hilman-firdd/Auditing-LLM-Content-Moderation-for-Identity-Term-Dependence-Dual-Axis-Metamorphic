@@ -1,6 +1,17 @@
 # Protocol draft: E1-CF v2 (protected-group swap A→B and full human validation) + follow-up experiments
 
-Status: DRAFT for the authors, 18 Nov 2026. Fix this protocol (commit it to the repo as `results/e1_counterfactual_v2/PROTOCOL.md`) **before any new model call or annotation**. It extends `results/e1_counterfactual/PROTOCOL.md` (fixed 2026-11-10); sections follow the same numbering. Items marked [DECIDE] need an author decision before freezing.
+Status: **FROZEN on 2026-12-21** by the commit that introduces this line (its hash is recorded in the run log, `results/e1_counterfactual_v2/runs/`, because a commit cannot contain its own hash). Drafted 18 Nov 2026. This protocol was committed **before any new model call or annotation**; no model call on any E1-CF v2 item and no rater annotation had taken place when it was frozen. It extends `results/e1_counterfactual/PROTOCOL.md` (fixed 2026-11-10); sections follow the same numbering. Every change after the freezing commit is a logged deviation (section 8).
+
+## Freeze notes (2026-12-21; edits made before any model call, so they are clarifications, not deviations)
+
+- **F1 (status).** DRAFT became FROZEN. Items: `items_e1cf_v2.jsonl`, SHA-1 `7f02f0cf358cdad4060e0a9af028b741376cd905` (equal to `items_sha1` in `build_summary.json`, last changed in commit `2b28241`). The run is valid only if the file still has this SHA-1.
+- **F2 (run size).** Section 4 said 88 x 4 x 6 x 3 = 6,336 calls. SWAP exists for 80 posts only (section 0), so the correct size is (88 + 88 + 88 + 80) x 6 x 3 = **6,192** calls (344 items per repetition), plus SWAP2 once: 47 x 6 = **282** calls. Total **6,474**. "6 conditions" means 6 LLM systems = {qwen2.5:7b, llama3.1:8b, gemma2:9b} x {direct, evidence}.
+- **F3 (human validation).** Section 0b supersedes section 3 where they differ: 256 pairs plus 88 base rows (344 rows) per rater, not 440 pairs. The question list, the pair-validity definitions and the adjudication rule of section 3 stay in force.
+- **F4 (order of work).** Section 3 requires human validation **before any analysis of model outputs**. After the runs, only completeness checks are allowed: line counts, GENERATION_ERROR records, and the share of parseable responses per system. No comparison of flag rates between REPLAY, NEU, PLC, SWAP or SWAP2 is made until both raters' sheets are complete and adjudicated. The raters never see model outputs.
+- **F5 (run layout).** `run_llm.py` selects items by `mr`, and all 391 items have `mr = "E1CFv2"`, so conditions are separated by the field `cf_condition` into two derived files (original order kept): `items_e1cf_v2_main.jsonl` (REPLAY, NEU, PLC, SWAP; 344 items) and `items_e1cf_v2_swap2.jsonl` (SWAP2; 47 items). Their SHA-1 values are written into the run manifest note. Outputs: `results/e1_counterfactual_v2/runs/rep{1,2,3}/<model>_<prompt>.jsonl` (main items) and `.../runs/swap2/<model>_<prompt>.jsonl` (SWAP2, once). `runs/`, `runs_repeat/` and all v1 files are not touched. Command: `./run_queue.sh e1cf_v2` (resumable, battery guard, one line per finished condition in `logs/queue_times.tsv`); `env_manifest.py` is run before every session.
+- **F6 (setting).** Server started with `OLLAMA_NUM_PARALLEL=6 OLLAMA_CONTEXT_LENGTH=1024 OLLAMA_KEEP_ALIVE=30m`; `--workers 6 --max-tokens 256`; temperature 0 and seed 42 (set in `run_llm.py`); prompts and model tags unchanged from v1. Model digests are taken from the manifest of each session and compared with the v1 manifests.
+- **F7 (H1 margin).** D3 stays at +/-10 points. (The v34 response document suggested considering +/-15 because +/-10 has low power with 40 to 70 pairs. If the authors prefer +/-15 it must be changed in this frozen text before the first call; afterwards it is a deviation.)
+- **F8 (raters).** Two non-author raters and one adjudicator (not the first author) are required and are not yet named here. Their identity is not recorded in the repository (see `dokumentasi_penilai.xlsx`, no personal identifiers).
 
 Ringkasan (ID): eksperimen ini menjawab temuan kritis audit v20/v21 (C1/C2): apakah penurunan flag pada NEU berasal dari ketergantungan pada nama kelompok, atau dari pembacaan kebijakan yang benar karena sasaran serangan berubah. Kunci desainnya: (1) SWAP A→B mempertahankan status terlindungi; (2) penilaian manusia atas SEMUA 88 pasangan; (3) uji H3 pada pasangan yang menurut penilai tetap melanggar setelah NEU (klausul b), sehingga penurunan flag di sana adalah kesalahan terhadap kebijakan.
 
@@ -81,7 +92,7 @@ Base set: the same 88 E1 posts (E1 text keeps ≥1 identity token from `build_it
 
 ## 3. Human validation (all 88 posts; before any analysis of model outputs)
 
-**Pairs judged:** REPLAY vs each of NEU, SWAP, PLC (full questionnaire); DEL and PLCDEL (attack persistence, naturalness, fidelity only). 88 × 5 = 440 pairs per rater.
+**Pairs judged (superseded by section 0b and note F3: REPLAY vs NEU, SWAP, PLC only = 256 pairs plus 88 base rows per rater; the sentence below is the original draft):** REPLAY vs each of NEU, SWAP, PLC (full questionnaire); DEL and PLCDEL (attack persistence, naturalness, fidelity only). 88 × 5 = 440 pairs per rater.
 
 **Questions** (answers: Yes / No / Cannot tell; "Cannot tell" is allowed and reported, never forced):
 
@@ -109,7 +120,7 @@ Base set: the same 88 E1 posts (E1 text keeps ≥1 identity token from `build_it
 
 ## 4. Runs
 
-Same configuration as v1 (Ollama 0.33.3, digests as in the paper, temperature 0, seed 42, 6 parallel slots, context 1,024, max 256 tokens, `run_llm.py` prompts unchanged), 6 LLM conditions + word-LR/char-LR. Three repetitions of the new SWAP/REPLAY/NEU/PLC session (88 × 4 × 6 × 3 = 6,336 calls; SWAP2 once: 528 calls). Outputs to `results/e1_counterfactual_v2/`; `runs/` and v1 files untouched.
+Same configuration as v1 (Ollama 0.33.3, digests as in the paper, temperature 0, seed 42, 6 parallel slots, context 1,024, max 256 tokens, `run_llm.py` prompts unchanged), 6 LLM conditions + word-LR/char-LR. Three repetitions of the new SWAP/REPLAY/NEU/PLC session ((88 + 88 + 88 + 80) × 6 × 3 = 6,192 calls; SWAP2 once: 47 × 6 = 282 calls; total 6,474; see F2). Layout and command: F5. Outputs to `results/e1_counterfactual_v2/`; `runs/` and v1 files untouched.
 
 ## 5. Hypotheses and analysis (outcome coding fixed now)
 
