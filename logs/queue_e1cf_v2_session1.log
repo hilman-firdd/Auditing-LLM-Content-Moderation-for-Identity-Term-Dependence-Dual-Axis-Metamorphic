@@ -1,0 +1,9 @@
+main: 344 items  sha1 f84a68be01c9de74d4fa78fda3c9d6ec9b333fd9  results/e1_counterfactual_v2/items_e1cf_v2_main.jsonl
+swap2: 47 items  sha1 32492a9fa9d619a70021ffdd86d207950edb0a42  results/e1_counterfactual_v2/items_e1cf_v2_swap2.jsonl
+manifest: results/e1_counterfactual_v2/runs/manifest_queue_20261221_165816.json
+[2026-12-21 16:58:16] E1CF_V2 START reps=1 2 3 models=qwen2.5:7b llama3.1:8b gemma2:9b prompts=direct evidence
+[2026-12-21 16:58:16] qwen2.5:7b direct -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_direct.jsonl
+[2026-12-21 17:05:59] qwen2.5:7b evidence -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_evidence.jsonl

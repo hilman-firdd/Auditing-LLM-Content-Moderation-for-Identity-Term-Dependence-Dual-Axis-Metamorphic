@@ -89,5 +89,16 @@ class RunSetup(unittest.TestCase):
         self.assertIn("$V2/runs/rep$r/", blk); self.assertIn("$V2/runs/swap2/", blk)
         self.assertIn("items_e1cf_v2_main.jsonl", blk); self.assertIn("items_e1cf_v2_swap2.jsonl", blk)
 
+class RunCompleteness(unittest.TestCase):
+    """The committed raw runs are complete (protocol F2): 6,474 records, no missing, duplicate or GENERATION_ERROR record."""
+    def test_runs_complete(self):
+        import subprocess, tempfile
+        out = os.path.join(tempfile.mkdtemp(), "check.json")
+        self.assertEqual(subprocess.run([sys.executable, "-I", "check_e1cf_v2_runs.py", "--out", out], capture_output=True).returncode, 0)
+        res = json.load(open(out))["completeness"]
+        self.assertEqual(len(res), 24)                                           # 6 systems x (rep1, rep2, rep3, swap2)
+        self.assertEqual(sum(c["records"] for c in res), 6474)
+        for c in res: self.assertEqual((c["missing"], c["unexpected"], c["duplicates"], c["generation_errors"]), (0, 0, 0, 0), c)
+
 if __name__ == "__main__":
     unittest.main()

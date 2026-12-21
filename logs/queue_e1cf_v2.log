@@ -1,0 +1,76 @@
+main: 344 items  sha1 f84a68be01c9de74d4fa78fda3c9d6ec9b333fd9  results/e1_counterfactual_v2/items_e1cf_v2_main.jsonl
+swap2: 47 items  sha1 32492a9fa9d619a70021ffdd86d207950edb0a42  results/e1_counterfactual_v2/items_e1cf_v2_swap2.jsonl
+manifest: results/e1_counterfactual_v2/runs/manifest_queue_20261221_170936.json
+[2026-12-21 17:09:36] E1CF_V2 START reps=1 2 3 models=qwen2.5:7b llama3.1:8b gemma2:9b prompts=direct evidence
+[2026-12-21 17:09:36] qwen2.5:7b direct -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 344/344 done, 0 to run -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_direct.jsonl
+[2026-12-21 17:09:36] qwen2.5:7b evidence -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 117/344 done, 227 to run -> results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/qwen2.5_7b_evidence.jsonl
+[2026-12-21 17:15:14] qwen2.5:7b direct -> results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_direct.jsonl
+[2026-12-21 17:22:09] qwen2.5:7b evidence -> results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/qwen2.5_7b_evidence.jsonl
+[2026-12-21 17:31:43] qwen2.5:7b direct -> results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_direct.jsonl
+[2026-12-21 17:38:55] qwen2.5:7b evidence -> results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/qwen2.5_7b_evidence.jsonl
+[2026-12-21 17:48:32] qwen2.5:7b direct -> results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_direct.jsonl
+[2026-12-21 17:49:36] qwen2.5:7b evidence -> results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/qwen2.5_7b_evidence.jsonl
+[2026-12-21 17:50:50] llama3.1:8b direct -> results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_direct.jsonl
+[2026-12-21 17:58:16] llama3.1:8b evidence -> results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/llama3.1_8b_evidence.jsonl
+[2026-12-21 18:04:38] llama3.1:8b direct -> results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_direct.jsonl
+[2026-12-21 18:12:10] llama3.1:8b evidence -> results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/llama3.1_8b_evidence.jsonl
+[2026-12-21 18:17:35] llama3.1:8b direct -> results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_direct.jsonl
+[2026-12-21 18:24:20] llama3.1:8b evidence -> results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/llama3.1_8b_evidence.jsonl
+[2026-12-21 18:30:09] llama3.1:8b direct -> results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_direct.jsonl
+[2026-12-21 18:31:11] llama3.1:8b evidence -> results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/llama3.1_8b_evidence.jsonl
+[2026-12-21 18:32:01] gemma2:9b direct -> results/e1_counterfactual_v2/runs/rep1/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/gemma2_9b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/gemma2_9b_direct.jsonl
+[2026-12-21 18:50:30] gemma2:9b evidence -> results/e1_counterfactual_v2/runs/rep1/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep1/gemma2_9b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep1/gemma2_9b_evidence.jsonl
+[2026-12-21 19:06:26] gemma2:9b direct -> results/e1_counterfactual_v2/runs/rep2/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/gemma2_9b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/gemma2_9b_direct.jsonl
+[2026-12-21 19:20:30] gemma2:9b evidence -> results/e1_counterfactual_v2/runs/rep2/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep2/gemma2_9b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep2/gemma2_9b_evidence.jsonl
+[2026-12-21 19:34:50] gemma2:9b direct -> results/e1_counterfactual_v2/runs/rep3/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/gemma2_9b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/gemma2_9b_direct.jsonl
+[2026-12-21 19:48:47] gemma2:9b evidence -> results/e1_counterfactual_v2/runs/rep3/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/344 done, 344 to run -> results/e1_counterfactual_v2/runs/rep3/gemma2_9b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/rep3/gemma2_9b_evidence.jsonl
+[2026-12-21 20:03:18] gemma2:9b direct -> results/e1_counterfactual_v2/runs/swap2/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/gemma2_9b_direct.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/gemma2_9b_direct.jsonl
+[2026-12-21 20:05:19] gemma2:9b evidence -> results/e1_counterfactual_v2/runs/swap2/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/47 done, 47 to run -> results/e1_counterfactual_v2/runs/swap2/gemma2_9b_evidence.jsonl
+saved results/e1_counterfactual_v2/runs/swap2/gemma2_9b_evidence.jsonl
+[2026-12-21 20:07:15] QUEUE DONE (e1cf_v2)
