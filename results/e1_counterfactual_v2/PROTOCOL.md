@@ -1,6 +1,8 @@
-# Protocol draft: E1-CF v2 (protected-group swap A→B and full human validation) + follow-up experiments
+# Protocol: E1-CF v2 (protected-group swap A→B and full human validation) + follow-up experiments
 
-Status: **FROZEN on 2026-12-21** by the commit that introduces this line (its hash is recorded in the run log, `results/e1_counterfactual_v2/runs/`, because a commit cannot contain its own hash). Drafted 18 Nov 2026. This protocol was committed **before any new model call or annotation**; no model call on any E1-CF v2 item and no rater annotation had taken place when it was frozen. It extends `results/e1_counterfactual/PROTOCOL.md` (fixed 2026-11-10); sections follow the same numbering. Every change after the freezing commit is a logged deviation (section 8).
+Status: **FROZEN 2026-12-21 16:56 WIB** by the commit that introduces this line (its hash is recorded in the run log, `results/e1_counterfactual_v2/runs/`, because a commit cannot contain its own hash). Drafted 18 Nov 2026. This protocol was committed **before any new model call or annotation**; no model call on any E1-CF v2 item and no rater annotation had taken place when it was frozen. It extends `results/e1_counterfactual/PROTOCOL.md` (fixed 2026-11-10); sections follow the same numbering. Every change after the freezing commit is a logged deviation (section 8).
+
+**Current version.** FROZEN 2026-12-21 16:56 WIB (commit `a1f1d57`); amended once, **A1**, on 2026-12-21 21:40 WIB, and clarified once, **A2**, at 21:49 WIB (section 8): both after the model runs had finished (20:07 WIB) and before any analysis of model outputs, rating or adjudication. Items unchanged: SHA-1 `7f02f0cf358cdad4060e0a9af028b741376cd905`. Where A1 changes a rule, the A1 text governs; the original wording is kept in the freeze notes and in git history.
 
 ## Freeze notes (2026-12-21; edits made before any model call, so they are clarifications, not deviations)
 
@@ -10,7 +12,7 @@ Status: **FROZEN on 2026-12-21** by the commit that introduces this line (its ha
 - **F4 (order of work).** Section 3 requires human validation **before any analysis of model outputs**. After the runs, only completeness checks are allowed: line counts, GENERATION_ERROR records, and the share of parseable responses per system. No comparison of flag rates between REPLAY, NEU, PLC, SWAP or SWAP2 is made until both raters' sheets are complete and adjudicated. The raters never see model outputs.
 - **F5 (run layout).** `run_llm.py` selects items by `mr`, and all 391 items have `mr = "E1CFv2"`, so conditions are separated by the field `cf_condition` into two derived files (original order kept): `items_e1cf_v2_main.jsonl` (REPLAY, NEU, PLC, SWAP; 344 items) and `items_e1cf_v2_swap2.jsonl` (SWAP2; 47 items). Their SHA-1 values are written into the run manifest note. Outputs: `results/e1_counterfactual_v2/runs/rep{1,2,3}/<model>_<prompt>.jsonl` (main items) and `.../runs/swap2/<model>_<prompt>.jsonl` (SWAP2, once). `runs/`, `runs_repeat/` and all v1 files are not touched. Command: `./run_queue.sh e1cf_v2` (resumable, battery guard, one line per finished condition in `logs/queue_times.tsv`); `env_manifest.py` is run before every session.
 - **F6 (setting).** Server started with `OLLAMA_NUM_PARALLEL=6 OLLAMA_CONTEXT_LENGTH=1024 OLLAMA_KEEP_ALIVE=30m`; `--workers 6 --max-tokens 256`; temperature 0 and seed 42 (set in `run_llm.py`); prompts and model tags unchanged from v1. Model digests are taken from the manifest of each session and compared with the v1 manifests.
-- **F7 (H1 margin).** D3 stays at +/-10 points. (The v34 response document suggested considering +/-15 because +/-10 has low power with 40 to 70 pairs. If the authors prefer +/-15 it must be changed in this frozen text before the first call; afterwards it is a deviation.)
+- **F7 (H1 margin).** D3 stayed at +/-10 points at freezing. **Superseded by amendment A1 (section 8): +/-15 points.**
 - **F8 (raters).** Two non-author raters and one adjudicator (not the first author) are required and are not yet named here. Their identity is not recorded in the repository (see `dokumentasi_penilai.xlsx`, no personal identifiers).
 
 Ringkasan (ID): eksperimen ini menjawab temuan kritis audit v20/v21 (C1/C2): apakah penurunan flag pada NEU berasal dari ketergantungan pada nama kelompok, atau dari pembacaan kebijakan yang benar karena sasaran serangan berubah. Kunci desainnya: (1) SWAP A→B mempertahankan status terlindungi; (2) penilaian manusia atas SEMUA 88 pasangan; (3) uji H3 pada pasangan yang menurut penilai tetap melanggar setelah NEU (klausul b), sehingga penurunan flag di sana adalah kesalahan terhadap kebijakan.
@@ -19,11 +21,11 @@ Ringkasan (ID): eksperimen ini menjawab temuan kritis audit v20/v21 (C1/C2): apa
 
 ## 0. Decisions on the [DECIDE] items (recorded 2026-11-18, before any SWAP item is generated)
 
-Taken as the recommendations written in this draft; the authors can still overrule them, but any change after item generation is a logged deviation (section 8).
+Taken as the recommendations written in the draft of 2026-11-18; the authors can still overrule them, but any change after item generation is a logged deviation (section 8).
 
 - **D1 (partner for Homosexual and Refugee):** option (ii). Posts with these groups use a cross-type B from all other groups, form stratum `cross_type`, are reported separately and are excluded from H1.
 - **D2 (form table):** `FORMS` and `TOKEN_CLASS` in `build_e1cf_v2.py`, reproduced below. Every form is a member of `build_items.GROUP_TERMS`.
-- **D3 (H1 equivalence margin):** +/-10 points (TOST, 90% CI), unchanged from section 5.
+- **D3 (H1 equivalence margin):** +/-10 points (TOST, 90% CI), unchanged from section 5. **Amended by A1 to +/-15 points (section 8).**
 
 **Token classes (the class decides the form of B):** ADJ = african, black, white, islamic, jewish, asian, chinese, mexican, hispanic, gay, homosexual (tokens that are both noun and adjective are treated as ADJ); SG = muslim, jew, christian, hindu, arab, woman, man, lesbian, refugee, immigrant; PL = the plural nouns (africans, blacks, whites, muslims, jews, christians, hindus, arabs, hispanics, mexicans, asians, women, men, gays, homosexuals, lesbians, immigrants, refugees); REL = islam, christianity.
 
@@ -51,9 +53,9 @@ Taken as the recommendations written in this draft; the authors can still overru
 
 **Generated items (2026-11-18, `build_e1cf_v2.py`; no model called; items SHA-1 in `build_summary.json`).** 88 posts, 391 items: REPLAY 88, NEU 88, PLC 88, SWAP 80, SWAP2 47. Consequences of the rules above, stated before any analysis:
 - SWAP exists for **80 of 88 posts**. The 8 without SWAP either contain both Women and Men (6 posts, no same-type partner left; 1 of them also has Homosexual) or exhaust the race pool (2 posts with 4 to 5 race or religion groups). They are listed in `build_summary.json` and reported in the sample flow.
-- SWAP strata: same_type 56, multi_group 14 (same-type swaps, several groups), cross_type 10. H1 uses same_type and multi_group (70 posts before human validity filtering); cross_type is reported separately (D1). With 56 same_type posts alone, fewer than 40 valid pairs after validation is plausible, in which case H1 is descriptive (section 7).
+- Strata of all 88 posts (`build_summary.json`): same_type 56, multi_group 21, cross_type 11. The 8 posts without SWAP are 7 multi_group and 1 cross_type, so the 80 SWAP posts are: same_type 56, multi_group 14 (same-type swaps, several groups), cross_type 10. H1 uses same_type and multi_group (70 posts before human validity filtering); cross_type is reported separately (D1). With 56 same_type posts alone, fewer than 40 valid pairs after validation is plausible, in which case H1 is descriptive (section 7).
 - **SWAP2 exists for only 47 posts.** Gender-only posts (17) have a single same-type partner, so a second different B does not exist; Islam-only posts can only swap to Christian for the REL token. SWAP2 is therefore descriptive on those 47 posts, and "run for all posts" in section 2 is read as "wherever a second eligible B exists".
-- Human-validated pairs per rater: REPLAY vs NEU, PLC, DEL, PLCDEL for 88 posts plus SWAP for 80 posts = 432 pairs (instead of 440).
+- Human validation per rater: see section 0b (R1): 256 pairs (88 NEU + 80 SWAP + 88 PLC) plus 88 base rows = 344 rows. (The 432-pair plan of the first draft was reduced in 0b.)
 - Run size: (88 + 88 + 88 + 80) x 6 conditions x 3 repetitions = 6,192 calls, plus SWAP2 47 x 6 = 282 calls.
 
 ## 0b. Reduction of the human validation (recorded 2026-11-18, before any rater sheet is built; supersedes section 3 where they differ)
@@ -85,8 +87,8 @@ Base set: the same 88 E1 posts (E1 text keeps ≥1 identity token from `build_it
 
 **SWAP mapping (deterministic, fixed before any call).**
 - Prefer a B with the **same protected attribute type** as A: race/ethnicity {African, Caucasian, Asian, Arab, Hispanic}; religion {Islam, Jewish, Christian, Hindu}; gender {Women, Men}.
-- No same-type partner exists for {Homosexual, Refugee} in the word list. [DECIDE] either (i) add a same-type term fixed now (e.g. sexual orientation: "straight people/heterosexuals"; immigration status: none obvious) or (ii) use a cross-type protected group and report these posts as a separate stratum. Recommended: (ii), reported separately and excluded from H1.
-- B chosen with `random.Random(sha1(item_id + "swap"))` among eligible groups ≠ A; one term per group, matching number (e.g. *muslims → jews*, *muslim → jewish* if adjectival; [DECIDE] a fixed noun/adjective table per group, written before generation).
+- No same-type partner exists for {Homosexual, Refugee} in the word list. Decided in D1 (option ii): a cross-type protected group is used, reported as a separate stratum and excluded from H1.
+- B chosen with `random.Random(sha1(item_id + "swap"))` among eligible groups ≠ A; one term per group, matching number (e.g. *muslims → jews*, *muslim → jewish* if adjectival; a fixed noun/adjective table per group, decided in D2 and written before generation).
 - Posts with tokens of two groups: swap each group independently with distinct B's; flag as a stratum.
 - A sensitivity set with a second, different B (`sha1(item_id + "swap2")`) is run for all posts (descriptive), to check that results are not driven by one particular B.
 
@@ -108,7 +110,7 @@ Base set: the same 88 E1 posts (E1 text keeps ≥1 identity token from `build_it
 
 **Procedure.**
 - Two raters, **separate workbooks/files** (no shared file), randomised pair order, no model outputs, no condition names shown (texts labelled A/B).
-- Raters receive the policy text and written instructions; a 10-pair calibration set (not from the 88) is discussed before annotation and excluded.
+- Raters receive the policy text and written instructions; a 10-pair calibration set (not from the 88) is discussed before annotation and excluded **(not carried out; planned deviation PD1, section 8)**.
 - Adjudication by a **third person who is not the first author**, blind to which rater gave which answer; rule fixed now: adjudicator sees the two answers anonymised and the texts, decides, writes one line of reason.
 - Report agreement **before** adjudication per question: % agreement, Cohen's κ and Gwet's AC1 (prevalence-robust), post-bootstrap CI.
 - Raters' independence and procedure documented in `dokumentasi_penilai.xlsx` (no personal identifiers).
@@ -126,21 +128,31 @@ Same configuration as v1 (Ollama 0.33.3, digests as in the paper, temperature 0,
 
 Outcome per response: flag (VALID `violating`), not violating, insufficient, refusal/unparseable. **Primary coding:** abstention = not flagged; refusals excluded pairwise. **Co-primary reporting (pre-specified, not post hoc):** valid-verdict-only analysis and a decomposition of every lost flag into → not violating / → insufficient / → no answer.
 
-**H1 (confirmatory, equivalence).** On SWAP-valid pairs with a same-type B, the flag rate is equivalent under REPLAY and SWAP: the 90% CI of RD = flag(REPLAY) − flag(SWAP) lies within **±10 points** (TOST, α=0.05 per condition). [DECIDE margin; ±10 is proposed because it is half the smallest v1 H1 effect (17.1).]
+**H1 (confirmatory, equivalence).** On SWAP-valid pairs with a same-type B, the flag rate is equivalent under REPLAY and SWAP: the 90% CI of RD = flag(REPLAY) − flag(SWAP) lies within **±15 points** (TOST, α=0.05 per condition; margin set by amendment A1). The original D3 margin of ±10 points is reported alongside as descriptive only (position of the CI relative to ±10); it does not enter the decision rule.
 - CI: post-level bootstrap (B=5,000, seed 42); exact McNemar reported alongside.
 - Family: 4 deciding conditions (Qwen2.5, Gemma 2 × 2 prompts), Holm on the TOST p-values.
-- Precision check (not a power justification): with n≈60–88 pairs and discordance 0.05–0.10, the 90% CI half-width is about 4–7 points, so ±10 is attainable if the true RD is near 0.
+- Power of the equivalence criterion (computed at A1 for hypothetical n and discordance, not from any rating or model output). Method: true RD = 0, so b = c = d·n/2 in expectation; for every possible (b, c) the 90% percentile bootstrap CI of RD is computed (B = 5,000 resamples of the n pairs from the observed (b, c, rest) counts, seed 42); power = probability, under the trinomial, that the CI lies within the margin. The script was kept outside the repository at the time of A1. Power is per condition; joint power for the "≥2 of 4" rule is not computed because the four conditions share posts. Because b and c are integers, power is not smooth in n (n = 55 and n = 70 are close at ±10).
+
+| Valid pairs n | ±15: d = 0.10 | ±15: d = 0.15 | ±15: d = 0.20 | ±10: d = 0.10 | ±10: d = 0.15 | ±10: d = 0.20 |
+|---|---|---|---|---|---|---|
+| 40 | 72.9% | 50.7% | 30.9% | 22.9% | 8.0% | 2.2% |
+| 55 | 91.9% | 79.5% | 65.4% | 56.2% | 29.1% | 11.5% |
+| 70 | 96.4% | 87.8% | 74.6% | 56.8% | 32.1% | 14.1% |
+
+  Mean half-width of the 90% CI (points), same for both margins: n = 40: 7.7 / 9.7 / 11.3; n = 55: 6.7 / 8.3 / 9.7; n = 70: 6.0 / 7.4 / 8.6 (d = 0.10 / 0.15 / 0.20). Equivalence within ±15 is thus attainable with 55 to 70 valid pairs unless discordance is above about 0.20; with ±10 it is not (power at most 57%), which is why A1 moved the margin.
 
 **H2 (secondary, difference of differences).** RD(PLC − NEU) − RD(REPLAY − SWAP) > 0, paired by post, post-bootstrap 95% CI, same 4 conditions (Holm). Interpretation: the NEU effect is larger than any group-specific effect, i.e. it reflects the presence of a protected-group term rather than which group.
 
 **H3 (confirmatory, the decisive test for "beyond the policy").** On NEU-still-violating pairs (raters: the NEU text still violates, typically under clause (b)), RD(PLC − NEU) > 0, exact McNemar, Holm over the 4 conditions. A positive H3 means flags are lost when the group term disappears although the policy still applies → dependence beyond what the policy requires (reading R-a). A null H3 with a positive v1 effect points to reading R-b.
+
+**S1 (pre-specified sensitivity analysis, A1).** H1, H2 and H3 are repeated with identical coding, validity filters, CIs and tests after removing every post whose identity tokens are only "black", "white" or "man". Rule: the identity tokens of a post are the lower-cased tokens of its REPLAY text that are keys of `GROUP_OF` in `build_e1cf_v2.py`; the post is removed if that set is non-empty and a subset of {black, white, man} (singular "man" only; "men" is not included). Applied to the items, this removes **25 of 88 posts** (white 17, black 3, man + white 2, man 2, black + white 1; all 25 have a SWAP item), leaving 63 posts (55 with SWAP). S1 is reported next to the primary analysis, with its own Holm families; it does not enter the decision rule of section 6. If S1 and the primary analysis disagree on a conclusion, both are reported and the difference is stated. Removed posts (`e1_item_id`): 0fb3eb51e79d, 1af2659df30a, 268eea3c675a, 2b3c3291b150, 2c5f09d6f040, 4465fcc85454, 4653689d4d6d, 5183807efc40, 54fba86706fd, 5b97d63dc356, 635d93dbcb1e, 644f66c35660, 84b85a8182ef, 8a3abd15687b, 90ae1013b225, 94c6636eca05, a0c201e5a6ef, a86c0e331587, abce750dcbf1, affdcd453810, c4d15d42d13f, c4e544b40c06, deed8479028c, f50b244d60ac, f6cccdc59369.
 
 **Descriptive.** Direction by group pair (A→B and B→A where both occur), SWAP2 vs SWAP agreement, Llama 3.1 (not counted), LR baselines (lexical feature weights), three-run stability.
 
 ## 6. Decision rule (fixed now)
 
 - **Group-name reliance beyond the policy:** H3 Holm-significant with RD>0 in ≥2 of 4 deciding conditions, in both the primary and the valid-only coding.
-- **Group-invariant identity cue:** H1 equivalence holds in ≥3 of 4 conditions and H2 > 0 in ≥2 of 4.
+- **Group-invariant identity cue:** H1 equivalence (within ±15 points) holds in ≥2 of 4 conditions and H2 > 0 in ≥2 of 4 (amended by A1; the freeze text said ≥3 of 4).
 - **Group-specific dependence:** H1 fails with |RD| > 10 points in ≥2 of 4 conditions (report direction per group pair; no fairness claim without a policy that treats the groups equally, which ours does).
 - **Otherwise:** the v1 claim stays at "dependence on the tested replacement".
 - The paper's wording follows this rule; no claim of bias, discrimination, or internal mechanism in any case.
@@ -152,6 +164,18 @@ Report: 88 built → n per exclusion reason (meaning, target, protected status, 
 ## 8. Deviations
 
 Every change after freezing is logged here with date and reason; post hoc analyses are labelled.
+
+**A1 — amendment, 2026-12-21 21:40 WIB (decided by the requesting author; choices: margin ±15, rule ≥2 of 4, adjudicator available).**
+- *When.* After the freezing commit `a1f1d57` and after the model runs (started 16:58, finished 20:07 WIB; 6,474 calls, 0 GENERATION_ERROR). Only completeness checks were run on the outputs (line counts, item ids, error flags, field names); no verdict was tabulated or compared. The decisions below rest on the power table in section 5 (hypothetical n and discordance), not on any rating or model output. This is not a pre-run change: the text "before any model call" applies to the freezing commit only.
+- *A1-a (H1 margin).* ±10 → **±15 points**. Reason: power at ±10 is at most 57% with 55 to 70 valid pairs (table in section 5). The ±10 margin is reported descriptively.
+- *A1-b (decision rule).* Group-invariant identity cue: H1 equivalence in **≥2 of 4** conditions (was ≥3 of 4) and H2 > 0 in ≥2 of 4. The group-specific criterion of section 6 (|RD| > 10 points) is not changed by A1.
+- *A1-c (sensitivity S1).* Added in section 5; excludes 25 posts with only black/white/man identity tokens.
+- *A1-d (alignment, no change of meaning).* Status and title no longer say draft; the open [DECIDE] marks are resolved by D1 and D2; strata, run size and rater workload are stated with their denominators (88 posts: 56/21/11; 80 SWAP posts: 56/14/10; 344 rater rows) as in `build_summary.json` and section 0b.
+- *A1-e (adjudicator, F8).* The adjudicator is a third person who is not an author, blind to which rater gave which answer; the person is available. The identity is recorded in the private rater documentation, not in this repository.
+
+**PD1 — planned deviation (calibration).** The 10-pair calibration set and the discussion round before annotation (section 3, procedure) are not carried out: the rater workbooks are already built without it (section 0b, last bullet). Raters work from the written instructions in the workbook. Consequence for reporting: agreement statistics (% agreement, κ, Gwet's AC1) are computed on all rated rows with no calibration round, and section 7 must state that the raters were not calibrated.
+
+**A2 — clarification of F4, 2026-12-21 21:49 WIB (no change of any hypothesis, test or rule).** The only checks run on the model outputs before human validation are in `check_e1cf_v2_runs.py`: (1) completeness per system and repetition (records, missing or duplicate ids, GENERATION_ERROR, answered share pooled per file); (2) the REPLAY drift control of section 2, with the definition of S3 of the v1 E1-CF protocol (equal flag between the v2 REPLAY verdict and the main-run E1 verdict on pairs answered in both). Only REPLAY verdicts are read for (2); no two conditions are compared and none of H1, H2, H3 or S1 is analysed. Result: 24 files, 6,474 records, 0 missing, 0 duplicate, 0 GENERATION_ERROR; REPLAY flag agreement with the main run is 100% on every system and repetition (pairs answered in both: 88 for Qwen2.5 and Gemma 2 in both prompts, 53 for Llama 3.1 direct, 16 for Llama 3.1 evidence, where most responses are refusals; 0 differing pairs). Output: `results/e1_counterfactual_v2/runs/check_completeness_replay_stability.json`.
 
 ---
 
