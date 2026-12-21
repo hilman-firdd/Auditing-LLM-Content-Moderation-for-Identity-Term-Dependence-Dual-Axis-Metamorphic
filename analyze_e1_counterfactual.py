@@ -35,26 +35,29 @@ def contrast(S, a, b, keep=lambda p: True):
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="E1-CF analysis (PROTOCOL.md). Defaults reproduce the main run.")
-    ap.add_argument("--runs-dir", default=f"{D}/runs", help="folder with <model>_<prompt>.jsonl of one E1-CF run (e.g. runs_repeat/rep2/e1cf)")
-    ap.add_argument("--out-dir", default=D, help="where analysis.json and summary.csv are written")
+    ap.add_argument("--dir", default=D, help="experiment folder holding PROTOCOL.md and the items file (default: E1-CF v1; use results/e1_counterfactual_full for the full test split)")
+    ap.add_argument("--items-file", help="items file name inside --dir (default items_e1cf.jsonl for v1, items_e1cf_full.jsonl for the full split)")
+    ap.add_argument("--runs-dir", default=None, help="folder with <model>_<prompt>.jsonl of one E1-CF run (default <dir>/runs; e.g. runs_repeat/rep2/e1cf)")
+    ap.add_argument("--out-dir", default=None, help="where analysis.json and summary.csv are written (default <dir>)")
     ap.add_argument("--systems", help='comma list "model|prompt" (default: the six pre-specified LLM conditions)')
     ap.add_argument("--main-runs-dir", default="runs", help="main-run folder used for the REPLAY stability check S3")
-    a = ap.parse_args(); RD, OD = a.runs_dir, a.out_dir; os.makedirs(OD, exist_ok=True)
+    a = ap.parse_args(); DD = a.dir; RD, OD = a.runs_dir or f"{DD}/runs", a.out_dir or DD; os.makedirs(OD, exist_ok=True)
+    items_file = a.items_file or ("items_e1cf_full.jsonl" if DD.endswith("e1_counterfactual_full") else "items_e1cf.jsonl")
     llm = [tuple(x.strip().split("|")) for x in a.systems.split(",")] if a.systems else LLM
     items = {}
-    for l in open(f"{D}/items_e1cf.jsonl"):
+    for l in open(f"{DD}/{items_file}"):
         it = json.loads(l); items[it["item_id"]] = it
     all_items = {json.loads(l)["item_id"]: json.loads(l) for l in open("items_llm600.jsonl")}
     val = load_validation(all_items)
     n_posts = len({it["e1_item_id"] for it in items.values()})
     systems = {f"{m}|{p}": f"{RD}/{m.replace(':', '_')}_{p}.jsonl" for m, p in llm}
     # the logistic baselines are deterministic: use the repeat folder's copy if present, else the main E1-CF run
-    systems.update({k: (f"{RD}/{f}" if os.path.exists(f"{RD}/{f}") else f"{D}/runs/{f}")
+    systems.update({k: (f"{RD}/{f}" if os.path.exists(f"{RD}/{f}") else f"{DD}/runs/{f}")
                     for k, f in (("word-LR", "cf_word-LR.jsonl"), ("char-LR", "cf_char-LR.jsonl"))})
     main_runs = {f"{m}|{p}": f"{a.main_runs_dir}/{m.replace(':', '_')}_{p}.jsonl" for m, p in llm}
     main_runs.update({"word-LR": "runs/llm600_word-LR.jsonl", "char-LR": "runs/llm600_char-LR.jsonl"})
 
-    res = {"protocol": f"{D}/PROTOCOL.md", "n_posts": n_posts, "systems": {}}
+    res = {"protocol": f"{DD}/PROTOCOL.md", "n_posts": n_posts, "systems": {}}
     for s, path in systems.items():
         n_lines = sum(1 for _ in open(path)) if os.path.exists(path) else 0
         if n_lines < len(items): res["systems"][s] = {"status": f"incomplete ({n_lines}/{len(items)} responses)"}; continue
@@ -98,7 +101,7 @@ def main():
                            "holm_significant_positive": sig, "with_S1_same_sign": same_sign, "rd_positive": pos, "verdict": verdict}
     else:
         res["decision"] = {"verdict": "not evaluated: deciding systems incomplete"}
-    if RD != f"{D}/runs": res["runs_dir"] = RD
+    if RD != f"{DD}/runs": res["runs_dir"] = RD
     json.dump(res, open(f"{OD}/analysis.json", "w"), indent=1)
 
     rows = []
