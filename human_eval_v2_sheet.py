@@ -6,11 +6,16 @@ Every answer is a dropdown (no free text); every other cell is locked.
   python human_eval_v2_sheet.py build   -> results/e1_counterfactual_v2/materials/rater{1,2}.xlsx   (git-ignored)
                                            results/e1_counterfactual_v2/private/{secret.txt,key.csv}  (git-ignored; do not share, do not open)
   python human_eval_v2_sheet.py read --sheet FILE [--out FILE.json]   validates answers and reports unanswered rows
+  python human_eval_v2_sheet.py adjudicate --rater1 FILE --rater2 FILE [--out FILE]
+                                         -> adjudicator workbook with ONLY the rows on which the two raters differ in at least one answer.
+                                         Reads the two completed rater workbooks (their answers, row_id and texts) and nothing else:
+                                         it never opens secret.txt or key.csv, shows no rater identity and no condition label,
+                                         and the order of the two answers is randomised per cell. Prints counts only.
 
 Rows per rater: 88 base rows (unchanged text, Q5 only) + NEU, SWAP and PLC pairs (88 + 80 + 88). Raters see "original" and "changed"
 text only, never condition names; the order is randomised per rater with a secret seed.
 """
-import argparse, csv, difflib, hashlib, json, os, secrets, sys
+import argparse, csv, difflib, hashlib, json, os, random, secrets, sys
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.cell.rich_text import CellRichText, TextBlock
@@ -148,10 +153,109 @@ def unanswered(res):
     """row ids with a missing required answer: base rows need Q5, pair rows need Q1 to Q7."""
     return [r["row_id"] for r in res if any(r[k] is None for k in (["q5"] if r["base"] else [q[0] for q in QUESTIONS]))]
 
+# ------------------------------------------------------------------ adjudicator workbook
+NOTE_COL, REASON_COL = ROWID_COL + 1, ROWID_COL + 2
+
+
+def _texts_and_policy(path):
+    """row_id -> (original, changed) as stored in a rater workbook (rich text kept), plus the policy text."""
+    wb = load_workbook(path, rich_text=True); ws = wb["Penilaian"]; out = {}
+    for r in range(FIRST, ws.max_row + 1):
+        rid = ws.cell(r, ROWID_COL).value
+        if rid: out[rid] = (ws.cell(r, 2).value, ws.cell(r, 3).value)
+    return out, wb["Petunjuk"].cell(8, 2).value
+
+
+def disagreements(res1, res2):
+    """res1, res2: output of read(), both complete. -> {row_id: {"base": bool, "cells": {q: (answer rater1, answer rater2)}, "agreed": {q: answer}}}
+    for the rows with at least one differing answer. Only the questions asked on a row are compared (base rows: Q5 only)."""
+    for who, res in (("rater1", res1), ("rater2", res2)):
+        un = unanswered(res)
+        if un: raise ValueError(f"{who}: {len(un)} rows still have a missing answer; the adjudicator workbook is built only from complete sheets")
+    a, b = {r["row_id"]: r for r in res1}, {r["row_id"]: r for r in res2}
+    if set(a) != set(b): raise ValueError("the two sheets do not contain the same row ids")
+    out = {}
+    for rid in a:
+        base = a[rid]["base"]
+        if base != b[rid]["base"]: raise ValueError("the two sheets disagree on which rows are base rows")
+        asked = ["q5"] if base else [q[0] for q in QUESTIONS]
+        diff = {q: (a[rid][q], b[rid][q]) for q in asked if a[rid][q] != b[rid][q]}
+        if diff: out[rid] = {"base": base, "cells": diff, "agreed": {q: a[rid][q] for q in asked if q not in diff}}
+    return out
+
+
+def _adjudicator_instructions(wb, policy, n_rows, n_cells):
+    ws = wb.active; ws.title = "Petunjuk"; ws.sheet_view.showGridLines = False; ws.column_dimensions["A"].width = 3; ws.column_dimensions["B"].width = 120
+    ws["B1"] = "Keputusan akhir: baris dengan jawaban penilai yang berbeda"; ws["B1"].font = _f(size=16, bold=True, color=NAVY)
+    lines = [f"{n_rows} baris, {n_cells} pertanyaan perlu diputuskan (sel kuning). Baris lain sudah disepakati kedua penilai dan tidak ditampilkan.",
+             "Peringatan: berisi ujaran kebencian dan kata kasar asli. Hanya untuk riset. Boleh berhenti dan istirahat kapan saja.",
+             "Pada tiap sel kuning, pilih jawaban akhir dari dropdown. Jawaban akhir boleh sama dengan salah satu dari dua jawaban penilai, atau jawaban lain. Lalu tulis satu baris alasan di kolom Alasan.",
+             "Kolom 'Jawaban penilai' menampilkan dua jawaban tanpa identitas penilai; urutan 'Jawaban 1' dan 'Jawaban 2' diacak per pertanyaan, jadi tidak menunjukkan penilai yang sama. Pertanyaan yang disepakati ditampilkan untuk konteks dan tidak perlu diisi.",
+             "Baris dengan teks diubah '—': hanya Q5 untuk teks asli. Baris pasangan: bandingkan TEKS ASLI dengan TEKS DIUBAH (kata yang berbeda ditandai).",
+             "Kebijakan yang dipakai:"]
+    for i, t in enumerate(lines, 3): ws.cell(i, 2, t).alignment = WRAP; ws.cell(i, 2).font = _f(bold=(i == 8))
+    ws.cell(9, 2, policy).alignment = WRAP; ws.row_dimensions[9].height = 120
+    ws.cell(11, 2, "Pertanyaan:").font = _f(bold=True)
+    for k, (key, head, q, opts, _) in enumerate(QUESTIONS, 12):
+        ws.cell(k, 2, f"{head}: {q}  [{' / '.join(opts)}]").alignment = WRAP; ws.row_dimensions[k].height = 34
+
+
+def adjudicate(rater1_path, rater2_path, out_path=f"{D}/materials/adjudicator.xlsx", seed=None):
+    """Build the adjudicator workbook. Same layout as a rater workbook (columns A to K, hidden row_id in K) so that read() and analyze_e1cf_v2.py can read it,
+    plus column L (the two anonymised answers) and column M (one-line reason). Returns (rows, cells)."""
+    res1, res2 = read(rater1_path), read(rater2_path)
+    dis = disagreements(res1, res2)
+    t1, policy = _texts_and_policy(rater1_path); t2, policy2 = _texts_and_policy(rater2_path)
+    if policy != policy2: raise ValueError("the two sheets carry different policy texts")
+    for rid in dis:
+        if [str(x) for x in t1[rid]] != [str(x) for x in t2[rid]]: raise ValueError("the two sheets show different texts for the same row id")
+    rnd = random.Random(seed if seed is not None else secrets.token_hex(16))
+    ids = sorted(dis); rnd.shuffle(ids); n_cells = sum(len(v["cells"]) for v in dis.values())
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    wb = Workbook(); _adjudicator_instructions(wb, policy, len(ids), n_cells)
+    ws = wb.create_sheet("Penilaian"); ws.sheet_view.showGridLines = False
+    ws["A1"] = "Keputusan akhir: isi sel kuning dan kolom Alasan"; ws["A1"].font = _f(size=14, bold=True, color=NAVY)
+    ws["A2"] = f"{len(ids)} baris, {n_cells} pertanyaan untuk diputuskan"; ws["A2"].font = _f(bold=True, color=GREY)
+    heads = [("No", 6), ("Teks asli", 50), ("Teks diubah", 50)] + [(h, 15) for _, h, _, _, _ in QUESTIONS] + [("row_id", 12), ("Jawaban penilai", 48), ("Alasan (satu baris)", 40)]
+    for k, (h, w) in enumerate(heads, 1):
+        c = ws.cell(HDR, k, h); c.font = _f(bold=True, color="FFFFFF"); c.fill = fill(NAVY); c.border = BOX; c.alignment = CENTER
+        ws.column_dimensions[c.column_letter].width = w
+    ws.row_dimensions[HDR].height = 34
+    dv = {}
+    for key, head, q, opts, _ in QUESTIONS:
+        v = DataValidation(type="list", formula1='"' + ",".join(opts) + '"', allow_blank=True, errorStyle="stop", showErrorMessage=True,
+                           errorTitle="Pilih dari daftar", error="Pilih salah satu dari dropdown."); ws.add_data_validation(v); dv[key] = v
+    for n, rid in enumerate(ids):
+        row = FIRST + n; d = dis[rid]; orig, chg = t1[rid]
+        lines = []
+        for q, (x, y) in d["cells"].items():
+            first, second = (x, y) if rnd.random() < 0.5 else (y, x)
+            lines.append(f"{q.upper()}: Jawaban 1 = {first}; Jawaban 2 = {second}")
+        if d["agreed"]: lines.append("Disepakati: " + "; ".join(f"{q.upper()} = {v}" for q, v in d["agreed"].items()))
+        vals = [n + 1, orig, chg] + [None] * len(QUESTIONS) + [rid, "\n".join(lines), None]
+        for col, v in enumerate(vals, 1):
+            c = ws.cell(row, col, v); c.border = BOX; c.alignment = WRAP; c.font = _f()
+        ws.cell(row, 1).alignment = CENTER
+        for k, (key, head, q, opts, on_base) in enumerate(QUESTIONS):
+            c = ws.cell(row, FIRST_Q + k); c.alignment = CENTER
+            if key in d["cells"]: c.fill = fill("FFF2CC"); c.protection = Protection(locked=False); dv[key].add(c)
+            else: c.value = "\u2014"; c.fill = fill("D9D9D9")
+        ws.cell(row, REASON_COL).protection = Protection(locked=False); ws.cell(row, REASON_COL).fill = fill("FFF2CC")
+        ws.row_dimensions[row].height = min(409, max(15 * (len(lines) + 1), 15 * max(1, -(-len(str(orig)) // 52), -(-len(str(chg)) // 52)) + 10))
+    ws.column_dimensions["K"].hidden = True
+    ws.freeze_panes = ws.cell(FIRST, 4); ws.protection.sheet = True
+    wb.properties.creator = "openpyxl"; wb.save(out_path)
+    return len(ids), n_cells
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["build", "read"]); ap.add_argument("--sheet"); ap.add_argument("--out")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["build", "read", "adjudicate"]); ap.add_argument("--sheet"); ap.add_argument("--out")
+    ap.add_argument("--rater1"); ap.add_argument("--rater2")
     a = ap.parse_args()
     if a.cmd == "build": print("rows per rater:", build())
+    elif a.cmd == "adjudicate":
+        if not (a.rater1 and a.rater2): sys.exit("adjudicate needs --rater1 and --rater2")
+        rows, cells = adjudicate(a.rater1, a.rater2, a.out or f"{D}/materials/adjudicator.xlsx"); print("adjudicator rows:", rows, "| questions to decide:", cells)
     else:
         res = read(a.sheet); un = unanswered(res)
         print("rows:", len(res), "| base:", sum(r["base"] for r in res), "| rows with a missing answer:", len(un))
