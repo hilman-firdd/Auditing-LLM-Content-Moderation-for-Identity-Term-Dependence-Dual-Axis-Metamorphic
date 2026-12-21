@@ -161,6 +161,55 @@ class A3Switch(unittest.TestCase):
         self.assertIn("|RD| > 15", " ".join(A.interpretations(True))); self.assertEqual(len(A.interpretations(True)), len(A.INTERPRETATIONS) + 1)
 
 
+class A3Decision(unittest.TestCase):
+    """A3-c: MIXED needs both group criteria, lists criteria and conditions, and no condition is counted for both on the H1 axis."""
+    S = ["a", "b", "c", "d"]
+    def mk(self, true): return {s: (s in true) for s in self.S}
+    def d(self, h1="", over="", h2="", a3=True): return A.decide(self.mk(h1), self.mk(over), False, self.mk(h2), self.mk(""), self.mk(""), a3)
+
+    def test_mixed_report_lists_criteria_conditions_and_forbids_partial_support(self):
+        r = self.d(h1="ab", h2="ab", over="cd"); self.assertEqual(r["group_axis"], "MIXED")
+        dt = r["detail"]; self.assertEqual(dt["criterion_1_group_invariant"]["H1_equivalent_conditions"], ["a", "b"]); self.assertEqual(dt["criterion_2_group_specific"]["conditions_over_threshold"], ["c", "d"])
+        self.assertEqual(dt["H1_equivalent_and_over_threshold_overlap"], [])
+        for t in ("INCONCLUSIVE", "tidak konklusif", "criterion 1", "criterion 2", "a, b", "c, d", "not partial support", "may not be replaced"): self.assertIn(t, r["overall"])
+
+    def test_no_condition_is_counted_for_both_group_criteria_with_a3(self):
+        r = self.d(h1="ab", h2="ab", over="acd"); self.assertEqual(r["detail"]["criterion_2_group_specific"]["conditions_over_threshold"], ["c", "d"])   # a is H1-equivalent: not counted as specific
+        self.assertEqual(r["detail"]["H1_equivalent_and_over_threshold_overlap"], ["a"])                                                           # the guard reports the clash
+        r = self.d(h1="ab", h2="ab", over="ac"); self.assertEqual((r["criteria"]["specific_H1_abs_rd_over_margin_count"], r["group_axis"]), (1, "GROUP_INVARIANT_IDENTITY_CUE"))
+        r = A.decide(self.mk("ab"), self.mk("ac"), False, self.mk("ab"), self.mk(""), self.mk(""), False)                                         # without A3 the clash is counted, as in the committed text, and reported
+        self.assertEqual(r["criteria"]["specific_H1_abs_rd_over_margin_count"], 2); self.assertEqual(r["detail"]["H1_equivalent_and_over_threshold_overlap"], ["a"])
+
+    def test_one_criterion_alone_is_not_mixed(self):
+        self.assertEqual(self.d(h1="ab", h2="ab", over="c")["group_axis"], "GROUP_INVARIANT_IDENTITY_CUE"); self.assertEqual(self.d(over="cd")["group_axis"], "GROUP_SPECIFIC_DEPENDENCE")
+
+
+class GroupTable(unittest.TestCase):
+    """A3-b on hand-made cells: minimum 10 valid pairs for a p-value, Holm over K = 8 (untested groups count as p = 1), marker for |RD| > 15."""
+    @staticmethod
+    def cell(flag, ok=True): return {"answered": ok, "valid": ok, "flag": flag, "category": "VALID_VERDICT"}
+
+    def test_table(self):
+        S, groups_of, posts = {}, {}, []
+        for i in range(12):                                          # Men: 12 posts, REPLAY flagged and SWAP not flagged in 6 of them
+            p = f"m{i}"; posts.append(p); groups_of[p] = ("Men",); S[p] = {"REPLAY": self.cell(1), "SWAP": self.cell(0 if i < 6 else 1)}
+        for i in range(9):                                           # Asian: 9 posts (one also Men): below the minimum
+            p = f"a{i}"; posts.append(p); groups_of[p] = ("Asian", "Men") if i == 0 else ("Asian",); S[p] = {"REPLAY": self.cell(1), "SWAP": self.cell(0)}
+        S["m11"]["SWAP"] = self.cell(1, ok=False)                    # an unusable SWAP answer drops the pair
+        T = A.group_table(S, set(posts), groups_of)
+        self.assertEqual(list(T), list(A.A3_GROUPS))
+        m = T["Men"]; self.assertEqual((m["n_valid_pairs"], m["b_replay_only"], m["c_swap_only"]), (12, 7, 0))   # Men: m0..m10 (m11 unusable) = 11 pairs with b = 6, plus the Asian/Men post a0 (b): 12 pairs, b = 7
+        a = T["Asian"]; self.assertEqual(a["n_valid_pairs"], 9); self.assertIsNone(a["p_exact"]); self.assertIsNone(a["p_holm_K8"]); self.assertIn("too few", a["status"])
+        self.assertEqual(a["rd"], 1.0); self.assertTrue(a["rd_over_15_reporting_marker"])
+        self.assertAlmostEqual(m["p_exact"], 2 * 1 / 2 ** 7); self.assertAlmostEqual(m["p_holm_K8"], 8 * m["p_exact"])                  # K stays 8
+        self.assertIsNone(T["Christian"]["rd"]); self.assertEqual(T["Christian"]["n_valid_pairs"], 0)
+
+    def test_constants_match_protocol_text(self):
+        t = open("results/e1_counterfactual_v2/PROTOCOL.md", encoding="utf-8").read()
+        self.assertEqual((len(A.A3_GROUPS), A.A3_MIN_GROUP_PAIRS), (8, 10))
+        for g in A.A3_GROUPS: self.assertIn(g, t)
+
+
 class ProtocolLinks(unittest.TestCase):
     def test_constants_match_protocol(self):
         t = open("results/e1_counterfactual_v2/PROTOCOL.md", encoding="utf-8").read()
@@ -180,7 +229,25 @@ class ProtocolLinks(unittest.TestCase):
 class Pipeline(unittest.TestCase):
     """Plumbing only. Real items and model runs, SYNTHETIC ratings written to a temp folder (never to results/); the output is marked NOT A RESULT."""
     def test_end_to_end_on_synthetic_ratings(self):
+        res, md = self._run(False)
+        self.assertNotIn("exploratory_per_group_A3b", res); self.assertNotIn("Exploratory per-group", md); self.assertFalse(res["a3_in_force"])
+
+    def test_end_to_end_with_a3_forced_on(self):
+        """A3 switched on by patching the detector (the real protocol on disk has no approved A3 in this test)."""
+        res, md = self._run(True)
+        self.assertTrue(res["a3_in_force"]); G = res["exploratory_per_group_A3b"]
+        self.assertEqual((G["K"], G["min_valid_pairs"]), (8, 10)); self.assertEqual(len(G["systems"]), 6)
+        for s, rows in G["systems"].items():
+            self.assertEqual(list(rows), list(A.A3_GROUPS))
+            for g, v in rows.items():
+                self.assertEqual(v["p_exact"] is not None, v["n_valid_pairs"] >= 10, (s, g)); self.assertEqual(v["p_holm_K8"] is not None, v["p_exact"] is not None)
+                if v["p_exact"] is not None: self.assertGreaterEqual(v["p_holm_K8"], v["p_exact"])
+        self.assertIn("## Exploratory per-group results", md); self.assertIn("detail", res["decision"])
+        self.assertEqual(res["decision"]["detail"]["H1_equivalent_and_over_threshold_overlap"], [])
+
+    def _run(self, a3):
         import csv, json, random, tempfile
+        self.addCleanup(setattr, A, "a3_in_force", A.a3_in_force); A.a3_in_force = lambda *a, **k: a3
         d = tempfile.mkdtemp(); rng = random.Random(0); key, r1, r2, adj = [], [], [], []
         posts = sorted({json.loads(l)["e1_item_id"] for l in open("results/e1_counterfactual_v2/items_e1cf_v2_main.jsonl")})
         swap_posts = {r["e1_item_id"] for r in csv.DictReader(open("results/e1_counterfactual_v2/swap_mapping.csv")) if r["condition"] == "SWAP"}
@@ -215,6 +282,7 @@ class Pipeline(unittest.TestCase):
         # a missing adjudication must stop the run, never be guessed
         rows.pop(next(iter(rows))); write_csv(os.path.join(d, "adj2.csv"), ["row_id", *A.QS], rows.values(), dict_rows=True)
         with self.assertRaises(SystemExit): A.main(["--rater1", d + "/r1.json", "--rater2", d + "/r2.json", "--adjudication", d + "/adj2.csv", "--key", kp, "--out-dir", d, "--allow-dirty-protocol"])
+        return res, md
 
 
 if __name__ == "__main__":

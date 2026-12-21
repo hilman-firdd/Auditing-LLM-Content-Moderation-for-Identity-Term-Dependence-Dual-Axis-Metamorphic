@@ -38,6 +38,9 @@ SYSTEMS = [("qwen2.5:7b", "direct"), ("qwen2.5:7b", "evidence"), ("gemma2:9b", "
 DECIDING = SYSTEMS[:4]                       # Qwen2.5 and Gemma 2 x 2 prompts; Llama 3.1 is reported, not counted
 PRIMARY_REP = "rep1"
 S1_TOKENS = {"black", "white", "man"}
+# A3-b: the K = 8 groups A of the H1 population, written in the protocol before any rating is opened; minimum valid pairs for a p-value
+A3_GROUPS = ("Caucasian", "Women", "Jewish", "Men", "Islam", "African", "Asian", "Christian")
+A3_MIN_GROUP_PAIRS = 10
 
 INTERPRETATIONS = [
     "Repetitions: the model outputs of repetition 1 are the primary analysis (the protocol names no aggregation over the three repetitions); repetitions 2 and 3 are run through the same pipeline and their decision labels are reported under 'stability'.",
@@ -178,20 +181,33 @@ def final_answers(r1, r2, adj):
 
 # ------------------------------------------------------------------ decision rule, section 6 (as amended by A1), applied mechanically
 def decide(h1_equiv, h1_abs_rd_over_margin, h1_descriptive, h2_positive, h3_sig_primary, h3_sig_valid, a3=False):
-    """Each argument: dict {system: bool} over the 4 deciding systems (h1_descriptive: bool). h1_abs_rd_over_margin is the group-specific indicator (threshold chosen by the caller: 10 points, or 15 with A3)."""
+    """Each argument: dict {system: bool} over the 4 deciding systems (h1_descriptive: bool). h1_abs_rd_over_margin is the group-specific indicator (threshold chosen by the caller: 10 points, or 15 with A3).
+    With A3 a condition counts for the group-specific criterion only if it is not H1-equivalent, so no condition is counted for both group criteria on the H1 axis."""
     k = lambda d: sum(bool(v) for v in d.values())
+    names = lambda d: [s for s, v in d.items() if v]
+    overlap = [s for s in h1_equiv if h1_equiv[s] and h1_abs_rd_over_margin.get(s)]          # H1-equivalent AND over the threshold (empty by construction when the threshold equals the margin)
+    spec = {s: bool(h1_abs_rd_over_margin[s]) and not (a3 and h1_equiv.get(s)) for s in h1_abs_rd_over_margin}
     reliance = k(h3_sig_primary) >= 2 and k(h3_sig_valid) >= 2      # H3 Holm-significant with RD > 0 in >= 2 of 4, in BOTH codings
     invariant = (not h1_descriptive) and k(h1_equiv) >= 2 and k(h2_positive) >= 2
-    specific = k(h1_abs_rd_over_margin) >= 2
+    specific = k(spec) >= 2
     both = "MIXED" if a3 else "BOTH_CRITERIA_MET_NO_COMBINED_LABEL"          # section 6 as committed in A1/A2 names no outcome for 2 + 2
     group = both if invariant and specific else "GROUP_INVARIANT_IDENTITY_CUE" if invariant else "GROUP_SPECIFIC_DEPENDENCE" if specific else "NEITHER"
     policy = "GROUP_NAME_RELIANCE_BEYOND_POLICY" if reliance else "NOT_SHOWN"
+    detail = {"criterion_1_group_invariant": {"met": bool(invariant), "H1_equivalent_conditions": names(h1_equiv), "H2_positive_conditions": names(h2_positive), "H1_descriptive_only": bool(h1_descriptive)},
+              "criterion_2_group_specific": {"met": bool(specific), "conditions_over_threshold": names(spec)},
+              "H1_equivalent_and_over_threshold_overlap": overlap,
+              "H2_positive_and_over_threshold_overlap_reported_not_removed": [s for s in names(h2_positive) if spec.get(s)]}
+    if a3 and group == "MIXED":
+        c1, c2 = detail["criterion_1_group_invariant"], detail["criterion_2_group_specific"]
+        group_text = ("group axis: INCONCLUSIVE (tidak konklusif; label MIXED): criterion 1 (group-invariant) is met (H1 equivalence in " + ", ".join(c1["H1_equivalent_conditions"]) + "; H2 > 0 in " + ", ".join(c1["H2_positive_conditions"]) +
+                      ") and criterion 2 (group-specific) is met (|RD| > 15 in " + ", ".join(c2["conditions_over_threshold"]) + "). No group-level claim; this is not partial support, partial dependence or support for either reading, and the label may not be replaced.")
+    else: group_text = f"group axis: {group}"
     overall = ("OTHERWISE: dependence on the tested replacement (v1 claim)" if policy == "NOT_SHOWN" and group == "NEITHER"
-               else f"policy axis: {policy}; group axis: {group}")
-    return {"policy_axis": policy, "group_axis": group, "overall": overall, "criteria": {
+               else f"policy axis: {policy}; {group_text}")
+    return {"policy_axis": policy, "group_axis": group, "overall": overall, "detail": detail, "criteria": {
         "reliance_H3_primary_count": k(h3_sig_primary), "reliance_H3_valid_only_count": k(h3_sig_valid),
         "invariant_H1_equivalent_count": k(h1_equiv), "invariant_H2_positive_count": k(h2_positive),
-        "specific_H1_abs_rd_over_margin_count": k(h1_abs_rd_over_margin), "h1_descriptive": bool(h1_descriptive), "a3_in_force": bool(a3)}}
+        "specific_H1_abs_rd_over_margin_count": k(spec), "h1_descriptive": bool(h1_descriptive), "a3_in_force": bool(a3)}}
 
 
 # ------------------------------------------------------------------ input
@@ -285,6 +301,30 @@ def analyse(runs, posts_h1, posts_cross, posts_h2, posts_h3):
     return res
 
 
+def group_table(S, posts_h1, groups_of, systems=None):
+    """A3-b (exploratory, outside the decision rule). S: {post: {cond: cell}} of one system, primary coding. For each of the K = 8 groups A:
+    RD(REPLAY - SWAP) over the valid H1 pairs of the posts that contain that group, exact McNemar p only if the group has >= A3_MIN_GROUP_PAIRS pairs,
+    Holm over all K groups (a group without a p-value counts as p = 1, so K stays 8). '|RD| > 15' is a reporting marker only."""
+    rows, raw = {}, {}
+    for g in A3_GROUPS:
+        pairs = []
+        for p in sorted(posts_h1):
+            if g not in groups_of.get(p, ()): continue
+            row = S.get(p, {})
+            if "REPLAY" in row and "SWAP" in row and usable(row["REPLAY"], "primary") and usable(row["SWAP"], "primary"): pairs.append((row["REPLAY"]["flag"], row["SWAP"]["flag"]))
+        n = len(pairs); b = sum(1 for x, y in pairs if x and not y); c = sum(1 for x, y in pairs if y and not x)
+        ok = n >= A3_MIN_GROUP_PAIRS
+        rows[g] = {"n_posts_in_h1_population": sum(1 for p in posts_h1 if g in groups_of.get(p, ())), "n_valid_pairs": n, "b_replay_only": b, "c_swap_only": c,
+                   "rd": (b - c) / n if n else None, "p_exact": mcnemar_exact(b, c) if ok else None,
+                   "status": "tested" if ok else f"too few valid pairs (< {A3_MIN_GROUP_PAIRS}): reported with n only, no p-value"}
+        raw[g] = rows[g]["p_exact"] if ok else 1.0
+    adj = holm_adjust(raw)
+    for g in A3_GROUPS:
+        rows[g]["p_holm_K8"] = adj[g] if rows[g]["p_exact"] is not None else None
+        rows[g]["rd_over_15_reporting_marker"] = bool(rows[g]["rd"] is not None and abs(rows[g]["rd"]) > MARGIN)
+    return rows
+
+
 def criteria(res, h1_n_valid, a3=False):
     ds = [f"{m}|{p}" for m, p in DECIDING]; P, V = res["primary"], res["valid_only"]
     h1_equiv = {s: P[s]["H1_p_holm"] is not None and P[s]["H1_p_holm"] < ALPHA for s in ds}
@@ -314,6 +354,7 @@ def main(argv=None):
         for l in open(f"{D}/items_e1cf_v2_{part}.jsonl"): r = json.loads(l); items[r["item_id"]] = r
     strata = {r["e1_item_id"]: r["stratum"] for r in csv.DictReader(open(f"{D}/swap_mapping.csv")) if r["condition"] == "SWAP"}
     all_posts = sorted({r["e1_item_id"] for r in items.values()})
+    groups_of = {r["e1_item_id"]: tuple(json.loads(r["A_to_B"])) for r in csv.DictReader(open(f"{D}/swap_mapping.csv")) if r["condition"] == "SWAP"}
 
     # ---- agreement before adjudication
     agree = {}
@@ -361,6 +402,10 @@ def main(argv=None):
     runs = {rep: load_runs(rep, items) for rep in ("rep1", "rep2", "rep3")}
     out["analysis_primary_rep"] = analyse(runs[PRIMARY_REP], h1_posts, cross_posts, h2_posts, h3_posts)
     out["decision"] = criteria(out["analysis_primary_rep"], len(h1_posts), A3)
+    if A3:      # A3-b: exploratory per-group table (primary repetition, primary coding), 4 deciding systems plus Llama reported separately
+        seen = {g for p in h1_posts for g in groups_of.get(p, ())}; assert seen <= set(A3_GROUPS), seen - set(A3_GROUPS)
+        out["exploratory_per_group_A3b"] = {"K": len(A3_GROUPS), "min_valid_pairs": A3_MIN_GROUP_PAIRS, "note": "exploratory, outside the decision rule; |RD| > 15 is a reporting marker only",
+                                            "systems": {s: group_table(runs[PRIMARY_REP][s], h1_posts, groups_of) for s in runs[PRIMARY_REP]}}
     out["stability_decision_by_rep"] = {rep: criteria(analyse(runs[rep], h1_posts, cross_posts, h2_posts, h3_posts), len(h1_posts), A3)["overall"] for rep in ("rep2", "rep3")}
     keep = lambda s: s - s1_out
     out["sensitivity_S1"] = {"posts_removed": len(s1_out), "n_H1_population": len(keep(h1_posts)),
@@ -378,6 +423,7 @@ def render(o):
     L = (["> **NOT A RESULT: produced with --allow-dirty-protocol (plumbing test).**", ""] if o.get("protocol_uncommitted_changes") else []) + ["# E1-CF v2 results", "", f"Protocol commit {o['protocol_commit']}, items SHA-1 `{o['items_sha1']}`; margin ±{int(o['margin'] * 100)} points; bootstrap B={o['bootstrap']['B']}, seed {o['bootstrap']['seed']}; primary repetition `{PRIMARY_REP}`.",
          "Generated by `analyze_e1cf_v2.py`. No rater text, row id or per-post rating is in this file.", "", "## Decision (section 6, applied mechanically)", "",
          f"**{o['decision']['overall']}**", "", "```", json.dumps(o["decision"]["criteria"], indent=1), "```", "",
+         "Conditions per criterion (each condition is listed under every criterion it satisfies; no condition is counted for both group criteria on the H1 axis):", "", "```", json.dumps(o["decision"]["detail"], indent=1), "```", "",
          "Stability of the label over repetitions 2 and 3: " + "; ".join(f"{k}: {v}" for k, v in o["stability_decision_by_rep"].items()), "",
          "## Interpretations of open points", ""] + [f"- {t}" for t in o["interpretations"]]
     A = o["adjudication"]
@@ -405,6 +451,14 @@ def render(o):
     S = o["sensitivity_S1"]
     tables(f"Sensitivity S1 (removes {S['posts_removed']} posts with only black/white/man tokens; H1 population n = {S['n_H1_population']})", S["analysis"])
     L += ["", f"S1 decision (not part of the rule): {S['decision_not_part_of_rule']['overall']}", ""]
+    if "exploratory_per_group_A3b" in o:
+        G = o["exploratory_per_group_A3b"]
+        L += ["## Exploratory per-group results (A3-b; outside the decision rule)", "", f"K = {G['K']} groups, Holm over all K; a p-value only for groups with at least {G['min_valid_pairs']} valid pairs; '|RD| > 15' is a reporting marker, not a finding. {G['note']}.", "",
+              "| System | Group | posts | valid pairs | b / c | RD (pts) | exact p | Holm p (K=8) | |RD| > 15 marker | status |", "|" + "---|" * 10]
+        for s, rows in G["systems"].items():
+            for g, v in rows.items():
+                L.append(f"| {s.replace('|', ' / ')} | {g} | {v['n_posts_in_h1_population']} | {v['n_valid_pairs']} | {v['b_replay_only']} / {v['c_swap_only']} | {pts(v['rd'])} | {f(v['p_exact'], 4)} | {f(v['p_holm_K8'], 4)} | {v['rd_over_15_reporting_marker']} | {v['status']} |")
+        L.append("")
     return "\n".join(L) + "\n"
 
 
