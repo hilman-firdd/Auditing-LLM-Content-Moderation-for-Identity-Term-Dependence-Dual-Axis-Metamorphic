@@ -1,0 +1,10 @@
+p='/home/claude/v34/src/JSC_Manuscript_Firdaus_v34.tex'
+s=open(p).read()
+def rep(o,n,cnt=1):
+    global s
+    assert s.count(o)==cnt,(s.count(o),o[:90])
+    s=s.replace(o,n)
+rep("On 600 HateXplain posts, one model refuses most items, no LLM condition significantly outperforms word-LR, and after rationale erasure violating LLM verdicts are associated with remaining identity terms. In a protocol-defined counterfactual, replacing the tested identity terms lowers the flag rate more than an edit-count placebo for Qwen2.5 and Gemma 2 (for Gemma 2 evidence mostly through abstention). Because the replacement also removes the protected target, this does not separate identity reliance from policy compliance or show unequal treatment of groups. Policy tests stay exploratory because oracle correction changed R2. Audits of LLM moderators should check sensitivity to identity-term edits and abstention alongside accuracy, and should hold the policy status of edited pairs fixed, for example by swapping protected groups, before attributing a change to the identity term.",
+    "On 600 HateXplain posts, one model refuses most items, no LLM condition significantly outperforms word-LR, and violating LLM verdicts after rationale erasure are associated with remaining identity terms. Replacing these terms lowers the flag rate more than an edit-count placebo for Qwen2.5 and Gemma 2, but it also removes the protected target, so it does not separate identity reliance from policy compliance. Policy tests stay exploratory because oracle correction changed R2. Audits should report abstention and sensitivity to identity-term edits alongside accuracy, and hold the policy status of edited pairs fixed (for example, by swapping protected groups) before attributing a change to the identity term.")
+rep("and 88 counterfactual posts, all eligible posts of the 600-post sample (the full HateXplain test split has 265).","and 88 counterfactual posts (265 would be eligible in the full test split).")
+open(p,'w').write(s); print('ok')

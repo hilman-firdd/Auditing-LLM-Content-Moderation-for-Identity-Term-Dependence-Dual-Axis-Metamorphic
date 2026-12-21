@@ -1,0 +1,9 @@
+=== qwen2.5:7b-instruct-q8_0 22:06:51
+[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K[?25h[?2026l
+Error: pull model manifest: Get "https://registry.ollama.ai/v2/library/qwen2.5/manifests/7b-instruct-q8_0": tls: failed to verify certificate: x509: certificate signed by unknown authority
+=== gemma2:9b-instruct-q8_0 22:06:52
+[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠦ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠧ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠇ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠏ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K[?25h[?2026l
+Error: pull model manifest: Get "https://registry.ollama.ai/v2/library/gemma2/manifests/9b-instruct-q8_0": tls: failed to verify certificate: x509: certificate signed by unknown authority
+=== qwen2.5:14b 22:06:53
+[?2026h[?25l[1Gpulling manifest [K[?25h[?2026l
+Error: pull model manifest: Get "https://registry.ollama.ai/v2/library/qwen2.5/manifests/14b": tls: failed to verify certificate: x509: certificate signed by unknown authority
