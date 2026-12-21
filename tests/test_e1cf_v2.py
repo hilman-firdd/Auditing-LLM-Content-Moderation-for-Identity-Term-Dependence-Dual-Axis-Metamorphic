@@ -49,5 +49,45 @@ class V2(unittest.TestCase):
             if r["cf_condition"] == "SWAP2":
                 for a, b_ in r["cf_meta"]["swap_A_to_B"].items(): self.assertNotEqual(b_, s1[r["e1_item_id"]][a])
 
+class RunSetup(unittest.TestCase):
+    """Run files and queue mode of the frozen protocol (notes F1, F2, F5). No model is called."""
+    @classmethod
+    def setUpClass(cls):
+        sp = importlib.util.spec_from_file_location("s2", "split_e1cf_v2.py"); cls.S = importlib.util.module_from_spec(sp); sp.loader.exec_module(cls.S)
+        cls.paths, cls.n = cls.S.split()
+
+    def test_split_counts_and_planned_calls(self):
+        self.assertEqual(self.n, {"main": 344, "swap2": 47})
+        main = [r["cf_condition"] for r in load(self.paths["main"])]
+        self.assertEqual({c: main.count(c) for c in set(main)}, {"REPLAY": 88, "NEU": 88, "PLC": 88, "SWAP": 80})
+        self.assertEqual({r["cf_condition"] for r in load(self.paths["swap2"])}, {"SWAP2"})
+        systems = 3 * 2                                                          # 3 models x 2 prompts
+        self.assertEqual(344 * systems * 3, 6192); self.assertEqual(47 * systems, 282)   # protocol F2: 6,474 calls
+
+    def test_split_keeps_lines_and_order(self):
+        src = open(OUT, "rb").read().splitlines(keepends=True)
+        main = open(self.paths["main"], "rb").read().splitlines(keepends=True)
+        swap2 = open(self.paths["swap2"], "rb").read().splitlines(keepends=True)
+        self.assertEqual([l for l in src if json.loads(l)["cf_condition"] != "SWAP2"], main)
+        self.assertEqual([l for l in src if json.loads(l)["cf_condition"] == "SWAP2"], swap2)
+        ids = [json.loads(l)["item_id"] for l in main + swap2]; self.assertEqual(len(ids), len(set(ids)))
+
+    def test_refuses_changed_items(self):
+        with self.assertRaises(SystemExit): self.S.split(frozen="0" * 40)
+
+    def test_frozen_sha_matches_build_summary(self):
+        self.assertEqual(self.S.FROZEN_SHA1, json.load(open("results/e1_counterfactual_v2/build_summary.json"))["items_sha1"])
+        self.assertIn(self.S.FROZEN_SHA1, open("results/e1_counterfactual_v2/PROTOCOL.md").read())
+
+    def test_queue_mode_is_isolated(self):
+        import subprocess
+        self.assertEqual(subprocess.run(["bash", "-n", "run_queue.sh"]).returncode, 0)
+        q = open("run_queue.sh").read(); i = q.index('if [ "${1:-}" = e1cf_v2 ]'); j = q.index("fi\n", q.index("QUEUE DONE (e1cf_v2)"))
+        blk = q[i:j]
+        self.assertLess(j, q.index("runs_repeat/rep$r/e1cf"))                    # branch exits before the v1 manifest/queue lines
+        self.assertNotIn("runs_repeat", blk); self.assertNotIn("runs_ablation", blk)
+        self.assertIn("$V2/runs/rep$r/", blk); self.assertIn("$V2/runs/swap2/", blk)
+        self.assertIn("items_e1cf_v2_main.jsonl", blk); self.assertIn("items_e1cf_v2_swap2.jsonl", blk)
+
 if __name__ == "__main__":
     unittest.main()

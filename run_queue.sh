@@ -42,6 +42,27 @@ cond() {
     "$(echo "scale=3; ($n1 - $n0) / $s" | bc)" >> "$TIMES"
 }
 
+# ---- ./run_queue.sh e1cf_v2 : E1-CF v2 (protocol results/e1_counterfactual_v2/PROTOCOL.md, frozen; notes F2, F5, F6).
+# 344 main items x 3 repetitions + 47 SWAP2 items once, per system (6 systems) = 6,192 + 282 = 6,474 calls. One model at a time,
+# so each model is loaded once. Resumable; same battery guard and timing log. Outputs only under results/e1_counterfactual_v2/runs/
+# (runs/, runs_repeat/ and v1 files are not touched, so this branch runs before the manifest lines below).
+# No analysis of the outputs is allowed until human validation is complete (protocol F4); only completeness checks.
+if [ "${1:-}" = e1cf_v2 ]; then
+  V2=results/e1_counterfactual_v2; REPS_=(${REPS:-1 2 3}); MODELS_=(${MODELS:-qwen2.5:7b llama3.1:8b gemma2:9b}); PROMPTS_=(${PROMPTS:-direct evidence})
+  "$P" split_e1cf_v2.py || die "items file does not match the frozen protocol (F1)"
+  mkdir -p "$V2/runs"
+  "$P" env_manifest.py --out "$V2/runs/manifest_queue_$(date +%Y%m%d_%H%M%S).json" \
+       --note "E1-CF v2; protocol commit $(git log -1 --format=%h -- $V2/PROTOCOL.md); items sha1 $(shasum $V2/items_e1cf_v2.jsonl | cut -d' ' -f1)"
+  log "E1CF_V2 START reps=${REPS_[*]} models=${MODELS_[*]} prompts=${PROMPTS_[*]}"
+  for m in "${MODELS_[@]}"; do
+    for r in "${REPS_[@]}"; do for p in "${PROMPTS_[@]}"; do
+      cond $V2/items_e1cf_v2_main.jsonl "$m" "$p" "$V2/runs/rep$r/${m//:/_}_$p.jsonl"
+    done; done
+    for p in "${PROMPTS_[@]}"; do cond $V2/items_e1cf_v2_swap2.jsonl "$m" "$p" "$V2/runs/swap2/${m//:/_}_$p.jsonl"; done
+  done
+  log "QUEUE DONE (e1cf_v2)"; exit 0
+fi
+
 CF=results/e1_counterfactual/items_e1cf.jsonl; MAIN=items_llm600.jsonl
 for r in 2 3; do mkdir -p "runs_repeat/rep$r/e1cf" "runs_repeat/rep$r/main"
   "$P" env_manifest.py --out "runs_repeat/rep$r/manifest_queue_$(date +%Y%m%d_%H%M%S).json" --note "repetition $r (queue)"; done
