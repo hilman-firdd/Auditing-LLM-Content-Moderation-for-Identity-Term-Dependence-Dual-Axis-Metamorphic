@@ -1,0 +1,23 @@
+manifest: results/e1_counterfactual_full/runs/manifest_queue_20261221_220616.json
+word-LR done 1325
+char-LR done 1325
+[2026-12-21 22:06:21] E1CF_FULL START models=qwen2.5:7b llama3.1:8b gemma2:9b prompts=direct evidence
+[2026-12-21 22:06:21] qwen2.5:7b direct -> results/e1_counterfactual_full/runs/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/qwen2.5_7b_direct.jsonl
+saved results/e1_counterfactual_full/runs/qwen2.5_7b_direct.jsonl
+[2026-12-21 22:33:24] qwen2.5:7b evidence -> results/e1_counterfactual_full/runs/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/qwen2.5_7b_evidence.jsonl
+saved results/e1_counterfactual_full/runs/qwen2.5_7b_evidence.jsonl
+[2026-12-21 23:05:57] llama3.1:8b direct -> results/e1_counterfactual_full/runs/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/llama3.1_8b_direct.jsonl
+saved results/e1_counterfactual_full/runs/llama3.1_8b_direct.jsonl
+[2026-12-21 23:30:46] llama3.1:8b evidence -> results/e1_counterfactual_full/runs/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/llama3.1_8b_evidence.jsonl
+saved results/e1_counterfactual_full/runs/llama3.1_8b_evidence.jsonl
+[2026-12-21 23:51:29] gemma2:9b direct -> results/e1_counterfactual_full/runs/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/gemma2_9b_direct.jsonl
+saved results/e1_counterfactual_full/runs/gemma2_9b_direct.jsonl
+[2026-12-22 00:46:44] gemma2:9b evidence -> results/e1_counterfactual_full/runs/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/1325 done, 1325 to run -> results/e1_counterfactual_full/runs/gemma2_9b_evidence.jsonl
+saved results/e1_counterfactual_full/runs/gemma2_9b_evidence.jsonl
+[2026-12-22 01:46:05] QUEUE DONE (e1cf_full)

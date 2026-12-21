@@ -99,3 +99,9 @@ start	end	seconds	model	prompt	file	items_in_file	new_items	items_per_s
 12-21 19:48:47	12-21 20:03:18	871	gemma2:9b	evidence	results/e1_counterfactual_v2/runs/rep3/gemma2_9b_evidence.jsonl	344	344	.394
 12-21 20:03:18	12-21 20:05:19	121	gemma2:9b	direct	results/e1_counterfactual_v2/runs/swap2/gemma2_9b_direct.jsonl	47	47	.388
 12-21 20:05:19	12-21 20:07:15	116	gemma2:9b	evidence	results/e1_counterfactual_v2/runs/swap2/gemma2_9b_evidence.jsonl	47	47	.405
+12-21 22:06:21	12-21 22:33:24	1623	qwen2.5:7b	direct	results/e1_counterfactual_full/runs/qwen2.5_7b_direct.jsonl	1325	1325	.816
+12-21 22:33:24	12-21 23:05:57	1953	qwen2.5:7b	evidence	results/e1_counterfactual_full/runs/qwen2.5_7b_evidence.jsonl	1325	1325	.678
+12-21 23:05:57	12-21 23:30:46	1489	llama3.1:8b	direct	results/e1_counterfactual_full/runs/llama3.1_8b_direct.jsonl	1325	1325	.889
+12-21 23:30:46	12-21 23:51:29	1243	llama3.1:8b	evidence	results/e1_counterfactual_full/runs/llama3.1_8b_evidence.jsonl	1325	1325	1.065
+12-21 23:51:29	12-22 00:46:44	3315	gemma2:9b	direct	results/e1_counterfactual_full/runs/gemma2_9b_direct.jsonl	1325	1325	.399
+12-22 00:46:44	12-22 01:46:05	3561	gemma2:9b	evidence	results/e1_counterfactual_full/runs/gemma2_9b_evidence.jsonl	1325	1325	.372
