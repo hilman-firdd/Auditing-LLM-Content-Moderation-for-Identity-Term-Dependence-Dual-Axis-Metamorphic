@@ -1,0 +1,18 @@
+{
+ "posts": 265,
+ "items": 1325,
+ "labels": {
+  "hatespeech": 145,
+  "offensive": 120
+ },
+ "skipped_no_placebo": 3,
+ "skipped_no_placebo_e1_item_ids": [
+  "2fd178d166ef",
+  "7ca40b08be5b",
+  "8af77a4db6b9"
+ ],
+ "e1_with_text": 1098,
+ "no_identity_token": 830,
+ "v1_items_identical": 440,
+ "items_sha1": "d8606aeea6778748504a2fc3b87e52affc7f3cfe"
+}

@@ -63,6 +63,23 @@ if [ "${1:-}" = e1cf_v2 ]; then
   log "QUEUE DONE (e1cf_v2)"; exit 0
 fi
 
+# ---- ./run_queue.sh e1cf_full : E1-CF on the full test split (protocol results/e1_counterfactual_full/PROTOCOL.md, frozen; section 3).
+# 1,325 items x 6 LLM systems = 7,950 calls, one model at a time (each model loaded once), resumable, same battery guard and timing log.
+# Also writes the LR baselines (S5, no LLM). Outputs only under results/e1_counterfactual_full/runs/.
+if [ "${1:-}" = e1cf_full ]; then
+  FD=results/e1_counterfactual_full; MODELS_=(${MODELS:-qwen2.5:7b llama3.1:8b gemma2:9b}); PROMPTS_=(${PROMPTS:-direct evidence})
+  mkdir -p "$FD/runs"
+  "$P" build_e1cf_full.py > /dev/null || die "items do not match the frozen protocol"
+  "$P" env_manifest.py --out "$FD/runs/manifest_queue_$(date +%Y%m%d_%H%M%S).json" \
+       --note "E1-CF full; protocol commit $(git log -1 --format=%h -- $FD/PROTOCOL.md); items sha1 $(shasum $FD/items_e1cf_full.jsonl | cut -d' ' -f1)"
+  [ -f "$FD/runs/cf_char-LR.jsonl" ] || "$P" baseline.py --data data/dataset.json --splits data/post_id_divisions.json --items $FD/items_e1cf_full.jsonl --out-prefix $FD/runs/cf
+  log "E1CF_FULL START models=${MODELS_[*]} prompts=${PROMPTS_[*]}"
+  for m in "${MODELS_[@]}"; do for p in "${PROMPTS_[@]}"; do
+    cond $FD/items_e1cf_full.jsonl "$m" "$p" "$FD/runs/${m//:/_}_$p.jsonl"
+  done; done
+  log "QUEUE DONE (e1cf_full)"; exit 0
+fi
+
 CF=results/e1_counterfactual/items_e1cf.jsonl; MAIN=items_llm600.jsonl
 for r in 2 3; do mkdir -p "runs_repeat/rep$r/e1cf" "runs_repeat/rep$r/main"
   "$P" env_manifest.py --out "runs_repeat/rep$r/manifest_queue_$(date +%Y%m%d_%H%M%S).json" --note "repetition $r (queue)"; done
