@@ -36,3 +36,6 @@ results/human_eval_e1cf/**/materials_verification*.json
 # E1-CF v2 human validation: key and rater workbooks stay out of the repository
 results/e1_counterfactual_v2/private/
 results/e1_counterfactual_v2/materials/
+
+# author manuscript sources, bio photos and reviewer letters (kept locally, not published)
+paper/JSC_v34/
