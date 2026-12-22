@@ -35,6 +35,7 @@ Randomness: bootstrap seed 42. B = 2000 for pooled and kappa intervals, B = 5000
 | `oracle_validity_analysis.csv` | Oracle validity per MR/stratum, and per system: A (original oracle, all items), B (validated subset, original oracle), C (validated subset, corrected oracle), D (population estimate), E (contamination bounds). |
 | `statistical_analysis.json` | Units of analysis, test families, transition matrices, McNemar/Holm results, I3 analysis, agreement, residual-identity analysis, model metadata. |
 | `before_after.csv` | Initial vs audited value per finding and system. |
+| `CORRECTIONS_ACI_v4.md` | Reporting corrections for ACI v4 (E2 denominator, I3 screening, I1 swap map, R2 denominator, adjudicator procedure); no raw data or earlier result file changed. |
 
 ### Metric definitions (denominator = all items of the MR for that system unless stated)
 

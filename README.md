@@ -82,6 +82,7 @@ Hasil kanonis untuk naskah. Hanya membaca `runs/`, item, dan lembar validasi; ti
 - `response_classifier.py`: enam kategori respons (VALID_VERDICT, ABSTENTION, REFUSAL, UNPARSEABLE, GENERATION_ERROR, EMPTY_RESPONSE) dari teks mentah.
 - `audit_metrics.py`: coverage, akurasi bersyarat, tingkat refusal/abstensi, transisi E1/E2/R2/R3, uji I1 vs I2 dengan Holm, analisis I3, validitas oracle bertingkat, dan sensitivitas.
 - Laporan: `results/audited/audit_report.md`; konfigurasi dan log perubahan: `results/audited/reproducibility_notes.md`.
+- Koreksi pelaporan untuk naskah ACI v4 (penyebut E2, I3, peta swap I1, R2, prosedur pemutus): `results/audited/CORRECTIONS_ACI_v4.md`.
 - Lingkungan Python ada di `~/.venvs/modkit` (di luar folder iCloud). `.venv/` lama di folder ini sudah dihapus karena sebagian file-nya dipindahkan macOS ke iCloud; buat ulang lingkungan dengan perintah di `results/audited/reproducibility_notes.md` §1.
 
 ## Revisi v10 — pekerjaan yang butuh data baru (11 Nov 2026)
