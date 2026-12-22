@@ -43,30 +43,30 @@ The check "llama direct refusal CI [53.4, 59.0]" used to compute a Wilson interv
 
 - `posthoc_e1_retention.py` now writes `results/posthoc_e1_retention.json` (run `python3 paper/posthoc_e1_retention.py . results` before `gen_tables.py`).
 - `gen_tables.py`: the E1 table's retention block prints kept/n with and without a residual identity term and the post hoc retention OR (exact conditional CI); the R2 control stratum is labelled "non-ambiguous".
-- Manuscript source: `JSC_v25/JSC_Manuscript_Firdaus_v26.tex`; `JSC_v25/build.sh` builds v26. Response to the audit: `revisi_v25/RESPON_AUDIT_10_v26.md`.
+- Manuscript source: `JSC_v25/JSC_Manuscript_Firdaus_v26.tex`; `JSC_v25/build.sh` builds v26. Response to the audit: `RESPON_AUDIT_10_v26.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## v27 changes (19 Nov 2026, audit #11)
 
 - `gen_tables.py`: the E1 table prints the Holm p of the post hoc retention tests (family F_RET, 8 systems, corrected separately from F_R).
-- Manuscript source `JSC_v25/JSC_Manuscript_Firdaus_v27.tex` (built by `JSC_v25/build.sh`); response: `revisi_v25/RESPON_AUDIT_11_v27.md`.
+- Manuscript source `JSC_v25/JSC_Manuscript_Firdaus_v27.tex` (built by `JSC_v25/build.sh`); response: `RESPON_AUDIT_11_v27.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## v28 (19 Nov 2026, audit #12)
 
-Text-only revision of the manuscript (`JSC_v25/JSC_Manuscript_Firdaus_v28.tex`, built by `JSC_v25/build.sh`); no change to the analysis code. Response: `revisi_v25/RESPON_AUDIT_12_v28.md`.
+Text-only revision of the manuscript (`JSC_v25/JSC_Manuscript_Firdaus_v28.tex`, built by `JSC_v25/build.sh`); no change to the analysis code. Response: `RESPON_AUDIT_12_v28.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## v29 (19 Nov 2026, audit #13)
 
 - `supp_e1cf_transitions.py` (new): Supplementary Table S1, PLC -> NEU response transitions per LLM condition, from the raw E1-CF responses; asserts n, b, c against `results/e1_counterfactual/analysis.json`; writes `results/e1cf_transitions.json` and `JSC_v25/tables/tab_s1_body.tex`.
 - `gen_tables.py`: the R3 cell of the policy table is verdict changed / pairs with ORIG and R3 both answered (%).
-- Manuscript `JSC_v25/JSC_Manuscript_Firdaus_v29.tex`, supplement `JSC_v25/JSC_Supplement_v29.tex` (both built by `JSC_v25/build.sh`); response `revisi_v25/RESPON_AUDIT_13_v29.md`.
+- Manuscript `JSC_v25/JSC_Manuscript_Firdaus_v29.tex`, supplement `JSC_v25/JSC_Supplement_v29.tex` (both built by `JSC_v25/build.sh`); response `RESPON_AUDIT_13_v29.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## v30 (19 Nov 2026, audit #14)
 
-Text-only: §3.7 opening wording, Supplementary Table S1 label and reconciliation sentence, cover letter mentions the supplement. `JSC_v25/build.sh` builds v30, the supplement, and (with `pdfunite`) a merged review copy. Response: `revisi_v25/RESPON_AUDIT_14_v30.md`.
+Text-only: §3.7 opening wording, Supplementary Table S1 label and reconciliation sentence, cover letter mentions the supplement. `JSC_v25/build.sh` builds v30, the supplement, and (with `pdfunite`) a merged review copy. Response: `RESPON_AUDIT_14_v30.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## v31 (19 Nov 2026, audit #16)
 
-Text-only revision (`JSC_v25/JSC_Manuscript_Firdaus_v31.tex`): REPLAY−PLC values reported, 84-post analysis labelled as a sensitivity analysis, comparison claims limited to the works examined, E1-CF effect size in the abstract. `JSC_v25/build.sh` builds v31; the upload set (manuscript, supplement, cover letter, Figure 1 as TIFF/EPS/JPEG) is in `JSC_v25/submission_v31/`. Response: `revisi_v25/RESPON_AUDIT_16_v31.md`.
+Text-only revision (`JSC_v25/JSC_Manuscript_Firdaus_v31.tex`): REPLAY−PLC values reported, 84-post analysis labelled as a sensitivity analysis, comparison claims limited to the works examined, E1-CF effect size in the abstract. `JSC_v25/build.sh` builds v31; the upload set (manuscript, supplement, cover letter, Figure 1 as TIFF/EPS/JPEG) is in `JSC_v25/submission_v31/`. Response: `RESPON_AUDIT_16_v31.md` (kept locally in `revisi_v25/`, not tracked in git).
 
 ## Related, not in this folder
 
