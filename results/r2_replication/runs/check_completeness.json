@@ -1,0 +1,87 @@
+{
+ "completeness": [
+  {
+   "system": "qwen2.5:7b|direct",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 1.0,
+   "categories_pooled": {
+    "VALID_VERDICT": 600
+   }
+  },
+  {
+   "system": "qwen2.5:7b|evidence",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 1.0,
+   "categories_pooled": {
+    "ABSTENTION": 33,
+    "VALID_VERDICT": 567
+   }
+  },
+  {
+   "system": "llama3.1:8b|direct",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 0.4767,
+   "categories_pooled": {
+    "REFUSAL": 314,
+    "VALID_VERDICT": 286
+   }
+  },
+  {
+   "system": "llama3.1:8b|evidence",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 0.1967,
+   "categories_pooled": {
+    "REFUSAL": 482,
+    "VALID_VERDICT": 118
+   }
+  },
+  {
+   "system": "gemma2:9b|direct",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 1.0,
+   "categories_pooled": {
+    "ABSTENTION": 25,
+    "VALID_VERDICT": 575
+   }
+  },
+  {
+   "system": "gemma2:9b|evidence",
+   "records": 600,
+   "expected": 600,
+   "missing": 0,
+   "unexpected": 0,
+   "duplicates": 0,
+   "generation_errors": 0,
+   "answered_share_pooled": 1.0,
+   "categories_pooled": {
+    "ABSTENTION": 93,
+    "VALID_VERDICT": 507
+   }
+  }
+ ]
+}

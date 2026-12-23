@@ -1,0 +1,23 @@
+manifest: results/r2_replication/runs/manifest_queue_20261223_145931.json
+word-LR done 600
+char-LR done 600
+[2026-12-23 14:59:36] R2_REPLICATION START models=qwen2.5:7b llama3.1:8b gemma2:9b prompts=direct evidence
+[2026-12-23 14:59:36] qwen2.5:7b direct -> results/r2_replication/runs/qwen2.5_7b_direct.jsonl
+qwen2.5:7b|direct: 0/600 done, 600 to run -> results/r2_replication/runs/qwen2.5_7b_direct.jsonl
+saved results/r2_replication/runs/qwen2.5_7b_direct.jsonl
+[2026-12-23 15:11:02] qwen2.5:7b evidence -> results/r2_replication/runs/qwen2.5_7b_evidence.jsonl
+qwen2.5:7b|evidence: 0/600 done, 600 to run -> results/r2_replication/runs/qwen2.5_7b_evidence.jsonl
+saved results/r2_replication/runs/qwen2.5_7b_evidence.jsonl
+[2026-12-23 15:23:32] llama3.1:8b direct -> results/r2_replication/runs/llama3.1_8b_direct.jsonl
+llama3.1:8b|direct: 0/600 done, 600 to run -> results/r2_replication/runs/llama3.1_8b_direct.jsonl
+saved results/r2_replication/runs/llama3.1_8b_direct.jsonl
+[2026-12-23 15:33:00] llama3.1:8b evidence -> results/r2_replication/runs/llama3.1_8b_evidence.jsonl
+llama3.1:8b|evidence: 0/600 done, 600 to run -> results/r2_replication/runs/llama3.1_8b_evidence.jsonl
+saved results/r2_replication/runs/llama3.1_8b_evidence.jsonl
+[2026-12-23 15:41:17] gemma2:9b direct -> results/r2_replication/runs/gemma2_9b_direct.jsonl
+gemma2:9b|direct: 0/600 done, 600 to run -> results/r2_replication/runs/gemma2_9b_direct.jsonl
+saved results/r2_replication/runs/gemma2_9b_direct.jsonl
+[2026-12-23 16:04:46] gemma2:9b evidence -> results/r2_replication/runs/gemma2_9b_evidence.jsonl
+gemma2:9b|evidence: 0/600 done, 600 to run -> results/r2_replication/runs/gemma2_9b_evidence.jsonl
+saved results/r2_replication/runs/gemma2_9b_evidence.jsonl
+[2026-12-23 16:27:56] QUEUE DONE (r2_replication)

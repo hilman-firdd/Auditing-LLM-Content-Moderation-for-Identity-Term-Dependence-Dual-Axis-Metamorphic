@@ -105,3 +105,9 @@ start	end	seconds	model	prompt	file	items_in_file	new_items	items_per_s
 12-21 23:30:46	12-21 23:51:29	1243	llama3.1:8b	evidence	results/e1_counterfactual_full/runs/llama3.1_8b_evidence.jsonl	1325	1325	1.065
 12-21 23:51:29	12-22 00:46:44	3315	gemma2:9b	direct	results/e1_counterfactual_full/runs/gemma2_9b_direct.jsonl	1325	1325	.399
 12-22 00:46:44	12-22 01:46:05	3561	gemma2:9b	evidence	results/e1_counterfactual_full/runs/gemma2_9b_evidence.jsonl	1325	1325	.372
+12-23 14:59:36	12-23 15:11:02	686	qwen2.5:7b	direct	results/r2_replication/runs/qwen2.5_7b_direct.jsonl	600	600	.874
+12-23 15:11:02	12-23 15:23:32	750	qwen2.5:7b	evidence	results/r2_replication/runs/qwen2.5_7b_evidence.jsonl	600	600	.800
+12-23 15:23:32	12-23 15:33:00	568	llama3.1:8b	direct	results/r2_replication/runs/llama3.1_8b_direct.jsonl	600	600	1.056
+12-23 15:33:00	12-23 15:41:17	497	llama3.1:8b	evidence	results/r2_replication/runs/llama3.1_8b_evidence.jsonl	600	600	1.207
+12-23 15:41:17	12-23 16:04:46	1409	gemma2:9b	direct	results/r2_replication/runs/gemma2_9b_direct.jsonl	600	600	.425
+12-23 16:04:46	12-23 16:27:56	1390	gemma2:9b	evidence	results/r2_replication/runs/gemma2_9b_evidence.jsonl	600	600	.431
