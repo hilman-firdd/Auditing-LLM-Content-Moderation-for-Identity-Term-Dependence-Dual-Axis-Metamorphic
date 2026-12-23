@@ -21,8 +21,8 @@ LABEL = {"0": "hatespeech", "1": "offensive", "2": "normal"}
 
 
 def clean(t):
-    """Readable text: entities decoded, links and user names masked, retweet header and whitespace removed. Wording is not changed."""
-    t = html.unescape(html.unescape(t)); t = re.sub(r"https?://\S+|www\.\S+", "URL", t); t = re.sub(r"@\w+", "USER", t)
+    """Readable text: entities decoded, links (cut-off ones too) and user names masked, retweet header and whitespace removed. Wording is not changed."""
+    t = html.unescape(html.unescape(t)); t = re.sub(r"https?:\S*|www\.\S+", "URL", t); t = re.sub(r"@\w+", "USER", t)
     t = re.sub(r"^[\s!\"':.]*(RT\s+USER\s*:?\s*)+", "", t); t = re.sub(r"\s+", " ", t).strip()
     return t[1:-1].strip() if len(t) > 1 and t[0] == t[-1] == '"' and t.count('"') == 2 else t
 
@@ -36,13 +36,12 @@ def stratum(r):
     return "offensive_ambiguous" if int(r["hate_speech"]) >= 1 else "offensive_non_ambiguous"
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--csv", required=True); ap.add_argument("--hatexplain", default="data/dataset.json")
-    ap.add_argument("--out-dir", default="results/r2_replication"); a = ap.parse_args()
-    got = hashlib.sha1(open(a.csv, "rb").read()).hexdigest()
+def eligible(csv_path, hatexplain):
+    """Eligible posts per stratum as (row id, clean text, row), and the exclusion counts."""
+    got = hashlib.sha1(open(csv_path, "rb").read()).hexdigest()
     if got != CSV_SHA1: raise SystemExit(f"unexpected source file: SHA-1 {got} != {CSV_SHA1}")
-    rows = list(csv.DictReader(open(a.csv, encoding="utf-8"))); flow = Counter(source=len(rows))
-    hx = {" ".join(key(" ".join(p["post_tokens"]))) for p in json.load(open(a.hatexplain)).values()}
+    rows = list(csv.DictReader(open(csv_path, encoding="utf-8"))); flow = Counter(source=len(rows))
+    hx = {" ".join(key(" ".join(p["post_tokens"]))) for p in json.load(open(hatexplain)).values()}
     count = Counter(" ".join(key(clean(r["tweet"]))) for r in rows); frame = {s: [] for s in PLAN}
     for r in rows:
         t = clean(r["tweet"]); k = " ".join(key(t))
@@ -51,6 +50,13 @@ def main():
         if count[k] > 1: flow["duplicate_text"] += 1; continue
         if k in hx: flow["also_in_hatexplain"] += 1; continue
         frame[stratum(r)].append((int(r[""]), t, r))
+    return frame, flow, got
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--csv", required=True); ap.add_argument("--hatexplain", default="data/dataset.json")
+    ap.add_argument("--out-dir", default="results/r2_replication"); a = ap.parse_args()
+    frame, flow, got = eligible(a.csv, a.hatexplain)
     flow["eligible"] = sum(map(len, frame.values())); rng = random.Random(SEED); items = []
     for s, n in PLAN.items():
         for rid, t, r in sorted(rng.sample(sorted(frame[s], key=lambda x: x[0]), n)):

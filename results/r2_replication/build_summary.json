@@ -1,0 +1,26 @@
+{
+ "source_sha1": "3aa4ad3e7816294920a0e788fdfb5bad94bdd242",
+ "flow": {
+  "source": 24783,
+  "not_three_annotators": 1976,
+  "duplicate_text": 627,
+  "fewer_than_three_words": 599,
+  "also_in_hatexplain": 2,
+  "eligible": 21579
+ },
+ "eligible_per_stratum": {
+  "offensive_ambiguous": 2665,
+  "offensive_non_ambiguous": 13919,
+  "hatespeech": 1299,
+  "normal": 3696
+ },
+ "sampled_per_stratum": {
+  "offensive_ambiguous": 100,
+  "offensive_non_ambiguous": 100,
+  "hatespeech": 50,
+  "normal": 50
+ },
+ "items": 600,
+ "items_sha1": "fb79f11c2dc63189b7d42328b9c2a35ae64be8da",
+ "max_words": 30
+}

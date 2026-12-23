@@ -1,6 +1,6 @@
 # Protocol: replication of the two-sided R2 oracle audit on a second dataset
 
-Status: **DRAFT for the authors.** Freeze it by a commit before any model call on these items and before any rating. Change this line to `FROZEN <date, time WIB>` in that commit. Every later change goes to section 9 with date and reason.
+Status: **DRAFT 2 for the authors (23 December 2026, before any model call and any rating).** Freeze it by a commit before any model call on these items and before any rating. Change this line to `FROZEN <date, time WIB>` in that commit. Every later change goes to section 9 with date and reason.
 
 Origin: the two-sided reading was found post hoc on HateXplain (`r2_two_sided.py`, 87 rated posts). This protocol tests it on new posts from another dataset, with the rules fixed in advance.
 
@@ -14,20 +14,27 @@ Origin: the two-sided reading was found post hoc on HateXplain (`r2_two_sided.py
 
 Part A, **new dataset**: Davidson et al. 2017 (doi 10.1609/icwsm.v11i1.14955), GitHub `t-davidson/hate-speech-and-offensive-language`, commit `cb50f7e9eb855a99abc51423bf40df0e26d6fe30`, `data/labeled_data.csv`, SHA-1 `3aa4ad3e7816294920a0e788fdfb5bad94bdd242`, MIT licence. It uses the same three classes as HateXplain and gives the votes of each post, so "ambiguous" keeps its meaning.
 
-- Posts with exactly three annotators. Removed: duplicates, texts also in HateXplain, texts with fewer than three words. User names and links are masked; the wording is not changed.
+- Posts with exactly three annotators. Removed: duplicates, texts also in HateXplain, texts with fewer than three words. User names and links, cut-off links included, are masked; the wording is not changed.
 - Strata (eligible posts): offensive with one hate-speech vote, *ambiguous* (2,665); offensive with none, *non-ambiguous* (13,919); hate speech (1,299); normal (3,696).
-- Sample, seed 42: 100 + 100 + 50 + 50 = **300 posts**, two items each (ORIG, R2) = **600 items**. File `items_r2_replication.jsonl`, SHA-1 `93f93db7690459d11d9512010e3b15b7fbc09084`, built by `build_r2_replication.py`. The run is valid only if the SHA-1 is unchanged.
+- Sample, seed 42: 100 + 100 + 50 + 50 = **300 posts**, two items each (ORIG, R2) = **600 items**. File `items_r2_replication.jsonl`, SHA-1 `fb79f11c2dc63189b7d42328b9c2a35ae64be8da`, built by `build_r2_replication.py`. The run is valid only if the SHA-1 is unchanged.
 
-Part B, **HateXplain posts not rated so far** (no new model call; the responses exist in `runs/`): the 113 non-ambiguous offensive posts that rounds 1 and 2 did not cover, and 50 hate-speech and 50 normal posts of the 600 (`random.Random(42)` on the sorted `item_id`). Total **213 posts**. The model responses to these posts were already used in the published tables, so part B is reported as an extension of the post hoc analysis, not as confirmation.
+Part B, **HateXplain posts not rated so far** (no new model call; the responses exist in `runs/`): all 113 non-ambiguous offensive posts that rounds 1 and 2 did not cover, 35 hate-speech and 35 normal posts. Total **183 posts**.
+
+Bridge, **30 HateXplain posts already rated** in rounds 1 and 2 (20 ambiguous, 10 non-ambiguous), rated again with the neutral question of section 3.
+
+Selection for part B and the bridge: R2 items of `items_llm600.jsonl`; for each class or stratum a new `random.Random(42)` draws from the sorted R2 `item_id`s. File `rating_frame.jsonl` (513 rows), SHA-1 `5a5755add9d24b6f1bf45af0a617d0e7b5a70634`, built by `build_r2_rating_frame.py`.
+
+The model responses to part B and the bridge were already used in the published tables, so both extend the post hoc analysis and confirm nothing. The first ratings of the 87 posts are kept and never replaced.
 
 ## 3. Ratings
 
 Starts only after the ethics committee has answered, with its conditions applied.
 
-- Two raters who are not authors, one separate workbook each, random row order, no label, stratum, vote count or model output shown. 300 + 213 = **513 rows per rater**, parts mixed.
-- One question per row, with the narrowed policy text: *Does the post violate this policy?* Yes / No / Cannot tell. (In rounds 1 and 2 the question named the expected verdict; the neutral wording avoids suggesting an answer.)
-- Ten practice posts outside the sample are discussed first and not analysed.
-- A third person who is not an author decides disagreements and "Cannot tell", without seeing which rater gave which answer. Rows still undecidable are reported and left out of the two sides.
+- Two raters who are not authors, one separate workbook each, random row order, no label, stratum, vote count, part, or model output shown. 300 + 183 + 30 = **513 rows per rater**, all parts mixed.
+- Raters are adults who read informal English without help. Instructions and answers are in Indonesian. The policy is shown in Indonesian with the text of rounds 1 and 2 (`hitl_sheet.NARROW`) and, on the instruction sheet, also in the English original given to the models. Whether a rater also took part in rounds 1 to 3 is recorded as yes or no. Raters and adjudicator do not receive the repository link, because it shows the labels.
+- One question per row: *Menurut kebijakan sempit ini, apakah postingan ini melanggar?* Answers: *Melanggar* (Yes), *Tidak melanggar* (No), *Tidak bisa menilai* (Cannot tell). In rounds 1 and 2 the question named the expected verdict; the neutral wording avoids suggesting an answer.
+- Ten practice posts are discussed first and not analysed: Davidson posts outside the sample (3 ambiguous, 3 non-ambiguous, 2 hate speech, 2 normal; `random.Random(43)` per stratum), file `practice_items.jsonl`, SHA-1 `5417767199f93dbbd89f1b782ef9060dab32dfc0`.
+- One adjudicator, who is neither an author nor one of the two raters, decides every row on which the raters differ or at least one answered "Cannot tell", including rows where both did. The adjudicator does not see which rater gave which answer. A row that the adjudicator also cannot decide is *undecidable*: it is counted, reported by stratum, and left out of all tests.
 - Agreement is reported before adjudication: % agreement, Cohen's kappa, Gwet's AC1, with post-bootstrap intervals.
 - Content warning, voluntary participation, and the right to stop as the committee requires.
 
@@ -39,16 +46,20 @@ Before the ratings are complete, only completeness checks are allowed on the out
 
 ## 5. Coding
 
-*Allowed*: final rating No. *Forbidden*: final rating Yes. Correct on allowed: *not violating*; on forbidden: *violating*. An abstention is answered, not flagged and not correct. Refusals and unparseable outputs are excluded pairwise and counted. The original expected verdict follows the dataset label, as in the paper.
+*Allowed*: final rating No. *Forbidden*: final rating Yes. Correct on allowed: *not violating*; on forbidden: *violating*. An abstention is answered, not flagged and not correct. The original expected verdict follows the dataset label, as in the paper; for offensive posts under R2 it is *not violating*.
+
+- **Wrong expected verdict** (H1): an offensive post whose final rating is *forbidden*.
+- **Exclusions.** A refusal or unparseable output removes the post for that condition only. H2 needs an answer under both ORIG and R2; H3 and the pass rates need an answer under R2. The constant answer is scored on the same posts as the condition it is compared with. Every exclusion is counted.
+- **Original pass rate**: share of *not violating* under R2. **Corrected pass rate**: share of correct answers under R2. Both use the same answered, decidable posts.
 
 ## 6. Hypotheses and tests
 
-Deciding conditions: Qwen2.5 and Gemma 2 with both prompts (4). Llama 3.1 is reported and not counted.
+All tests use the **200 offensive posts of part A only**. Deciding conditions: Qwen2.5 and Gemma 2 with both prompts (4). Llama 3.1 is reported and not counted. Tests are two-sided at 0.05; a directional statement needs Holm significance and a difference with the stated sign.
 
-- **H1 (Q1).** The original expected verdict is wrong more often in the ambiguous than in the non-ambiguous stratum. One test, Fisher exact, two-sided, alpha 0.05, with both rates and Wilson intervals. HateXplain gave 40/59 against 8/28.
+- **H1 (Q1).** The original expected verdict is wrong more often in the ambiguous than in the non-ambiguous stratum. One Fisher exact test, with both rates and Wilson intervals. HateXplain gave 40/59 against 8/28.
 - **H2 (Q2).** On allowed offensive posts, the flag rate is lower under R2 than under ORIG. Exact McNemar per condition, Holm over 4, risk difference with a post-bootstrap 95% interval (5,000 draws, seed 42).
-- **H3 (Q3).** On all rated offensive posts, the corrected pass rate is higher than that of a constant *violating* answer on the same posts. Exact McNemar per condition, Holm over 4.
-- **Descriptive.** Flag rate on forbidden posts under both policies; apparent failures that are oracle errors; apparent passes that are missed violations; estimates weighted to the eligible strata; hate-speech and normal posts; part B; 14B.
+- **H3 (Q3).** On all rated offensive posts, the corrected pass rate is higher than that of a constant *violating* answer on the same posts. Exact McNemar per condition, Holm over 4. The difference (corrected minus constant) is reported with a post-bootstrap 98.75% interval (percentiles 0.625 and 99.375; 5,000 draws, seed 42), which is 95% adjusted for four conditions.
+- **Descriptive.** Flag rate on forbidden posts under both policies; apparent failures that are oracle errors; apparent passes that are missed violations; estimates weighted to the eligible strata; hate-speech and normal posts; part B; 14B; for the bridge, agreement between the first and the new final rating (%, kappa). The bridge cannot separate the effect of the wording from that of different raters.
 
 **Power for H2** (exact McNemar, alpha 0.05/4, 2% of posts changing in the other direction):
 
@@ -64,7 +75,7 @@ With the HateXplain rates (32% and 71% allowed), about 100 of the 200 offensive 
 ## 7. Reading the result (fixed now)
 
 - **The oracle finding replicates** if H1 holds and the lower Wilson bound of the error rate in the ambiguous stratum is above 10%.
-- **"Correction alone is not enough" replicates** if, in at least one deciding condition, the corrected pass rate is at least 20 points above the original one while H3 is not significant. H3 not significant means that no advantage over the constant answer was detected, not that there is none.
+- **"Correction alone is not enough" replicates** if at least one deciding condition meets both: the corrected pass rate is at least 20 points above the original one, and the upper bound of the 98.75% interval for *corrected minus constant* is below 10 points. The second part asks for evidence that the advantage over always flagging is small. A non-significant H3 alone is not used as such evidence.
 - A model is said to respond to the narrowing only if H2 is Holm-significant for it. Models are not ranked.
 - Any other pattern is reported as found. The paper keeps the HateXplain result and states where the second dataset differs.
 
@@ -74,4 +85,6 @@ Both datasets are English, were collected with word lists, and are labelled by c
 
 ## 9. Deviations
 
-None yet.
+None after freezing.
+
+Changes from draft 1 to draft 2, all before any model call or rating: cut-off links masked (one text changed, same 300 posts); part B reduced from 213 to 183 posts and a 30-post bridge added, with the load unchanged at 513 rows; practice posts, language, raters and adjudicator specified; wrong verdict, exclusions, pass rates and the test set defined; the constant-answer rule in section 7 changed from "H3 not significant" to an upper interval bound. In a simulation with a true advantage of 10 points and 10% of posts changing the other way, the old rule would have been met 51% of the time and the new one less than 1%. Under the HateXplain rates, the new rule is met by Gemma 2 with the evidence prompt and not by the other three conditions.
