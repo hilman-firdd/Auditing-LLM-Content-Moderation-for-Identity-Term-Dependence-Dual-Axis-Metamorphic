@@ -140,7 +140,8 @@ def read_first(path):
 
 
 def find_runs(d, name):
-    for f in (name, "llm600_" + name):
+    """Run file of a system: <name>, llm600_<name> (HateXplain runs) or lr_<name> (reference classifiers of this replication)."""
+    for f in (name, "llm600_" + name, "lr_" + name):
         p = os.path.join(d, f + ".jsonl")
         if os.path.exists(p): return p
 
@@ -257,11 +258,13 @@ def analyse(a):
     both = [p for p in ratings if ratings[p][0] and ratings[p][1]]
     if both: res["ratings"]["agreement_before_adjudication"] = agreement([ratings[p][0] for p in both], [ratings[p][1] for p in both])
     # systems
-    systems = {}
+    systems = {}; warnings = []
+    def warn(msg): warnings.append(msg); print("WARNING: " + msg, file=sys.stderr)
     for n in DECIDING + REPORTED + DESCRIPTIVE:
         f = find_runs(a.runs_dir, n)
         if f is None:
             if n in DECIDING and not a.allow_draft: raise SystemExit(f"no run file for deciding condition {n}")
+            if n in DESCRIPTIVE: warn(f"part A: no run file for descriptive system {n} in {a.runs_dir}; it is missing from the part A tables")
             continue
         systems[n] = load_answers(f)
     ans_all = dict(systems); ans_all["constant_violating"] = constant_system(partA, side, pair)
@@ -308,7 +311,9 @@ def analyse(a):
         outB = {}
         for n in DECIDING + REPORTED + DESCRIPTIVE:
             f = find_runs(a.partb_runs_dir, n)
-            if f is None: continue
+            if f is None:
+                if n in DESCRIPTIVE: warn(f"part B: no run file for descriptive system {n} in {a.partb_runs_dir}; it is missing from the part B tables")
+                continue
             ans = load_answers(f); outB[n] = {}
             for lab in ("offensive", "hatespeech", "normal"):
                 ps = [p for p in pb if pairB[p]["ORIG"]["label"] == lab]
@@ -327,6 +332,7 @@ def analyse(a):
             e.update({"percent_agreement": m["percent_agreement"], "cohen_kappa": m["cohen_kappa"], "ci95_post_bootstrap": {"percent": m["percent_agreement_ci95_post_bootstrap"], "kappa": m["cohen_kappa_ci95_post_bootstrap"]},
                       "cells_first_by_new": dict(Counter(f"{x} -> {y}" for x, y in pairs))})
         res["bridge_descriptive"] = e
+    res["warnings"] = warnings
     return res
 
 
@@ -341,6 +347,7 @@ def render(r):
         g = r["H3"][n]
         L.append(f"| {n} | {e['n_pairs']} | {e['flag_original']} to {e['flag_narrowed']} | {e['drop']} {e['drop_ci95_post_bootstrap']} | {e['holm_p_over_4']:.4g} | {g['model_pass']}/{g['constant_pass']} of {g['n']} | {g['difference']} {g['difference_ci98.75_post_bootstrap']} | {g['holm_p_over_4']:.4g} |")
     L += ["", "## Reading (protocol section 7)", "", *(f"- {k}: {v}" for k, v in r["reading"].items()), ""]
+    if r.get("warnings"): L += ["## Warnings", "", *(f"- {w}" for w in r["warnings"]), ""]
     return "\n".join(L)
 
 

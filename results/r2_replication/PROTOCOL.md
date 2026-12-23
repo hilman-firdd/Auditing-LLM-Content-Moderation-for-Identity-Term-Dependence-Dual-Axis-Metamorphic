@@ -85,6 +85,9 @@ Both datasets are English, were collected with word lists, and are labelled by c
 
 ## 9. Deviations
 
-None after freezing.
+- **D1, 23 December 2026 (before any rating).** Section 3 said that ratings start only after the ethics committee has answered. The authors decided to start without an ethics-committee review. No review was requested, and no approval or exemption is claimed; the paper says so. The other safeguards of section 3 stay and are applied by the authors: adult volunteers, a content warning before the first row, written agreement to take part, and the right to skip rows, pause or stop without consequence.
+- **D2, 23 December 2026 (before any rating).** `analyze_r2_replication.py` looked for the reference classifiers as `word-LR.jsonl`, but the run wrote `lr_word-LR.jsonl`, so both would have been left out of the part A tables without a message. The file lookup is corrected. The classifiers are descriptive; no hypothesis, test or rule changes.
+- **D3, 23 December 2026.** The queue mode that made the model calls was committed after the run (`11e0efe`), so the manifest shows an uncommitted working tree. Items, runner, protocol and analyzer were already committed and did not change.
+- **D4, 23 December 2026.** `qwen2.5:14b` was not run: the model was not on the machine and had not been downloaded before the run. It was descriptive.
 
 Changes from draft 1 to draft 2, all before any model call or rating: cut-off links masked (one text changed, same 300 posts); part B reduced from 213 to 183 posts and a 30-post bridge added, with the load unchanged at 513 rows; practice posts, language, raters and adjudicator specified; wrong verdict, exclusions, pass rates and the test set defined; the constant-answer rule in section 7 changed from "H3 not significant" to an upper interval bound. In a simulation with a true advantage of 10 points and 10% of posts changing the other way, the old rule would have been met 51% of the time and the new one less than 1%. Under the HateXplain rates, the new rule is met by Gemma 2 with the evidence prompt and not by the other three conditions.

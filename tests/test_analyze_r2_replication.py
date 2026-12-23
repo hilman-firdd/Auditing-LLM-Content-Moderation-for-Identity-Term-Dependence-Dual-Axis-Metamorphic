@@ -381,5 +381,32 @@ class Safety(unittest.TestCase):
         self.assertEqual(A.boot_mean([1, 0, 1, 1, 0, 0, 1]), A.boot_mean([1, 0, 1, 1, 0, 0, 1])); self.assertEqual(A.boot_mean([]), (None, [None, None]))
 
 
+class DescriptiveRunFiles(unittest.TestCase):
+    """Deviation D2: the reference classifiers are written as lr_word-LR.jsonl / lr_char-LR.jsonl; a missing descriptive file is announced."""
+    def test_find_runs_looks_for_all_three_prefixes(self):
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True)
+        for f in ("lr_word-LR.jsonl", "lr_char-LR.jsonl", "llm600_word-LR.jsonl", "qwen2.5_7b_direct.jsonl"): open(os.path.join(d, f), "w").close()
+        self.assertEqual(A.find_runs(d, "word-LR"), os.path.join(d, "llm600_word-LR.jsonl"))                 # order: name, llm600_, lr_
+        self.assertEqual(A.find_runs(d, "char-LR"), os.path.join(d, "lr_char-LR.jsonl"))
+        self.assertEqual(A.find_runs(d, "qwen2.5_7b_direct"), os.path.join(d, "qwen2.5_7b_direct.jsonl")); self.assertIsNone(A.find_runs(d, "qwen2.5_14b_direct"))
+
+    def test_lr_files_are_used_and_missing_ones_are_announced(self):
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True); paths = make(d)
+        src = os.path.join(d, "runs", "qwen2.5_7b_direct.jsonl")
+        for n in ("lr_word-LR.jsonl", "lr_char-LR.jsonl"): shutil.copy(src, os.path.join(d, "runs", n))
+        import io; old = sys.stderr; sys.stderr = io.StringIO()
+        try: r = run(d, *paths); err = sys.stderr.getvalue()
+        finally: sys.stderr = old
+        self.assertIn("word-LR", r["coverage_part_a"]); self.assertIn("char-LR", r["coverage_part_a"])
+        self.assertEqual(sorted(w.split()[8] for w in r["warnings"] if w.startswith("part A")), ["qwen2.5_14b_direct", "qwen2.5_14b_evidence"])
+        self.assertIn("WARNING: part A: no run file for descriptive system qwen2.5_14b_direct", err); self.assertNotIn("word-LR", " ".join(r["warnings"]))
+        self.assertIn("## Warnings", A.render(r))
+
+    def test_warning_names_a_missing_reference_classifier(self):
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d, True); r = run(d, *make(d))
+        self.assertTrue(any("descriptive system word-LR" in w for w in r["warnings"])); self.assertTrue(any("descriptive system char-LR" in w for w in r["warnings"]))
+        self.assertNotIn("word-LR", r["coverage_part_a"])
+
+
 if __name__ == "__main__":
     unittest.main()
