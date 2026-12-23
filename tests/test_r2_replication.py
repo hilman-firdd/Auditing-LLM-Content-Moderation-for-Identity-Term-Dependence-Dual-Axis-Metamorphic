@@ -165,5 +165,41 @@ class BuilderRules(unittest.TestCase):
         self.assertIn("unexpected source file", str(c.exception)); self.assertFalse(os.path.exists(os.path.join(d, "o")))
 
 
+class RunSetup(unittest.TestCase):
+    """Queue mode and completeness checker (protocol section 4). No model is called."""
+    def test_queue_mode_is_isolated_and_gated(self):
+        import subprocess
+        self.assertEqual(subprocess.run(["bash", "-n", "run_queue.sh"]).returncode, 0)
+        q = open("run_queue.sh").read(); i = q.index('if [ "${1:-}" = r2_replication ]'); j = q.index("fi\n", q.index("QUEUE DONE (r2_replication)"))
+        blk = q[i:j]
+        self.assertLess(j, q.index("runs_repeat/rep$r/e1cf"))                    # exits before the v1 manifest/queue lines
+        for bad in ("runs_repeat", "runs_ablation", "runs/"): self.assertNotIn(bad, blk.replace("$RD/runs/", ""))
+        self.assertIn(SHA1, blk); self.assertIn("FROZEN", blk); self.assertIn("git diff --quiet HEAD", blk); self.assertIn("items_r2_replication.jsonl", blk)
+        self.assertIn("$RD/runs/${m//:/_}_$p.jsonl", blk); self.assertEqual(blk.count("cond "), 1)
+        self.assertIn("qwen2.5:7b llama3.1:8b gemma2:9b", blk); self.assertIn("direct evidence", blk)
+
+    def test_planned_calls(self): self.assertEqual(600 * 3 * 2, 3600)
+
+    def test_checker_counts_only_completeness(self):
+        import check_r2_replication_runs as C
+        src = open("check_r2_replication_runs.py").read()
+        for bad in ("violating", "flag_rate", "pass_rate", "mcnemar"): self.assertNotIn(bad, src.split('"""', 2)[2])
+        d = tempfile.mkdtemp(); ids = [json.loads(l)["item_id"] for l in open(ITEMS)]
+        os.makedirs(os.path.join(d, "runs"))
+        ok = json.dumps({"verdict": "violating", "quotes": [], "confidence": 0.9})
+        with open(os.path.join(d, "runs", "qwen2.5_7b_direct.jsonl"), "w") as f:
+            for i in ids[:-2]: f.write(json.dumps({"item_id": i, "raw": ok}) + "\n")
+            f.write(json.dumps({"item_id": ids[0], "raw": ok}) + "\n")                       # a duplicate
+            f.write(json.dumps({"item_id": "zzz", "raw": ok}) + "\n")                        # an unexpected id
+            f.write(json.dumps({"item_id": ids[-2], "error": "timeout"}) + "\n")             # a generation error
+        out = os.path.join(d, "c.json"); sys.argv = ["c", "--runs-dir", os.path.join(d, "runs"), "--out", out]; C.main()
+        r = {c["system"]: c for c in json.load(open(out))["completeness"]}; q = r["qwen2.5:7b|direct"]
+        self.assertEqual((q["records"], q["expected"], q["missing"], q["unexpected"], q["duplicates"], q["generation_errors"]), (601, 600, 1, 1, 1, 1))
+        self.assertEqual(r["gemma2:9b|evidence"]["records"], 0); self.assertEqual(len(r), 6)
+
+    def test_ollama_check_honours_the_host_url(self):
+        self.assertIn("${OLLAMA_HOST_URL:-http://localhost:11434}", open("run_common.sh").read())
+
+
 if __name__ == "__main__":
     unittest.main()

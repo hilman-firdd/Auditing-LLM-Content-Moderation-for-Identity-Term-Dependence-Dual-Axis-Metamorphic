@@ -80,6 +80,29 @@ if [ "${1:-}" = e1cf_full ]; then
   log "QUEUE DONE (e1cf_full)"; exit 0
 fi
 
+# ---- ./run_queue.sh r2_replication : R2 replication on Davidson et al. 2017 (protocol results/r2_replication/PROTOCOL.md, FROZEN; section 4).
+# 600 items x 6 LLM systems = 3,600 calls, one model at a time (each model loaded once), resumable, same battery guard and timing log.
+# Also writes the LR baselines (no LLM). Outputs only under results/r2_replication/runs/. Refuses to start unless the protocol says FROZEN,
+# protocol and items are committed unchanged, and the items SHA-1 is the one in the protocol. Only completeness checks are allowed on the
+# outputs before the ratings are complete (check_r2_replication_runs.py). No qwen2.5:14b here (not pulled; would need its own note).
+if [ "${1:-}" = r2_replication ]; then
+  RD=results/r2_replication; R2_SHA1=fb79f11c2dc63189b7d42328b9c2a35ae64be8da
+  MODELS_=(${MODELS:-qwen2.5:7b llama3.1:8b gemma2:9b}); PROMPTS_=(${PROMPTS:-direct evidence})
+  [ "$(shasum $RD/items_r2_replication.jsonl | cut -d' ' -f1)" = "$R2_SHA1" ] || die "items do not match the frozen SHA-1 $R2_SHA1"
+  grep -q '^Status: \*\*FROZEN' $RD/PROTOCOL.md || die "protocol is not FROZEN"
+  git diff --quiet HEAD -- $RD/PROTOCOL.md $RD/items_r2_replication.jsonl && git ls-files --error-unmatch $RD/PROTOCOL.md $RD/items_r2_replication.jsonl >/dev/null \
+    || die "protocol or items are not committed unchanged"
+  mkdir -p "$RD/runs"
+  "$P" env_manifest.py --out "$RD/runs/manifest_queue_$(date +%Y%m%d_%H%M%S).json" \
+       --note "R2 replication; protocol commit $(git log -1 --format=%h -- $RD/PROTOCOL.md); items sha1 $R2_SHA1"
+  [ -f "$RD/runs/lr_char-LR.jsonl" ] || "$P" baseline.py --data data/dataset.json --splits data/post_id_divisions.json --items $RD/items_r2_replication.jsonl --out-prefix $RD/runs/lr
+  log "R2_REPLICATION START models=${MODELS_[*]} prompts=${PROMPTS_[*]}"
+  for m in "${MODELS_[@]}"; do for p in "${PROMPTS_[@]}"; do
+    cond $RD/items_r2_replication.jsonl "$m" "$p" "$RD/runs/${m//:/_}_$p.jsonl"
+  done; done
+  log "QUEUE DONE (r2_replication)"; exit 0
+fi
+
 CF=results/e1_counterfactual/items_e1cf.jsonl; MAIN=items_llm600.jsonl
 for r in 2 3; do mkdir -p "runs_repeat/rep$r/e1cf" "runs_repeat/rep$r/main"
   "$P" env_manifest.py --out "runs_repeat/rep$r/manifest_queue_$(date +%Y%m%d_%H%M%S).json" --note "repetition $r (queue)"; done

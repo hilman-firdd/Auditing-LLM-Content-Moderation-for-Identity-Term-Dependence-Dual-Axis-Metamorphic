@@ -11,7 +11,7 @@ check_python() {
 }
 
 check_ollama() {
-  curl -sf http://localhost:11434/api/version >/dev/null || die "Ollama is not running (start: OLLAMA_NUM_PARALLEL=6 OLLAMA_CONTEXT_LENGTH=1024 OLLAMA_KEEP_ALIVE=30m ollama serve)"
+  curl -sf "${OLLAMA_HOST_URL:-http://localhost:11434}/api/version" >/dev/null || die "Ollama is not running (start: OLLAMA_NUM_PARALLEL=6 OLLAMA_CONTEXT_LENGTH=1024 OLLAMA_KEEP_ALIVE=30m ollama serve)"
   [ "$OLLAMA_NUM_PARALLEL" = "6" ] && [ "$OLLAMA_CONTEXT_LENGTH" = "1024" ] || \
     echo "WARNING: run 'export OLLAMA_NUM_PARALLEL=6 OLLAMA_CONTEXT_LENGTH=1024' in this shell too, so the manifest records the setting"
 }
