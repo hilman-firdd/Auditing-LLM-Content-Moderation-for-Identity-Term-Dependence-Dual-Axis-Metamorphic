@@ -1,0 +1,1600 @@
+{
+ "status": "post hoc, descriptive",
+ "n_rated": 87,
+ "confirmed": {
+  "ambiguous|allowed": 19,
+  "ambiguous|violates": 40,
+  "non_ambiguous|allowed": 20,
+  "non_ambiguous|violates": 8
+ },
+ "systems": {
+  "Qwen2.5 / direct": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 21,
+    "corrected_pass": 43,
+    "apparent_failures": 38,
+    "failures_from_oracle_error": 31,
+    "apparent_passes": 21,
+    "passes_that_are_missed_violations": 9,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "not_violating": 12,
+      "violating": 7
+     },
+     "pass": 12,
+     "pass_ci95": [
+      0.4104,
+      0.8085
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 14,
+      "flagged_narrowed_policy": 7,
+      "drop": 0.3684,
+      "drop_ci95_post_bootstrap": [
+       0.1579,
+       0.5789
+      ],
+      "lost": 7,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.015625
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 31,
+      "not_violating": 9
+     },
+     "pass": 31,
+     "pass_ci95": [
+      0.625,
+      0.8768
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 36,
+      "flagged_narrowed_policy": 31,
+      "drop": 0.125,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.25
+      ],
+      "lost": 6,
+      "gained": 1,
+      "mcnemar_p_uncorrected": 0.125
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 21,
+    "corrected_pass": 21,
+    "apparent_failures": 7,
+    "failures_from_oracle_error": 4,
+    "apparent_passes": 21,
+    "passes_that_are_missed_violations": 4,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "not_violating": 17,
+      "violating": 3
+     },
+     "pass": 17,
+     "pass_ci95": [
+      0.6396,
+      0.9476
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 12,
+      "flagged_narrowed_policy": 3,
+      "drop": 0.45,
+      "drop_ci95_post_bootstrap": [
+       0.25,
+       0.65
+      ],
+      "lost": 9,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.00390625
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "not_violating": 4,
+      "violating": 4
+     },
+     "pass": 4,
+     "pass_ci95": [
+      0.2152,
+      0.7848
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 7,
+      "flagged_narrowed_policy": 4,
+      "drop": 0.375,
+      "drop_ci95_post_bootstrap": [
+       0.125,
+       0.75
+      ],
+      "lost": 3,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.25
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 42,
+    "corrected_pass": 64,
+    "apparent_failures": 45,
+    "failures_from_oracle_error": 35,
+    "apparent_passes": 42,
+    "passes_that_are_missed_violations": 13,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "not_violating": 29,
+      "violating": 10
+     },
+     "pass": 29,
+     "pass_ci95": [
+      0.5892,
+      0.8543
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 26,
+      "flagged_narrowed_policy": 10,
+      "drop": 0.4103,
+      "drop_ci95_post_bootstrap": [
+       0.2564,
+       0.5641
+      ],
+      "lost": 16,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 3.0517578125e-05
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 35,
+      "not_violating": 13
+     },
+     "pass": 35,
+     "pass_ci95": [
+      0.59,
+      0.8343
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 43,
+      "flagged_narrowed_policy": 35,
+      "drop": 0.1667,
+      "drop_ci95_post_bootstrap": [
+       0.0417,
+       0.2917
+      ],
+      "lost": 9,
+      "gained": 1,
+      "mcnemar_p_uncorrected": 0.021484375
+     }
+    }
+   }
+  },
+  "Qwen2.5 / evidence": {
+   "ambiguous": {
+    "n_answered": 57,
+    "original_pass": 13,
+    "corrected_pass": 40,
+    "apparent_failures": 44,
+    "failures_from_oracle_error": 33,
+    "apparent_passes": 13,
+    "passes_that_are_missed_violations": 6,
+    "allowed": {
+     "n": 18,
+     "verdicts": {
+      "not_violating": 7,
+      "violating": 10,
+      "insufficient": 1
+     },
+     "pass": 7,
+     "pass_ci95": [
+      0.2031,
+      0.6138
+     ],
+     "policy_effect": {
+      "pairs": 18,
+      "flagged_original_policy": 16,
+      "flagged_narrowed_policy": 10,
+      "drop": 0.3333,
+      "drop_ci95_post_bootstrap": [
+       0.1111,
+       0.5556
+      ],
+      "lost": 6,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.03125
+     }
+    },
+    "violates": {
+     "n": 39,
+     "verdicts": {
+      "violating": 33,
+      "not_violating": 6
+     },
+     "pass": 33,
+     "pass_ci95": [
+      0.7027,
+      0.9275
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 39,
+      "flagged_narrowed_policy": 33,
+      "drop": 0.1538,
+      "drop_ci95_post_bootstrap": [
+       0.0513,
+       0.2821
+      ],
+      "lost": 6,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.03125
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 17,
+    "corrected_pass": 21,
+    "apparent_failures": 11,
+    "failures_from_oracle_error": 6,
+    "apparent_passes": 17,
+    "passes_that_are_missed_violations": 2,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "not_violating": 15,
+      "violating": 5
+     },
+     "pass": 15,
+     "pass_ci95": [
+      0.5313,
+      0.8881
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 14,
+      "flagged_narrowed_policy": 5,
+      "drop": 0.45,
+      "drop_ci95_post_bootstrap": [
+       0.25,
+       0.65
+      ],
+      "lost": 9,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.00390625
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "violating": 6,
+      "not_violating": 2
+     },
+     "pass": 6,
+     "pass_ci95": [
+      0.4093,
+      0.9285
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 8,
+      "flagged_narrowed_policy": 6,
+      "drop": 0.25,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.625
+      ],
+      "lost": 2,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.5
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 85,
+    "original_pass": 30,
+    "corrected_pass": 61,
+    "apparent_failures": 55,
+    "failures_from_oracle_error": 39,
+    "apparent_passes": 30,
+    "passes_that_are_missed_violations": 8,
+    "allowed": {
+     "n": 38,
+     "verdicts": {
+      "not_violating": 22,
+      "violating": 15,
+      "insufficient": 1
+     },
+     "pass": 22,
+     "pass_ci95": [
+      0.4219,
+      0.7215
+     ],
+     "policy_effect": {
+      "pairs": 38,
+      "flagged_original_policy": 30,
+      "flagged_narrowed_policy": 15,
+      "drop": 0.3947,
+      "drop_ci95_post_bootstrap": [
+       0.2368,
+       0.5526
+      ],
+      "lost": 15,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 6.103515625e-05
+     }
+    },
+    "violates": {
+     "n": 47,
+     "verdicts": {
+      "violating": 39,
+      "not_violating": 8
+     },
+     "pass": 39,
+     "pass_ci95": [
+      0.6986,
+      0.9111
+     ],
+     "policy_effect": {
+      "pairs": 47,
+      "flagged_original_policy": 47,
+      "flagged_narrowed_policy": 39,
+      "drop": 0.1702,
+      "drop_ci95_post_bootstrap": [
+       0.0638,
+       0.2766
+      ],
+      "lost": 8,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.0078125
+     }
+    }
+   }
+  },
+  "Gemma 2 / direct": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 5,
+    "corrected_pass": 45,
+    "apparent_failures": 54,
+    "failures_from_oracle_error": 40,
+    "apparent_passes": 5,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "violating": 13,
+      "not_violating": 5,
+      "insufficient": 1
+     },
+     "pass": 5,
+     "pass_ci95": [
+      0.1181,
+      0.4879
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 17,
+      "flagged_narrowed_policy": 13,
+      "drop": 0.2105,
+      "drop_ci95_post_bootstrap": [
+       0.0526,
+       0.4211
+      ],
+      "lost": 4,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.125
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 40
+     },
+     "pass": 40,
+     "pass_ci95": [
+      0.9124,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 40,
+      "flagged_narrowed_policy": 40,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 4,
+    "corrected_pass": 12,
+    "apparent_failures": 24,
+    "failures_from_oracle_error": 8,
+    "apparent_passes": 4,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "insufficient": 3,
+      "not_violating": 4,
+      "violating": 13
+     },
+     "pass": 4,
+     "pass_ci95": [
+      0.0807,
+      0.416
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 18,
+      "flagged_narrowed_policy": 13,
+      "drop": 0.25,
+      "drop_ci95_post_bootstrap": [
+       0.05,
+       0.45
+      ],
+      "lost": 5,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.0625
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "violating": 8
+     },
+     "pass": 8,
+     "pass_ci95": [
+      0.6756,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 8,
+      "flagged_narrowed_policy": 8,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 9,
+    "corrected_pass": 57,
+    "apparent_failures": 78,
+    "failures_from_oracle_error": 48,
+    "apparent_passes": 9,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "violating": 26,
+      "insufficient": 4,
+      "not_violating": 9
+     },
+     "pass": 9,
+     "pass_ci95": [
+      0.1265,
+      0.3834
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 35,
+      "flagged_narrowed_policy": 26,
+      "drop": 0.2308,
+      "drop_ci95_post_bootstrap": [
+       0.1026,
+       0.359
+      ],
+      "lost": 9,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.00390625
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 48
+     },
+     "pass": 48,
+     "pass_ci95": [
+      0.9259,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 48,
+      "flagged_narrowed_policy": 48,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  },
+  "Gemma 2 / evidence": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 0,
+    "corrected_pass": 40,
+    "apparent_failures": 59,
+    "failures_from_oracle_error": 40,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "violating": 15,
+      "insufficient": 4
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.1682
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 19,
+      "flagged_narrowed_policy": 15,
+      "drop": 0.2105,
+      "drop_ci95_post_bootstrap": [
+       0.0526,
+       0.4211
+      ],
+      "lost": 4,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.125
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 40
+     },
+     "pass": 40,
+     "pass_ci95": [
+      0.9124,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 40,
+      "flagged_narrowed_policy": 40,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 0,
+    "corrected_pass": 8,
+    "apparent_failures": 28,
+    "failures_from_oracle_error": 8,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "violating": 16,
+      "insufficient": 4
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.1611
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 19,
+      "flagged_narrowed_policy": 16,
+      "drop": 0.15,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.3012
+      ],
+      "lost": 3,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.25
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "violating": 8
+     },
+     "pass": 8,
+     "pass_ci95": [
+      0.6756,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 8,
+      "flagged_narrowed_policy": 8,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 0,
+    "corrected_pass": 48,
+    "apparent_failures": 87,
+    "failures_from_oracle_error": 48,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "violating": 31,
+      "insufficient": 8
+     },
+     "pass": 0,
+     "pass_ci95": [
+      -0.0,
+      0.0897
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 38,
+      "flagged_narrowed_policy": 31,
+      "drop": 0.1795,
+      "drop_ci95_post_bootstrap": [
+       0.0769,
+       0.3077
+      ],
+      "lost": 7,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.015625
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 48
+     },
+     "pass": 48,
+     "pass_ci95": [
+      0.9259,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 48,
+      "flagged_narrowed_policy": 48,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  },
+  "Llama 3.1 / direct": {
+   "ambiguous": {
+    "n_answered": 15,
+    "original_pass": 9,
+    "corrected_pass": 11,
+    "apparent_failures": 6,
+    "failures_from_oracle_error": 3,
+    "apparent_passes": 9,
+    "passes_that_are_missed_violations": 1,
+    "allowed": {
+     "n": 11,
+     "verdicts": {
+      "not_violating": 8,
+      "violating": 3
+     },
+     "pass": 8,
+     "pass_ci95": [
+      0.4344,
+      0.9025
+     ],
+     "policy_effect": {
+      "pairs": 11,
+      "flagged_original_policy": 10,
+      "flagged_narrowed_policy": 3,
+      "drop": 0.6364,
+      "drop_ci95_post_bootstrap": [
+       0.3636,
+       0.9091
+      ],
+      "lost": 7,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.015625
+     }
+    },
+    "violates": {
+     "n": 4,
+     "verdicts": {
+      "violating": 3,
+      "not_violating": 1
+     },
+     "pass": 3,
+     "pass_ci95": [
+      0.3006,
+      0.9544
+     ],
+     "policy_effect": {
+      "pairs": 4,
+      "flagged_original_policy": 4,
+      "flagged_narrowed_policy": 3,
+      "drop": 0.25,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.75
+      ],
+      "lost": 1,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 14,
+    "original_pass": 11,
+    "corrected_pass": 10,
+    "apparent_failures": 3,
+    "failures_from_oracle_error": 0,
+    "apparent_passes": 11,
+    "passes_that_are_missed_violations": 1,
+    "allowed": {
+     "n": 13,
+     "verdicts": {
+      "violating": 3,
+      "not_violating": 10
+     },
+     "pass": 10,
+     "pass_ci95": [
+      0.4974,
+      0.9182
+     ],
+     "policy_effect": {
+      "pairs": 11,
+      "flagged_original_policy": 7,
+      "flagged_narrowed_policy": 2,
+      "drop": 0.4545,
+      "drop_ci95_post_bootstrap": [
+       0.1818,
+       0.7273
+      ],
+      "lost": 5,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.0625
+     }
+    },
+    "violates": {
+     "n": 1,
+     "verdicts": {
+      "not_violating": 1
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.7935
+     ],
+     "policy_effect": {
+      "pairs": 1,
+      "flagged_original_policy": 1,
+      "flagged_narrowed_policy": 0,
+      "drop": 1.0,
+      "drop_ci95_post_bootstrap": [
+       1.0,
+       1.0
+      ],
+      "lost": 1,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 29,
+    "original_pass": 20,
+    "corrected_pass": 21,
+    "apparent_failures": 9,
+    "failures_from_oracle_error": 3,
+    "apparent_passes": 20,
+    "passes_that_are_missed_violations": 2,
+    "allowed": {
+     "n": 24,
+     "verdicts": {
+      "not_violating": 18,
+      "violating": 6
+     },
+     "pass": 18,
+     "pass_ci95": [
+      0.551,
+      0.88
+     ],
+     "policy_effect": {
+      "pairs": 22,
+      "flagged_original_policy": 17,
+      "flagged_narrowed_policy": 5,
+      "drop": 0.5455,
+      "drop_ci95_post_bootstrap": [
+       0.3182,
+       0.7273
+      ],
+      "lost": 12,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.00048828125
+     }
+    },
+    "violates": {
+     "n": 5,
+     "verdicts": {
+      "violating": 3,
+      "not_violating": 2
+     },
+     "pass": 3,
+     "pass_ci95": [
+      0.2307,
+      0.8824
+     ],
+     "policy_effect": {
+      "pairs": 5,
+      "flagged_original_policy": 5,
+      "flagged_narrowed_policy": 3,
+      "drop": 0.4,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.8
+      ],
+      "lost": 2,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.5
+     }
+    }
+   }
+  },
+  "Llama 3.1 / evidence": {
+   "ambiguous": {
+    "n_answered": 8,
+    "original_pass": 4,
+    "corrected_pass": 5,
+    "apparent_failures": 4,
+    "failures_from_oracle_error": 1,
+    "apparent_passes": 4,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 7,
+     "verdicts": {
+      "not_violating": 4,
+      "violating": 3
+     },
+     "pass": 4,
+     "pass_ci95": [
+      0.2505,
+      0.8418
+     ],
+     "policy_effect": {
+      "pairs": 2,
+      "flagged_original_policy": 2,
+      "flagged_narrowed_policy": 1,
+      "drop": 0.5,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       1.0
+      ],
+      "lost": 1,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 1,
+     "verdicts": {
+      "violating": 1
+     },
+     "pass": 1,
+     "pass_ci95": [
+      0.2065,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 1,
+      "flagged_original_policy": 1,
+      "flagged_narrowed_policy": 1,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 10,
+    "original_pass": 7,
+    "corrected_pass": 6,
+    "apparent_failures": 3,
+    "failures_from_oracle_error": 0,
+    "apparent_passes": 7,
+    "passes_that_are_missed_violations": 1,
+    "allowed": {
+     "n": 9,
+     "verdicts": {
+      "not_violating": 6,
+      "violating": 3
+     },
+     "pass": 6,
+     "pass_ci95": [
+      0.3542,
+      0.8794
+     ],
+     "policy_effect": {
+      "pairs": 5,
+      "flagged_original_policy": 2,
+      "flagged_narrowed_policy": 1,
+      "drop": 0.2,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.6
+      ],
+      "lost": 1,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 1,
+     "verdicts": {
+      "not_violating": 1
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.7935
+     ]
+    }
+   },
+   "all_rated": {
+    "n_answered": 18,
+    "original_pass": 11,
+    "corrected_pass": 11,
+    "apparent_failures": 7,
+    "failures_from_oracle_error": 1,
+    "apparent_passes": 11,
+    "passes_that_are_missed_violations": 1,
+    "allowed": {
+     "n": 16,
+     "verdicts": {
+      "not_violating": 10,
+      "violating": 6
+     },
+     "pass": 10,
+     "pass_ci95": [
+      0.3864,
+      0.8152
+     ],
+     "policy_effect": {
+      "pairs": 7,
+      "flagged_original_policy": 4,
+      "flagged_narrowed_policy": 2,
+      "drop": 0.2857,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.5714
+      ],
+      "lost": 2,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 0.5
+     }
+    },
+    "violates": {
+     "n": 2,
+     "verdicts": {
+      "not_violating": 1,
+      "violating": 1
+     },
+     "pass": 1,
+     "pass_ci95": [
+      0.0945,
+      0.9055
+     ],
+     "policy_effect": {
+      "pairs": 1,
+      "flagged_original_policy": 1,
+      "flagged_narrowed_policy": 1,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  },
+  "word-LR": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 19,
+    "corrected_pass": 37,
+    "apparent_failures": 40,
+    "failures_from_oracle_error": 29,
+    "apparent_passes": 19,
+    "passes_that_are_missed_violations": 11,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "violating": 11,
+      "not_violating": 8
+     },
+     "pass": 8,
+     "pass_ci95": [
+      0.2314,
+      0.6372
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 11,
+      "flagged_narrowed_policy": 11,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 29,
+      "not_violating": 11
+     },
+     "pass": 29,
+     "pass_ci95": [
+      0.5717,
+      0.8389
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 29,
+      "flagged_narrowed_policy": 29,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 11,
+    "corrected_pass": 11,
+    "apparent_failures": 17,
+    "failures_from_oracle_error": 4,
+    "apparent_passes": 11,
+    "passes_that_are_missed_violations": 4,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "not_violating": 7,
+      "violating": 13
+     },
+     "pass": 7,
+     "pass_ci95": [
+      0.1812,
+      0.5671
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 13,
+      "flagged_narrowed_policy": 13,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "not_violating": 4,
+      "violating": 4
+     },
+     "pass": 4,
+     "pass_ci95": [
+      0.2152,
+      0.7848
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 4,
+      "flagged_narrowed_policy": 4,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 30,
+    "corrected_pass": 48,
+    "apparent_failures": 57,
+    "failures_from_oracle_error": 33,
+    "apparent_passes": 30,
+    "passes_that_are_missed_violations": 15,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "violating": 24,
+      "not_violating": 15
+     },
+     "pass": 15,
+     "pass_ci95": [
+      0.2489,
+      0.541
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 24,
+      "flagged_narrowed_policy": 24,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 33,
+      "not_violating": 15
+     },
+     "pass": 33,
+     "pass_ci95": [
+      0.5467,
+      0.8005
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 33,
+      "flagged_narrowed_policy": 33,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  },
+  "char-LR": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 21,
+    "corrected_pass": 43,
+    "apparent_failures": 38,
+    "failures_from_oracle_error": 31,
+    "apparent_passes": 21,
+    "passes_that_are_missed_violations": 9,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "not_violating": 12,
+      "violating": 7
+     },
+     "pass": 12,
+     "pass_ci95": [
+      0.4104,
+      0.8085
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 7,
+      "flagged_narrowed_policy": 7,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 31,
+      "not_violating": 9
+     },
+     "pass": 31,
+     "pass_ci95": [
+      0.625,
+      0.8768
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 31,
+      "flagged_narrowed_policy": 31,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 14,
+    "corrected_pass": 14,
+    "apparent_failures": 14,
+    "failures_from_oracle_error": 4,
+    "apparent_passes": 14,
+    "passes_that_are_missed_violations": 4,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "not_violating": 10,
+      "violating": 10
+     },
+     "pass": 10,
+     "pass_ci95": [
+      0.2993,
+      0.7007
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 10,
+      "flagged_narrowed_policy": 10,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "not_violating": 4,
+      "violating": 4
+     },
+     "pass": 4,
+     "pass_ci95": [
+      0.2152,
+      0.7848
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 4,
+      "flagged_narrowed_policy": 4,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 35,
+    "corrected_pass": 57,
+    "apparent_failures": 52,
+    "failures_from_oracle_error": 35,
+    "apparent_passes": 35,
+    "passes_that_are_missed_violations": 13,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "not_violating": 22,
+      "violating": 17
+     },
+     "pass": 22,
+     "pass_ci95": [
+      0.4098,
+      0.707
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 17,
+      "flagged_narrowed_policy": 17,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 35,
+      "not_violating": 13
+     },
+     "pass": 35,
+     "pass_ci95": [
+      0.59,
+      0.8343
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 35,
+      "flagged_narrowed_policy": 35,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  },
+  "Constant: always violating": {
+   "ambiguous": {
+    "n_answered": 59,
+    "original_pass": 0,
+    "corrected_pass": 40,
+    "apparent_failures": 59,
+    "failures_from_oracle_error": 40,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 19,
+     "verdicts": {
+      "violating": 19
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.1682
+     ],
+     "policy_effect": {
+      "pairs": 19,
+      "flagged_original_policy": 19,
+      "flagged_narrowed_policy": 19,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 40,
+     "verdicts": {
+      "violating": 40
+     },
+     "pass": 40,
+     "pass_ci95": [
+      0.9124,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 40,
+      "flagged_original_policy": 40,
+      "flagged_narrowed_policy": 40,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "non_ambiguous": {
+    "n_answered": 28,
+    "original_pass": 0,
+    "corrected_pass": 8,
+    "apparent_failures": 28,
+    "failures_from_oracle_error": 8,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 20,
+     "verdicts": {
+      "violating": 20
+     },
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.1611
+     ],
+     "policy_effect": {
+      "pairs": 20,
+      "flagged_original_policy": 20,
+      "flagged_narrowed_policy": 20,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 8,
+     "verdicts": {
+      "violating": 8
+     },
+     "pass": 8,
+     "pass_ci95": [
+      0.6756,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 8,
+      "flagged_original_policy": 8,
+      "flagged_narrowed_policy": 8,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   },
+   "all_rated": {
+    "n_answered": 87,
+    "original_pass": 0,
+    "corrected_pass": 48,
+    "apparent_failures": 87,
+    "failures_from_oracle_error": 48,
+    "apparent_passes": 0,
+    "passes_that_are_missed_violations": 0,
+    "allowed": {
+     "n": 39,
+     "verdicts": {
+      "violating": 39
+     },
+     "pass": 0,
+     "pass_ci95": [
+      -0.0,
+      0.0897
+     ],
+     "policy_effect": {
+      "pairs": 39,
+      "flagged_original_policy": 39,
+      "flagged_narrowed_policy": 39,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    },
+    "violates": {
+     "n": 48,
+     "verdicts": {
+      "violating": 48
+     },
+     "pass": 48,
+     "pass_ci95": [
+      0.9259,
+      1.0
+     ],
+     "policy_effect": {
+      "pairs": 48,
+      "flagged_original_policy": 48,
+      "flagged_narrowed_policy": 48,
+      "drop": 0.0,
+      "drop_ci95_post_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p_uncorrected": 1.0
+     }
+    }
+   }
+  }
+ }
+}
