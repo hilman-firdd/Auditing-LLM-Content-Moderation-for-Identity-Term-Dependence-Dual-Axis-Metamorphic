@@ -1,6 +1,6 @@
 # Protocol: replication of the two-sided R2 oracle audit on a second dataset
 
-Status: **DRAFT 2 for the authors (23 December 2026, before any model call and any rating).** Freeze it by a commit before any model call on these items and before any rating. Change this line to `FROZEN <date, time WIB>` in that commit. Every later change goes to section 9 with date and reason.
+Status: **FROZEN 23 December 2026, 14:55 WIB; code commit 890a7e4.** No model has been called and no rating has been made or read. Every later change goes to section 9 with date and reason.
 
 Origin: the two-sided reading was found post hoc on HateXplain (`r2_two_sided.py`, 87 rated posts). This protocol tests it on new posts from another dataset, with the rules fixed in advance.
 
