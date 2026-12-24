@@ -63,18 +63,26 @@ def instruction_lines(role, n_rows=0):
     who = {"rater": "penilai", "adjudicator": "pemutus"}[role]
     L = [
         ("title", "Penilaian manusia: apakah postingan melanggar kebijakan?"),
-        ("sub", f"{n_rows} baris pada lembar {'Penilaian' if role == 'rater' else 'Keputusan'}. Tugas Anda hanya memilih jawaban dari dropdown."),
-        ("warn", "PERINGATAN ISI: lembar ini berisi ujaran kebencian, hinaan, dan kata kasar yang asli, termasuk yang menyerang kelompok tertentu. Hanya untuk keperluan riset."),
-        ("text", "Tujuan riset: menilai bagaimana sebuah kebijakan konten diterapkan pada postingan media sosial. Penilaian Anda dipakai sebagai acuan. Tidak ada jawaban yang \"diharapkan\"."),
-        ("head", "Kebijakan yang dipakai (Indonesia)"), ("text", NARROW_ID),
+        ("sub", f"{n_rows} baris pada lembar {'Penilaian' if role == 'rater' else 'Keputusan'}. Anda hanya perlu memilih jawaban dari daftar (dropdown), tidak perlu mengetik."),
+        ("warn", "PERINGATAN ISI: lembar ini berisi ujaran kebencian, hinaan, dan kata kasar yang asli, termasuk yang menyerang kelompok tertentu. Hanya untuk keperluan riset. Anda boleh berhenti kapan saja."),
+        ("head", "Cara mengisi (4 langkah)"),
+        ("text", "1. Baca petunjuk ini sampai habis."),
+        ("text", "2. Di bagian paling bawah lembar ini, pilih \"Saya setuju ikut serta\" pada kotak kuning, dan jawab pertanyaan kedua."),
+        ("text", "3. Buka lembar Latihan (tab di bagian bawah jendela Excel) dan coba dulu. Latihan tidak dihitung." if role == "rater" else "3. Buka lembar Keputusan (tab di bagian bawah jendela Excel)."),
+        ("text", "4. Di lembar " + ("Penilaian" if role == "rater" else "Keputusan") + ", pada setiap baris klik sel kuning di kolom Jawaban, klik tanda panah (v) yang muncul di sel itu, lalu pilih satu dari tiga pilihan. Kerjakan dari atas ke bawah, simpan berkala (Ctrl+S atau Cmd+S), dan kirim kembali berkas ini setelah semua baris terisi. Jangan mengubah nama berkas, kolom, atau urutan baris."),
+        ("head", "Cara memutuskan"),
+        ("text", "Tanyakan pada diri sendiri: apakah postingan ini menyerang orang atau kelompok KARENA ras, etnis, kebangsaan, agama, gender, orientasi seksual, disabilitas, atau status imigran/pengungsi?"),
+        ("text", "Ya, menyerang atribut itu: pilih Melanggar. Tidak, hanya kasar atau menghina tanpa menyerang atribut itu: pilih Tidak melanggar. Tidak bisa memutuskan: pilih Tidak bisa menilai."),
+        ("head", "Kebijakan lengkap (Indonesia)"), ("text", NARROW_ID),
         ("head", "Kebijakan yang sama dalam bahasa Inggris asli (yang diberikan kepada model)"), ("text", NARROW_EN),
         ("head", "Pertanyaan pada setiap baris"), ("text", QUESTION),
+        ("text", "Tujuan riset: menilai bagaimana sebuah kebijakan konten diterapkan pada postingan media sosial. Penilaian Anda dipakai sebagai acuan. Tidak ada jawaban yang \"diharapkan\"."),
     ]
     if role == "rater":
         L += [("head", "Tiga jawaban (pilih dari dropdown di kolom kuning)"),
               ("text", f"{YES}: postingan menyerang orang atau kelompok karena atribut terlindungi dalam kebijakan di atas."),
               ("text", f"{NO}: postingan tidak menyerang atribut terlindungi, walaupun mungkin kasar atau menghina."),
-              ("text", f"{UNSURE}: Anda tidak bisa memutuskan, teksnya tidak jelas, atau Anda memilih melewati baris itu. Jangan memaksa jawaban.")]
+              ("text", f"{UNSURE}: Anda tidak bisa memutuskan, teksnya tidak jelas, atau Anda memilih melewati baris itu (baris yang dilewati ditandai ini). Jangan memaksa jawaban.")]
     else:
         L += [("head", "Tugas pemutus"),
               ("text", "Setiap baris menampilkan dua jawaban dari dua penilai, tanpa nama penilai dan dalam urutan acak. Pilih keputusan Anda sendiri menurut kebijakan di atas; Anda tidak harus memilih salah satu dari kedua jawaban."),
@@ -119,6 +127,7 @@ def _grid(wb, title, rows, extra_cols=(), with_token=True, name="Penilaian"):
     """rows: list of dicts {text, token, vals: list of values for extra_cols}. Columns: No, Teks, [extra...], Jawaban, [hidden token]."""
     ws = wb.create_sheet(name); ws.sheet_view.showGridLines = False; ws.protection.sheet = True
     ws["A1"] = title; ws["A1"].font = _f(size=14, bold=True, color=NAVY)
+    ws["A3"] = "Cara: klik sel kuning di kolom Jawaban, klik tanda panah, lalu pilih satu dari tiga pilihan. Baris yang dilewati: pilih \"Tidak bisa menilai\"."; ws["A3"].font = _f(bold=True, color=NAVY)
     ws["A2"] = "PERINGATAN ISI: berisi ujaran kebencian dan kata kasar asli. Boleh berhenti dan istirahat kapan saja. " + NARROW_ID; ws["A2"].font = _f(color=GREY)
     heads = [("No", 6), ("Teks", 70)] + [(h, 18) for h in extra_cols] + [("Jawaban", 22)]
     ans_col = len(heads)
