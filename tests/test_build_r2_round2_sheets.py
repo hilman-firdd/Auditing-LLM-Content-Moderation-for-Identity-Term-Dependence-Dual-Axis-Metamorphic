@@ -137,12 +137,14 @@ class Calibration(unittest.TestCase):
         rows = list(csv.DictReader(open(os.path.join(e.mat, "calibration1_differences.csv")))); self.assertEqual(len(rows), r["differing_rows"]); self.assertEqual(list(rows[0]), ["text", "rater1", "rater2"])
         for x in rows: self.assertNotEqual(x["rater1"], x["rater2"])
 
-    def test_refuses_round_one_participants_and_missing_consent(self):
-        e = Env(self); e.cal_build(1); p1, p2 = e.cal_paths(1); fill(p1, a1, "Kalibrasi", prior="Ya"); fill(p2, a2, "Kalibrasi")
+    def test_records_round_one_answer_and_refuses_blank_answer_and_missing_consent(self):       # deviation D7: "Ya" is allowed and recorded
+        e = Env(self); e.cal_build(1); p1, p2 = e.cal_paths(1); fill(p1, a1, "Kalibrasi", prior=None); fill(p2, a2, "Kalibrasi")
         with self.assertRaises(SystemExit) as c: e.cal_check(1)
-        self.assertIn("did not take part in round 1", str(c.exception)); fill(p1, a1, "Kalibrasi", consent=False)
+        self.assertIn("took part in round 1 is not answered", str(c.exception)); fill(p1, a1, "Kalibrasi", consent=False)
         with self.assertRaises(SystemExit) as c: e.cal_check(1)
         self.assertIn("consent", str(c.exception)); self.assertFalse(os.path.exists(S.record_path(1, e.rec)))
+        fill(p1, a1, "Kalibrasi", prior="Ya"); r = e.cal_check(1)
+        self.assertEqual(r["prior_participation_round1"], {"rater1": "Ya", "rater2": "Tidak"}); self.assertEqual(S.load_record(1, e.rec)["prior_participation_round1"], r["prior_participation_round1"])
 
 
 class MainRating(unittest.TestCase):
@@ -225,15 +227,17 @@ class LockAdjudicationExport(unittest.TestCase):
         refused("consent")                                                                                              # sheet untouched
         fill(adj, lambda t: None, "Keputusan"); refused("not answered")
         fill(adj, lambda t: N, "Keputusan", consent=False); refused("consent")
-        fill(adj, lambda t: N, "Keputusan", prior="Ya"); refused("did not take part in round 1")
+        fill(adj, lambda t: N, "Keputusan", prior=None); refused("took part in round 1 is not answered")
+        fill(adj, lambda t: N, "Keputusan", prior="Ya"); self.assertEqual(e.export(adj)["rows"], e.n)                          # D7: allowed, recorded as given
+        side = json.load(open(os.path.join(e.d, "r_participation.json"))); self.assertEqual(side["prior_participation_round1"], {"rater1": "Tidak", "rater2": "Tidak", "adjudicator": "Ya"})
         fill(adj, lambda t: N, "Keputusan"); self.assertEqual(e.export(adj)["rows"], e.n)
 
-    def test_lock_refuses_incomplete_or_round_one_raters(self):
+    def test_lock_refuses_incomplete_or_unanswered_round_one_question(self):
         e = Env(self); e.pass_calibration(); e.build(); fill(e.paths()[0], a1); fill(e.paths()[1], lambda t: None)
         with self.assertRaises(SystemExit) as c: e.lock_()
-        self.assertIn("not answered", str(c.exception)); fill(e.paths()[1], a2, prior="Ya")
+        self.assertIn("not answered", str(c.exception)); fill(e.paths()[1], a2, prior=None)
         with self.assertRaises(SystemExit) as c: e.lock_()
-        self.assertIn("did not take part in round 1", str(c.exception))
+        self.assertIn("took part in round 1 is not answered", str(c.exception))
 
 
 class Gates(unittest.TestCase):

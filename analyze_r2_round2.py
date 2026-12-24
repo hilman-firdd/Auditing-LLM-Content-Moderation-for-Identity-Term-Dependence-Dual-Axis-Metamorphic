@@ -42,6 +42,14 @@ def both_rounds_table(r1, r2):
     return L
 
 
+def participation_lines(ratings_path):
+    """Deviation D7: the answers to 'did you take part in round 1' are reported as given (read from the participation file next to the ratings)."""
+    pp = os.path.splitext(ratings_path)[0] + "_participation.json"
+    if not os.path.exists(pp): return []
+    pr = json.load(open(pp))["prior_participation_round1"]
+    return [f"> Answers to *did you take part in round 1*: rater 1 = {pr['rater1']}, rater 2 = {pr['rater2']}, adjudicator = {pr['adjudicator']} (deviation D7 of `PROTOCOL_ROUND2.md`: \"Ya\" was allowed and recorded)."]
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--ratings", default=f"{S.R2}/ratings_final_round2.csv"); ap.add_argument("--out-dir", default=S.R2)
     ap.add_argument("--protocol", default=S.PROTOCOL2); ap.add_argument("--round1-json", default=R1_JSON); ap.add_argument("--allow-draft", action="store_true"); x = ap.parse_args()
@@ -53,7 +61,7 @@ def main():
     os.makedirs(x.out_dir, exist_ok=True); json.dump(r, open(os.path.join(x.out_dir, "analysis_round2.json"), "w"), indent=1)
     body = A.render(r).split("\n", 1)[1]
     head = ["# R2 replication, round 2: results", "", f"> Round 2 status: **{r['round2']['status']}**. Criterion: {crit['rule']}; kappa {crit['cohen_kappa']}, AC1 {crit['gwet_ac1']}, met: {crit['met']}.",
-            "> Round 1 is in `RESULTS.md` and is always reported next to this round, whatever direction it points.", ""]
+            "> Round 1 is in `RESULTS.md` and is always reported next to this round, whatever direction it points.", *participation_lines(x.ratings), ""]
     r1 = json.load(open(x.round1_json)); md = "\n".join(head) + body + "\n" + "\n".join(both_rounds_table(r1, r))
     open(os.path.join(x.out_dir, "RESULTS_ROUND2.md"), "w").write(md); print(md)
 

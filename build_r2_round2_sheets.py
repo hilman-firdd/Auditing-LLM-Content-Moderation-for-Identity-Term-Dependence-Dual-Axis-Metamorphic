@@ -2,7 +2,7 @@
 """
 Round 2 of the R2 replication rating (protocol: results/r2_replication/PROTOCOL_ROUND2.md). Same workbook design as build_r2_rating_sheets.py (round 1,
 which is not changed), with: a calibration step before the rating, instruction text with three invented examples, 230 rows per rater, a new secret,
-a lock of the two rater workbooks before the adjudicator sheet is made, and the rule that nobody who took part in round 1 takes part again.
+a lock of the two rater workbooks before the adjudicator sheet is made, and a record of who answered that they took part in round 1 (deviation D7: no longer an exclusion).
 No model is called and no answer is ever written by this script.
 
   python build_r2_round2_sheets.py calibration-build --attempt 1|2
@@ -114,7 +114,7 @@ def _petunjuk(wb, role, n_rows):
         if kind in ("text", "warn"): ws.row_dimensions[i].height = max(18, 15 * (-(-len(t) // 100)) + 6)
     r1, r2 = consent_rows(role)
     ws.cell(r1, 2, "Saya sudah membaca petunjuk dan peringatan isi, berusia dewasa, dan setuju ikut serta secara sukarela.").alignment = B.WRAP
-    ws.cell(r2, 2, "Apakah Anda ikut menilai pada putaran 1 studi ini? (Putaran 2 hanya untuk orang yang belum ikut.)").alignment = B.WRAP
+    ws.cell(r2, 2, "Apakah Anda ikut menilai pada putaran 1 studi ini? (Jawaban Anda dicatat apa adanya; jawab sesuai keadaan.)").alignment = B.WRAP
     for r, opts in ((r1, [CONSENT_YES, CONSENT_NO]), (r2, ["Ya", "Tidak"])):
         v = DataValidation(type="list", formula1='"' + ",".join(opts) + '"', allow_blank=True, errorStyle="stop", showErrorMessage=True,
                            errorTitle="Pilih dari daftar", error="Pilih salah satu dari dropdown."); ws.add_data_validation(v)
@@ -186,22 +186,22 @@ def calibration_build(attempt, mat=MAT, priv=PRIV, rec=R2, cal_items=None, gates
 def _checked(path, sheet, who):
     rows, consent, prior = read_sheet(path, sheet)
     if consent != CONSENT_YES: raise SystemExit(f"{who}: the consent box is not ticked")
-    if prior != "Tidak": raise SystemExit(f"{who}: only people who did not take part in round 1 may take part in round 2")
-    return rows, _answers(rows, who)
+    if prior not in ("Ya", "Tidak"): raise SystemExit(f"{who}: the question whether this person took part in round 1 is not answered")   # D7: "Ya" is allowed and recorded
+    return rows, _answers(rows, who), prior
 
 
 def calibration_check(attempt, rater1, rater2, rec=R2, mat=MAT):
     import analyze_r2_replication as A
     if attempt not in (1, 2): raise SystemExit("calibration attempts are 1 and 2")
     if load_record(attempt, rec): raise SystemExit(f"calibration attempt {attempt} was already checked")
-    r1, a1 = _checked(rater1, "Kalibrasi", "rater 1"); r2, a2 = _checked(rater2, "Kalibrasi", "rater 2")
+    r1, a1, p1 = _checked(rater1, "Kalibrasi", "rater 1"); r2, a2, p2 = _checked(rater2, "Kalibrasi", "rater 2")
     if set(r1) != set(r2): raise SystemExit("the two calibration workbooks do not hold the same rows")
     cat = {YES: "yes", NO: "no", UNSURE: "unsure"}; toks = sorted(r1)
     m = A.agreement([cat[a1[t]] for t in toks], [cat[a2[t]] for t in toks])
     passed = bool(m["percent_agreement"] >= CAL_MIN_AGREEMENT and m["gwet_ac1"] is not None and m["gwet_ac1"] >= CAL_MIN_AC1)
     out = {"attempt": attempt, "n": len(toks), "percent_agreement": m["percent_agreement"], "gwet_ac1": m["gwet_ac1"], "cohen_kappa": m["cohen_kappa"],
            "thresholds": {"percent_agreement": CAL_MIN_AGREEMENT, "gwet_ac1": CAL_MIN_AC1}, "passed": passed,
-           "workbook_sha1": {"rater1": sha1(rater1), "rater2": sha1(rater2)}, "differing_rows": sum(a1[t] != a2[t] for t in toks),
+           "workbook_sha1": {"rater1": sha1(rater1), "rater2": sha1(rater2)}, "prior_participation_round1": {"rater1": p1, "rater2": p2}, "differing_rows": sum(a1[t] != a2[t] for t in toks),
            "next": "continue to the main rating (build)" if passed else ("one more calibration (attempt 2, other 30 posts)" if attempt == 1 else "STOP: calibration failed twice; stop and report")}
     os.makedirs(rec, exist_ok=True); json.dump(out, open(record_path(attempt, rec), "w"), indent=1)
     os.makedirs(mat, exist_ok=True)
@@ -232,7 +232,7 @@ def build(mat=MAT, priv=PRIV, rec=R2, items=ITEMS2, frame=FRAME2, partb=B.PARTB_
 
 
 def lock(rater1, rater2, lock_path=LOCK):
-    r1, a1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2 = _checked(rater2, "Penilaian", "rater 2")
+    r1, a1, _p1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2, _p2 = _checked(rater2, "Penilaian", "rater 2")
     if set(r1) != set(r2): raise SystemExit("the two rater workbooks do not hold the same rows")
     rec = {"rows": len(r1), "workbook_sha1": {"rater1": sha1(rater1), "rater2": sha1(rater2)}}
     if os.path.exists(lock_path) and json.load(open(lock_path)) != rec: raise SystemExit("the workbooks were locked before with other content")
@@ -247,7 +247,7 @@ def _verify_lock(rater1, rater2, lock_path):
 
 def adjudicate(rater1, rater2, out=f"{MAT}/adjudicator.xlsx", secret_path=f"{PRIV}/secret.txt", lock_path=LOCK):
     _verify_lock(rater1, rater2, lock_path); secret = open(secret_path).read().strip()
-    r1, a1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2 = _checked(rater2, "Penilaian", "rater 2")
+    r1, a1, _p1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2, _p2 = _checked(rater2, "Penilaian", "rater 2")
     if set(r1) != set(r2) or any(r1[t][0] != r2[t][0] for t in r1): raise SystemExit("the two rater workbooks do not hold the same rows and texts")
     todo = [t for t in r1 if needs_decision(a1[t], a2[t])]; rows = []
     for t in sorted(todo, key=lambda t: hashlib.sha1(f"{secret}|adjorder2|{t}".encode()).hexdigest()):
@@ -261,10 +261,10 @@ def adjudicate(rater1, rater2, out=f"{MAT}/adjudicator.xlsx", secret_path=f"{PRI
 
 def export(rater1, rater2, adjudicator, out=f"{R2}/ratings_final_round2.csv", key=f"{PRIV}/key.csv", lock_path=LOCK, participation=None):
     _verify_lock(rater1, rater2, lock_path)
-    r1, a1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2 = _checked(rater2, "Penilaian", "rater 2")
+    r1, a1, p1 = _checked(rater1, "Penilaian", "rater 1"); r2, a2, p2 = _checked(rater2, "Penilaian", "rater 2")
     ra, ca, pa = read_sheet(adjudicator, "Keputusan")
     if ca != CONSENT_YES: raise SystemExit("adjudicator: the consent box is not ticked")
-    if pa != "Tidak": raise SystemExit("adjudicator: only people who did not take part in round 1 may take part in round 2")
+    if pa not in ("Ya", "Tidak"): raise SystemExit("adjudicator: the question whether this person took part in round 1 is not answered")   # D7: "Ya" is allowed and recorded
     K = {r["token"]: r for r in csv.DictReader(open(key, encoding="utf-8"))}
     if set(r1) != set(K) or set(r2) != set(K): raise SystemExit("rater workbooks and key do not hold the same rows")
     need = {t for t in K if needs_decision(a1[t], a2[t])}
@@ -273,7 +273,7 @@ def export(rater1, rater2, adjudicator, out=f"{R2}/ratings_final_round2.csv", ke
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["post_id", "rater1", "rater2", "adjudicator"])
         for t in sorted(K, key=lambda t: K[t]["post_id"]): w.writerow([K[t]["post_id"], a1[t], a2[t], adj.get(t, "")])
-    json.dump({"prior_participation_round1": {"rater1": "Tidak", "rater2": "Tidak", "adjudicator": "Tidak"}, "consent_ticked": 3, "workbooks_locked": True},
+    json.dump({"prior_participation_round1": {"rater1": p1, "rater2": p2, "adjudicator": pa}, "consent_ticked": 3, "workbooks_locked": True},
               open(participation or os.path.splitext(out)[0] + "_participation.json", "w"), indent=1)
     return {"rows": len(K), "rows_adjudicated": len(need), "agreement_rows": len(K) - len(need)}
 
