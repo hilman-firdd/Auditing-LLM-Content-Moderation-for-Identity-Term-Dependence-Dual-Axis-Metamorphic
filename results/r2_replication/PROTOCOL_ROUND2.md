@@ -1,6 +1,6 @@
 # Protocol, round 2: new raters for the R2 replication
 
-Status: **DRAFT 1 for the authors (24 December 2026, before any round-2 calibration and any round-2 rating).** Freeze it by a commit before any calibration or rating workbook is made. Change this line to `FROZEN <date, time WIB>; code commit <hash>` in that commit. Every later change goes to section 9 with date and reason. `PROTOCOL.md` is not changed by this file; its section 9 holds deviations D1 to D6.
+Status: **FROZEN 24 December 2026, 18:07 WIB; code commit 4687038.** No round-2 calibration and no round-2 rating exists, and no workbook has been made. Every later change goes to section 9 with date and reason.
 
 ## 1. Why a second round, said plainly
 
