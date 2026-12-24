@@ -1,5 +1,7 @@
 # R2 replication: results
 
+> **Note (24 December 2026).** Agreement between the two raters was low in this round (27.7% of 513 rows, kappa 0.03), so the final ratings are almost those of one rater. See deviation D6 in `PROTOCOL.md`. The numbers below are unchanged and are not used as confirmation or refutation of H1-H3. A post hoc rater sensitivity is in `rater_sensitivity.json`.
+
 > protocol FROZEN and committed; complete ratings
 
 Part A posts: 300; final ratings: {'allowed': 257, 'violates': 25, 'undecidable': 18}

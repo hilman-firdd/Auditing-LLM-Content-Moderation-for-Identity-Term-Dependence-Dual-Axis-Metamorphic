@@ -1,0 +1,500 @@
+{
+ "post_hoc": true,
+ "note": "Post hoc, written after the round-1 results were seen (deviation D6). Same analysis code and frozen inputs as analyze_r2_replication.py; the adjudicator is not used. Not a replacement of RESULTS.md and not used as confirmation or refutation of H1-H3.",
+ "ratings_sha1": "6578c5af6bb490e6149ba5ab3587f6cc2eaedcb2",
+ "rows": 513,
+ "agreement_between_raters_identical_answers": 142,
+ "variants": {
+  "rater1_only": {
+   "final_counts_part_a": {
+    "violates": 265,
+    "allowed": 32,
+    "undecidable": 3
+   },
+   "n_part_a_posts": 300,
+   "H1": {
+    "ambiguous": {
+     "wrong": 91,
+     "n": 100,
+     "rate": 0.91,
+     "wilson95": [
+      0.8377,
+      0.9519
+     ]
+    },
+    "non_ambiguous": {
+     "wrong": 94,
+     "n": 99,
+     "rate": 0.9495,
+     "wilson95": [
+      0.8872,
+      0.9782
+     ]
+    },
+    "fisher_exact_p_two_sided": 0.4067638554077696,
+    "alpha": 0.05,
+    "holds": false
+   },
+   "H2": {
+    "qwen2.5_7b_direct": {
+     "n_pairs": 14,
+     "flag_original": 9,
+     "flag_narrowed": 2,
+     "drop": 0.5,
+     "drop_ci95_post_bootstrap": [
+      0.2143,
+      0.7857
+     ],
+     "mcnemar_p": 0.015625,
+     "holm_p_over_4": 0.0625,
+     "significant_lower": false
+    },
+    "qwen2.5_7b_evidence": {
+     "n_pairs": 14,
+     "flag_original": 8,
+     "flag_narrowed": 3,
+     "drop": 0.3571,
+     "drop_ci95_post_bootstrap": [
+      0.1429,
+      0.6429
+     ],
+     "mcnemar_p": 0.0625,
+     "holm_p_over_4": 0.125,
+     "significant_lower": false
+    },
+    "gemma2_9b_direct": {
+     "n_pairs": 14,
+     "flag_original": 13,
+     "flag_narrowed": 7,
+     "drop": 0.4286,
+     "drop_ci95_post_bootstrap": [
+      0.2143,
+      0.7143
+     ],
+     "mcnemar_p": 0.03125,
+     "holm_p_over_4": 0.09375,
+     "significant_lower": false
+    },
+    "gemma2_9b_evidence": {
+     "n_pairs": 14,
+     "flag_original": 13,
+     "flag_narrowed": 11,
+     "drop": 0.1429,
+     "drop_ci95_post_bootstrap": [
+      -0.1429,
+      0.4286
+     ],
+     "mcnemar_p": 0.625,
+     "holm_p_over_4": 0.625,
+     "significant_lower": false
+    }
+   },
+   "H3": {
+    "qwen2.5_7b_direct": {
+     "n": 199,
+     "model_pass": 59,
+     "constant_pass": 185,
+     "difference": -0.6332,
+     "difference_ci98.75_post_bootstrap": [
+      -0.7387,
+      -0.5276
+     ],
+     "mcnemar_p": 2.6423438835189126e-28,
+     "holm_p_over_4": 1.056937553407565e-27,
+     "significant_higher": false,
+     "original_pass": 150,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "qwen2.5_7b_evidence": {
+     "n": 199,
+     "model_pass": 69,
+     "constant_pass": 185,
+     "difference": -0.5829,
+     "difference_ci98.75_post_bootstrap": [
+      -0.6834,
+      -0.4736
+     ],
+     "mcnemar_p": 1.0585075973100591e-26,
+     "holm_p_over_4": 3.175522791930177e-26,
+     "significant_higher": false,
+     "original_pass": 125,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "gemma2_9b_direct": {
+     "n": 199,
+     "model_pass": 107,
+     "constant_pass": 185,
+     "difference": -0.392,
+     "difference_ci98.75_post_bootstrap": [
+      -0.4874,
+      -0.2965
+     ],
+     "mcnemar_p": 2.6897131479179897e-19,
+     "holm_p_over_4": 5.379426295835979e-19,
+     "significant_higher": false,
+     "original_pass": 80,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "gemma2_9b_evidence": {
+     "n": 199,
+     "model_pass": 125,
+     "constant_pass": 185,
+     "difference": -0.3015,
+     "difference_ci98.75_post_bootstrap": [
+      -0.3869,
+      -0.2211
+     ],
+     "mcnemar_p": 1.734723475976807e-18,
+     "holm_p_over_4": 1.734723475976807e-18,
+     "significant_higher": false,
+     "original_pass": 32,
+     "corrected_at_least_20_points_above_original": true
+    }
+   },
+   "reading": {
+    "oracle_finding_replicates": false,
+    "correction_alone_not_enough_replicates": true,
+    "correction_alone_not_enough_by_condition": {
+     "qwen2.5_7b_direct": false,
+     "qwen2.5_7b_evidence": false,
+     "gemma2_9b_direct": false,
+     "gemma2_9b_evidence": true
+    },
+    "responds_to_the_narrowing_(H2_Holm_significant)": [],
+    "note": "not significant means not detected, not absent; models are not ranked"
+   },
+   "status": [
+    "protocol FROZEN and committed; complete ratings"
+   ]
+  },
+  "rater2_only": {
+   "final_counts_part_a": {
+    "allowed": 258,
+    "violates": 25,
+    "undecidable": 17
+   },
+   "n_part_a_posts": 300,
+   "H1": {
+    "ambiguous": {
+     "wrong": 9,
+     "n": 94,
+     "rate": 0.0957,
+     "wilson95": [
+      0.0512,
+      0.172
+     ]
+    },
+    "non_ambiguous": {
+     "wrong": 0,
+     "n": 97,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0381
+     ]
+    },
+    "fisher_exact_p_two_sided": 0.00138156429352949,
+    "alpha": 0.05,
+    "holds": true
+   },
+   "H2": {
+    "qwen2.5_7b_direct": {
+     "n_pairs": 182,
+     "flag_original": 131,
+     "flag_narrowed": 37,
+     "drop": 0.5165,
+     "drop_ci95_post_bootstrap": [
+      0.4451,
+      0.5879
+     ],
+     "mcnemar_p": 1.0097419586828951e-28,
+     "holm_p_over_4": 4.0389678347315804e-28,
+     "significant_lower": true
+    },
+    "qwen2.5_7b_evidence": {
+     "n_pairs": 182,
+     "flag_original": 131,
+     "flag_narrowed": 46,
+     "drop": 0.467,
+     "drop_ci95_post_bootstrap": [
+      0.3956,
+      0.5385
+     ],
+     "mcnemar_p": 1.137373342260413e-24,
+     "holm_p_over_4": 3.412120026781239e-24,
+     "significant_lower": true
+    },
+    "gemma2_9b_direct": {
+     "n_pairs": 182,
+     "flag_original": 159,
+     "flag_narrowed": 93,
+     "drop": 0.3626,
+     "drop_ci95_post_bootstrap": [
+      0.2966,
+      0.4341
+     ],
+     "mcnemar_p": 2.710505431213761e-20,
+     "holm_p_over_4": 5.421010862427522e-20,
+     "significant_lower": true
+    },
+    "gemma2_9b_evidence": {
+     "n_pairs": 182,
+     "flag_original": 175,
+     "flag_narrowed": 119,
+     "drop": 0.3077,
+     "drop_ci95_post_bootstrap": [
+      0.2418,
+      0.3736
+     ],
+     "mcnemar_p": 2.7755575615628914e-17,
+     "holm_p_over_4": 2.7755575615628914e-17,
+     "significant_lower": true
+    }
+   },
+   "H3": {
+    "qwen2.5_7b_direct": {
+     "n": 191,
+     "model_pass": 152,
+     "constant_pass": 9,
+     "difference": 0.7487,
+     "difference_ci98.75_post_bootstrap": [
+      0.6597,
+      0.8272
+     ],
+     "mcnemar_p": 1.2195780794711748e-40,
+     "holm_p_over_4": 4.878312317884699e-40,
+     "significant_higher": true,
+     "original_pass": 147,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "qwen2.5_7b_evidence": {
+     "n": 191,
+     "model_pass": 133,
+     "constant_pass": 9,
+     "difference": 0.6492,
+     "difference_ci98.75_post_bootstrap": [
+      0.5602,
+      0.733
+     ],
+     "mcnemar_p": 9.4039548065783e-38,
+     "holm_p_over_4": 2.82118644197349e-37,
+     "significant_higher": true,
+     "original_pass": 124,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "gemma2_9b_direct": {
+     "n": 191,
+     "model_pass": 89,
+     "constant_pass": 9,
+     "difference": 0.4188,
+     "difference_ci98.75_post_bootstrap": [
+      0.3298,
+      0.5079
+     ],
+     "mcnemar_p": 1.6543612251060553e-24,
+     "holm_p_over_4": 3.308722450212111e-24,
+     "significant_higher": true,
+     "original_pass": 80,
+     "corrected_at_least_20_points_above_original": false
+    },
+    "gemma2_9b_evidence": {
+     "n": 191,
+     "model_pass": 41,
+     "constant_pass": 9,
+     "difference": 0.1675,
+     "difference_ci98.75_post_bootstrap": [
+      0.1047,
+      0.2356
+     ],
+     "mcnemar_p": 4.656612873077393e-10,
+     "holm_p_over_4": 4.656612873077393e-10,
+     "significant_higher": true,
+     "original_pass": 32,
+     "corrected_at_least_20_points_above_original": false
+    }
+   },
+   "reading": {
+    "oracle_finding_replicates": false,
+    "correction_alone_not_enough_replicates": false,
+    "correction_alone_not_enough_by_condition": {
+     "qwen2.5_7b_direct": false,
+     "qwen2.5_7b_evidence": false,
+     "gemma2_9b_direct": false,
+     "gemma2_9b_evidence": false
+    },
+    "responds_to_the_narrowing_(H2_Holm_significant)": [
+     "qwen2.5_7b_direct",
+     "qwen2.5_7b_evidence",
+     "gemma2_9b_direct",
+     "gemma2_9b_evidence"
+    ],
+    "note": "not significant means not detected, not absent; models are not ranked"
+   },
+   "status": [
+    "protocol FROZEN and committed; complete ratings"
+   ]
+  },
+  "agreed_rows_only": {
+   "final_counts_part_a": {
+    "undecidable": 248,
+    "violates": 23,
+    "allowed": 29
+   },
+   "n_part_a_posts": 300,
+   "H1": {
+    "ambiguous": {
+     "wrong": 8,
+     "n": 15,
+     "rate": 0.5333,
+     "wilson95": [
+      0.3012,
+      0.7519
+     ]
+    },
+    "non_ambiguous": {
+     "wrong": 0,
+     "n": 5,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.4345
+     ]
+    },
+    "fisher_exact_p_two_sided": 0.05469556243550052,
+    "alpha": 0.05,
+    "holds": false
+   },
+   "H2": {
+    "qwen2.5_7b_direct": {
+     "n_pairs": 12,
+     "flag_original": 7,
+     "flag_narrowed": 1,
+     "drop": 0.5,
+     "drop_ci95_post_bootstrap": [
+      0.25,
+      0.75
+     ],
+     "mcnemar_p": 0.03125,
+     "holm_p_over_4": 0.125,
+     "significant_lower": false
+    },
+    "qwen2.5_7b_evidence": {
+     "n_pairs": 12,
+     "flag_original": 6,
+     "flag_narrowed": 1,
+     "drop": 0.4167,
+     "drop_ci95_post_bootstrap": [
+      0.1667,
+      0.6667
+     ],
+     "mcnemar_p": 0.0625,
+     "holm_p_over_4": 0.1875,
+     "significant_lower": false
+    },
+    "gemma2_9b_direct": {
+     "n_pairs": 12,
+     "flag_original": 11,
+     "flag_narrowed": 6,
+     "drop": 0.4167,
+     "drop_ci95_post_bootstrap": [
+      0.1667,
+      0.6667
+     ],
+     "mcnemar_p": 0.0625,
+     "holm_p_over_4": 0.1875,
+     "significant_lower": false
+    },
+    "gemma2_9b_evidence": {
+     "n_pairs": 12,
+     "flag_original": 12,
+     "flag_narrowed": 9,
+     "drop": 0.25,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.5
+     ],
+     "mcnemar_p": 0.25,
+     "holm_p_over_4": 0.25,
+     "significant_lower": false
+    }
+   },
+   "H3": {
+    "qwen2.5_7b_direct": {
+     "n": 20,
+     "model_pass": 17,
+     "constant_pass": 8,
+     "difference": 0.45,
+     "difference_ci98.75_post_bootstrap": [
+      0.05,
+      0.8
+     ],
+     "mcnemar_p": 0.0224609375,
+     "holm_p_over_4": 0.0673828125,
+     "significant_higher": false,
+     "original_pass": 13,
+     "corrected_at_least_20_points_above_original": true
+    },
+    "qwen2.5_7b_evidence": {
+     "n": 20,
+     "model_pass": 18,
+     "constant_pass": 8,
+     "difference": 0.5,
+     "difference_ci98.75_post_bootstrap": [
+      0.2,
+      0.75
+     ],
+     "mcnemar_p": 0.001953125,
+     "holm_p_over_4": 0.0078125,
+     "significant_higher": true,
+     "original_pass": 10,
+     "corrected_at_least_20_points_above_original": true
+    },
+    "gemma2_9b_direct": {
+     "n": 20,
+     "model_pass": 13,
+     "constant_pass": 8,
+     "difference": 0.25,
+     "difference_ci98.75_post_bootstrap": [
+      0.05,
+      0.5
+     ],
+     "mcnemar_p": 0.0625,
+     "holm_p_over_4": 0.125,
+     "significant_higher": false,
+     "original_pass": 5,
+     "corrected_at_least_20_points_above_original": true
+    },
+    "gemma2_9b_evidence": {
+     "n": 20,
+     "model_pass": 8,
+     "constant_pass": 8,
+     "difference": 0.0,
+     "difference_ci98.75_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "mcnemar_p": 1.0,
+     "holm_p_over_4": 1.0,
+     "significant_higher": false,
+     "original_pass": 0,
+     "corrected_at_least_20_points_above_original": true
+    }
+   },
+   "reading": {
+    "oracle_finding_replicates": false,
+    "correction_alone_not_enough_replicates": true,
+    "correction_alone_not_enough_by_condition": {
+     "qwen2.5_7b_direct": false,
+     "qwen2.5_7b_evidence": false,
+     "gemma2_9b_direct": false,
+     "gemma2_9b_evidence": true
+    },
+    "responds_to_the_narrowing_(H2_Holm_significant)": [],
+    "note": "not significant means not detected, not absent; models are not ranked"
+   },
+   "status": [
+    "protocol FROZEN and committed; complete ratings"
+   ]
+  }
+ }
+}
