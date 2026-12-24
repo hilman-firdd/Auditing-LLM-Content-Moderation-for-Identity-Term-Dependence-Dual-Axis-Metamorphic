@@ -1,0 +1,22 @@
+{
+ "attempt": 1,
+ "n": 30,
+ "percent_agreement": 0.8333,
+ "gwet_ac1": 0.7728,
+ "cohen_kappa": 0.6894,
+ "thresholds": {
+  "percent_agreement": 0.8,
+  "gwet_ac1": 0.6
+ },
+ "passed": true,
+ "workbook_sha1": {
+  "rater1": "0ebb17b0c02fdddb543ff2f92ad773a8070c71ba",
+  "rater2": "253541477a0421cdd536eaf9f0392ab21e17b317"
+ },
+ "prior_participation_round1": {
+  "rater1": "Ya",
+  "rater2": "Ya"
+ },
+ "differing_rows": 5,
+ "next": "continue to the main rating (build)"
+}
