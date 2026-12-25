@@ -15,6 +15,11 @@
 # Timing: logs/queue_times.tsv gets one line per finished condition (start, end, seconds, items done, items/s).
 set -e
 cd "$(dirname "$0")"
+# An unknown mode must not fall through to the old ablation queue below (it would run the wrong work and end with exit 0). No argument = that old queue.
+case "${1:-}" in
+  ""|main|e1cf_v2|e1cf_full|r2_replication) ;;
+  *) echo "run_queue.sh: unknown mode '$1' (known: main e1cf_v2 e1cf_full r2_replication; no argument = the old ablation queue). Nothing was run." >&2; exit 2 ;;
+esac
 . ./run_common.sh
 MIN_BATT=${MIN_BATT:-8}
 check_python; check_ollama; check_models qwen2.5:7b llama3.1:8b gemma2:9b
