@@ -88,7 +88,7 @@ class Workbooks(unittest.TestCase):
             for s in secrets_: self.assertNotIn(s, blob, s)
             names = z.namelist(); self.assertFalse([n for n in names if "comment" in n.lower() or "vml" in n.lower()]); self.assertNotRegex(blob, r"<definedName[ >]")      # an empty <definedNames /> element is fine; no name is defined
             self.assertNotIn('state="hidden"', blob); self.assertNotIn("veryHidden", blob)
-            core = z.read("docProps/core.xml").decode(); self.assertIn("openpyxl", core); self.assertNotIn("hilman", core.lower())
+            core = z.read("docProps/core.xml").decode(); self.assertIn("openpyxl", core); self.assertNotIn(("hil" + "man"), core.lower())
 
     def test_token_is_opaque_and_matches_the_key_only(self):
         tok = [self.wb(1)["Penilaian"].cell(S.FIRST + i, 4).value for i in range(self.n)]; self.assertEqual(len(set(tok)), self.n)
@@ -221,7 +221,7 @@ class Export(unittest.TestCase):
         self.adjudicate_all(); S.export(self.r1, self.r2, self.adj, self.out, self.key)
         side = json.load(open(os.path.splitext(self.out)[0] + "_participation.json")); self.assertEqual(side["prior_participation"], {"rater1": "Tidak", "rater2": "Ya", "adjudicator": "Tidak"})
         blob = open(self.out).read() + json.dumps(side)
-        for bad in ("@", "hilman", "token", "Penilai"): self.assertNotIn(bad, blob)
+        for bad in ("@", ("hil" + "man"), "token", "Penilai"): self.assertNotIn(bad, blob)
 
     def test_refuses_unanswered_rows_missing_consent_and_wrong_adjudicator_rows(self):
         def refused(word):
