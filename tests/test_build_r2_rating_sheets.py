@@ -134,6 +134,7 @@ class Workbooks(unittest.TestCase):
 
     def test_private_files_and_ignore_rules(self):
         self.assertTrue(os.path.exists(os.path.join(self.p, "secret.txt"))); self.assertEqual(len(open(os.path.join(self.p, "secret.txt")).read().strip()), 32)
+        if subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True).returncode != 0: self.skipTest("no git repository (reviewer archive)")
         for f in ("results/r2_replication/private/key.csv", "results/r2_replication/private/secret.txt", "results/r2_replication/materials/rater1.xlsx", "results/r2_replication/materials/adjudicator.xlsx"):
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", f]).returncode, 0, f)
         self.assertNotEqual(subprocess.run(["git", "check-ignore", "-q", "build_r2_rating_sheets.py"]).returncode, 0)

@@ -106,6 +106,7 @@ class Safety(unittest.TestCase):
         import build_r2_rating_sheets as B1
         self.assertNotEqual(S.PRIV, f"{B1.D}/private"); self.assertTrue(S.PRIV.startswith(f"{B1.D}/private/")); self.assertTrue(S.R2.startswith(B1.D + "/round2"))
         import subprocess
+        if subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True).returncode != 0: self.skipTest("no git repository (reviewer archive)")
         for f in (f"{S.PRIV}/secret.txt", f"{S.PRIV}/key.csv", f"{S.PRIV}/calibration1_key.csv", f"{S.MAT}/rater1.xlsx", f"{S.MAT}/adjudicator.xlsx", f"{S.MAT}/calibration1_rater1.xlsx", f"{S.MAT}/calibration1_differences.csv"):
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", f]).returncode, 0, f)
         for f in (S.LOCK, f"{S.R2}/calibration_attempt1.json", f"{S.R2}/ratings_final_round2.csv", f"{S.R2}/analysis_round2.json"):

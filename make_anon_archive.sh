@@ -5,7 +5,7 @@ set -e
 REPO=$(cd "$1" && pwd); OUT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); T=$(mktemp -d); D="$T/archive"; mkdir "$D"
 git -C "$REPO" archive HEAD | tar -x -C "$D"                 # tanpa .git, jadi riwayat commit tidak ikut
 cd "$D"
-rm -rf backup_* adjudication_open results/human_eval_e1cf private \
+rm -rf backup_* adjudication_open results/human_eval_e1cf private fig \
        paper/JSC_* paper/ACI_* paper_private paper/revisi_* logs make_anon_archive.sh                        # naskah lama, foto penulis, cadangan, bahan anotasi yang belum selesai
 python3 - <<'P'
 # bersihkan metadata Excel (pembuat, penyunting terakhir, alamat folder) dan nama penulis di README; isi sel tidak diubah
