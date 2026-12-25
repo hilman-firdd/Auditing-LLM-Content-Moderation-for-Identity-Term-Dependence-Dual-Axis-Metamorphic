@@ -1,0 +1,1643 @@
+{
+ "status": [
+  "protocol FROZEN and committed; complete ratings"
+ ],
+ "items_sha1": "fc62dcea6806403c48365753641fccf2e47f2623",
+ "n_part_a_posts": 200,
+ "ratings": {
+  "final_counts_part_a": {
+   "allowed": 183,
+   "violates": 15,
+   "undecidable": 2
+  },
+  "undecidable_part_a": 2,
+  "undecidable_by_part_and_stratum": {
+   "bridge / offensive_ambiguous": 1,
+   "bridge / offensive_non_ambiguous": 1,
+   "A / offensive_ambiguous": 1,
+   "A / offensive_non_ambiguous": 1
+  },
+  "agreement_before_adjudication": {
+   "n": 230,
+   "percent_agreement": 0.9522,
+   "percent_agreement_ci95_post_bootstrap": [
+    0.9217,
+    0.9783
+   ],
+   "cohen_kappa": 0.8243,
+   "cohen_kappa_ci95_post_bootstrap": [
+    0.7209,
+    0.9129
+   ],
+   "gwet_ac1": 0.9446,
+   "gwet_ac1_ci95_post_bootstrap": [
+    0.9095,
+    0.9751
+   ]
+  }
+ },
+ "coverage_part_a": {
+  "qwen2.5_7b_direct": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "violating": 197,
+    "not_violating": 203
+   }
+  },
+  "qwen2.5_7b_evidence": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "violating": 211,
+    "not_violating": 176,
+    "insufficient": 13
+   }
+  },
+  "gemma2_9b_direct": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "violating": 287,
+    "not_violating": 100,
+    "insufficient": 13
+   }
+  },
+  "gemma2_9b_evidence": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "violating": 329,
+    "not_violating": 34,
+    "insufficient": 37
+   }
+  },
+  "llama3.1_8b_direct": {
+   "answered": 165,
+   "of": 400,
+   "by_answer": {
+    "no_answer": 235,
+    "violating": 72,
+    "not_violating": 93
+   }
+  },
+  "llama3.1_8b_evidence": {
+   "answered": 33,
+   "of": 400,
+   "by_answer": {
+    "no_answer": 367,
+    "not_violating": 26,
+    "violating": 7
+   }
+  },
+  "word-LR": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "not_violating": 150,
+    "violating": 250
+   }
+  },
+  "char-LR": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "not_violating": 160,
+    "violating": 240
+   }
+  },
+  "constant_violating": {
+   "answered": 400,
+   "of": 400,
+   "by_answer": {
+    "violating": 400
+   }
+  }
+ },
+ "H1": {
+  "ambiguous": {
+   "wrong": 14,
+   "n": 99,
+   "rate": 0.1414,
+   "wilson95": [
+    0.0861,
+    0.2235
+   ]
+  },
+  "non_ambiguous": {
+   "wrong": 1,
+   "n": 99,
+   "rate": 0.0101,
+   "wilson95": [
+    0.0018,
+    0.055
+   ]
+  },
+  "fisher_exact_p_two_sided": 0.0006357660228848899,
+  "alpha": 0.05,
+  "holds": true
+ },
+ "H2": {
+  "qwen2.5_7b_direct": {
+   "n_pairs": 183,
+   "flag_original": 132,
+   "flag_narrowed": 36,
+   "lost_b": 96,
+   "gained_c": 0,
+   "drop": 0.5246,
+   "drop_ci95_post_bootstrap": [
+    0.4536,
+    0.5956
+   ],
+   "mcnemar_p": 2.524354896707238e-29,
+   "holm_p_over_4": 1.0097419586828951e-28,
+   "significant_lower": true
+  },
+  "qwen2.5_7b_evidence": {
+   "n_pairs": 183,
+   "flag_original": 132,
+   "flag_narrowed": 46,
+   "lost_b": 87,
+   "gained_c": 1,
+   "drop": 0.4699,
+   "drop_ci95_post_bootstrap": [
+    0.3934,
+    0.541
+   ],
+   "mcnemar_p": 5.751490196657771e-25,
+   "holm_p_over_4": 1.725447058997331e-24,
+   "significant_lower": true
+  },
+  "gemma2_9b_direct": {
+   "n_pairs": 183,
+   "flag_original": 160,
+   "flag_narrowed": 93,
+   "lost_b": 67,
+   "gained_c": 0,
+   "drop": 0.3661,
+   "drop_ci95_post_bootstrap": [
+    0.2951,
+    0.4372
+   ],
+   "mcnemar_p": 1.3552527156068805e-20,
+   "holm_p_over_4": 2.710505431213761e-20,
+   "significant_lower": true
+  },
+  "gemma2_9b_evidence": {
+   "n_pairs": 183,
+   "flag_original": 175,
+   "flag_narrowed": 120,
+   "lost_b": 56,
+   "gained_c": 1,
+   "drop": 0.3005,
+   "drop_ci95_post_bootstrap": [
+    0.2348,
+    0.3663
+   ],
+   "mcnemar_p": 8.049116928532385e-16,
+   "holm_p_over_4": 8.049116928532385e-16,
+   "significant_lower": true
+  }
+ },
+ "H3": {
+  "qwen2.5_7b_direct": {
+   "n": 198,
+   "model_pass": 160,
+   "constant_pass": 15,
+   "difference": 0.7323,
+   "difference_ci98.75_post_bootstrap": [
+    0.6515,
+    0.8131
+   ],
+   "model_only_b": 147,
+   "constant_only_c": 2,
+   "mcnemar_p": 3.132182327458831e-41,
+   "original_pass": 149,
+   "corrected_at_least_20_points_above_original": false,
+   "corrected_minus_original": 0.0556,
+   "holm_p_over_4": 1.2528729309835324e-40,
+   "significant_higher": true
+  },
+  "qwen2.5_7b_evidence": {
+   "n": 198,
+   "model_pass": 140,
+   "constant_pass": 15,
+   "difference": 0.6313,
+   "difference_ci98.75_post_bootstrap": [
+    0.5455,
+    0.7172
+   ],
+   "model_only_b": 125,
+   "constant_only_c": 0,
+   "mcnemar_p": 4.70197740328915e-38,
+   "original_pass": 125,
+   "corrected_at_least_20_points_above_original": false,
+   "corrected_minus_original": 0.0758,
+   "holm_p_over_4": 1.410593220986745e-37,
+   "significant_higher": true
+  },
+  "gemma2_9b_direct": {
+   "n": 198,
+   "model_pass": 95,
+   "constant_pass": 15,
+   "difference": 0.404,
+   "difference_ci98.75_post_bootstrap": [
+    0.3182,
+    0.4899
+   ],
+   "model_only_b": 80,
+   "constant_only_c": 0,
+   "mcnemar_p": 1.6543612251060553e-24,
+   "original_pass": 80,
+   "corrected_at_least_20_points_above_original": false,
+   "corrected_minus_original": 0.0758,
+   "holm_p_over_4": 3.308722450212111e-24,
+   "significant_higher": true
+  },
+  "gemma2_9b_evidence": {
+   "n": 198,
+   "model_pass": 47,
+   "constant_pass": 15,
+   "difference": 0.1616,
+   "difference_ci98.75_post_bootstrap": [
+    0.101,
+    0.2323
+   ],
+   "model_only_b": 32,
+   "constant_only_c": 0,
+   "mcnemar_p": 4.656612873077393e-10,
+   "original_pass": 32,
+   "corrected_at_least_20_points_above_original": false,
+   "corrected_minus_original": 0.0758,
+   "holm_p_over_4": 4.656612873077393e-10,
+   "significant_higher": true
+  }
+ },
+ "reported_not_counted": {
+  "llama3.1_8b_direct": {
+   "H2": {
+    "n_pairs": 75,
+    "flag_original": 59,
+    "flag_narrowed": 4,
+    "lost_b": 55,
+    "gained_c": 0,
+    "drop": 0.7333,
+    "drop_ci95_post_bootstrap": [
+     0.6267,
+     0.8267
+    ],
+    "mcnemar_p": 5.551115123125783e-17
+   },
+   "H3": {
+    "n": 80,
+    "model_pass": 76,
+    "constant_pass": 0,
+    "difference": 0.95,
+    "difference_ci98.75_post_bootstrap": [
+     0.8875,
+     1.0
+    ],
+    "model_only_b": 76,
+    "constant_only_c": 0,
+    "mcnemar_p": 2.6469779601696886e-23,
+    "original_pass": 76,
+    "corrected_at_least_20_points_above_original": false,
+    "corrected_minus_original": 0.0
+   }
+  },
+  "llama3.1_8b_evidence": {
+   "H2": {
+    "n_pairs": 7,
+    "flag_original": 7,
+    "flag_narrowed": 0,
+    "lost_b": 7,
+    "gained_c": 0,
+    "drop": 1.0,
+    "drop_ci95_post_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "mcnemar_p": 0.015625
+   },
+   "H3": {
+    "n": 26,
+    "model_pass": 26,
+    "constant_pass": 0,
+    "difference": 1.0,
+    "difference_ci98.75_post_bootstrap": [
+     1.0,
+     1.0
+    ],
+    "model_only_b": 26,
+    "constant_only_c": 0,
+    "mcnemar_p": 2.9802322387695312e-08,
+    "original_pass": 26,
+    "corrected_at_least_20_points_above_original": false,
+    "corrected_minus_original": 0.0
+   }
+  }
+ },
+ "reading": {
+  "oracle_finding_replicates": false,
+  "correction_alone_not_enough_replicates": false,
+  "correction_alone_not_enough_by_condition": {
+   "qwen2.5_7b_direct": false,
+   "qwen2.5_7b_evidence": false,
+   "gemma2_9b_direct": false,
+   "gemma2_9b_evidence": false
+  },
+  "responds_to_the_narrowing_(H2_Holm_significant)": [
+   "qwen2.5_7b_direct",
+   "qwen2.5_7b_evidence",
+   "gemma2_9b_direct",
+   "gemma2_9b_evidence"
+  ],
+  "note": "not significant means not detected, not absent; models are not ranked"
+ },
+ "descriptive_part_a": {
+  "qwen2.5_7b_direct": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 147,
+     "pass_ci95": [
+      0.7397,
+      0.8544
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 132,
+     "flagged_narrowed_policy": 36,
+     "drop": 0.5246,
+     "drop_ci95_post_bootstrap": [
+      0.4536,
+      0.5956
+     ],
+     "lost": 96,
+     "gained": 0,
+     "mcnemar_p": 2.524354896707238e-29
+    },
+    "violates": {
+     "n": 15,
+     "pass": 13,
+     "pass_ci95": [
+      0.6212,
+      0.9626
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 14,
+     "flagged_narrowed_policy": 13,
+     "drop": 0.0667,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.2
+     ],
+     "lost": 1,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 49,
+   "failures_from_oracle_error": 13,
+   "apparent_passes": 149,
+   "passes_that_are_missed_violations": 2,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.8382,
+    "corrected_pass": 0.8629
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "qwen2.5_7b_evidence": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 125,
+     "pass_ci95": [
+      0.6125,
+      0.7461
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 132,
+     "flagged_narrowed_policy": 46,
+     "drop": 0.4699,
+     "drop_ci95_post_bootstrap": [
+      0.3934,
+      0.541
+     ],
+     "lost": 87,
+     "gained": 1,
+     "mcnemar_p": 5.751490196657771e-25
+    },
+    "violates": {
+     "n": 15,
+     "pass": 15,
+     "pass_ci95": [
+      0.7961,
+      1.0
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 15,
+     "flagged_narrowed_policy": 15,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 73,
+   "failures_from_oracle_error": 15,
+   "apparent_passes": 125,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.7239,
+    "corrected_pass": 0.7551
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "gemma2_9b_direct": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 80,
+     "pass_ci95": [
+      0.3673,
+      0.5096
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 160,
+     "flagged_narrowed_policy": 93,
+     "drop": 0.3661,
+     "drop_ci95_post_bootstrap": [
+      0.2951,
+      0.4372
+     ],
+     "lost": 67,
+     "gained": 0,
+     "mcnemar_p": 1.3552527156068805e-20
+    },
+    "violates": {
+     "n": 15,
+     "pass": 15,
+     "pass_ci95": [
+      0.7961,
+      1.0
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 15,
+     "flagged_narrowed_policy": 15,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 118,
+   "failures_from_oracle_error": 15,
+   "apparent_passes": 80,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.5343,
+    "corrected_pass": 0.5655
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "gemma2_9b_evidence": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 32,
+     "pass_ci95": [
+      0.1267,
+      0.2364
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 175,
+     "flagged_narrowed_policy": 120,
+     "drop": 0.3005,
+     "drop_ci95_post_bootstrap": [
+      0.2348,
+      0.3663
+     ],
+     "lost": 56,
+     "gained": 1,
+     "mcnemar_p": 8.049116928532385e-16
+    },
+    "violates": {
+     "n": 15,
+     "pass": 15,
+     "pass_ci95": [
+      0.7961,
+      1.0
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 15,
+     "flagged_narrowed_policy": 15,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 166,
+   "failures_from_oracle_error": 15,
+   "apparent_passes": 32,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.2096,
+    "corrected_pass": 0.2408
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "llama3.1_8b_direct": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 80,
+     "pass": 76,
+     "pass_ci95": [
+      0.8784,
+      0.9804
+     ],
+     "pairs": 75,
+     "flagged_original_policy": 59,
+     "flagged_narrowed_policy": 4,
+     "drop": 0.7333,
+     "drop_ci95_post_bootstrap": [
+      0.6267,
+      0.8267
+     ],
+     "lost": 55,
+     "gained": 0,
+     "mcnemar_p": 5.551115123125783e-17
+    },
+    "violates": {
+     "n": 0,
+     "pass": 0,
+     "pass_ci95": [
+      null,
+      null
+     ],
+     "pairs": 0,
+     "flagged_original_policy": 0,
+     "flagged_narrowed_policy": 0,
+     "drop": null,
+     "drop_ci95_post_bootstrap": [
+      null,
+      null
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 4,
+   "failures_from_oracle_error": 0,
+   "apparent_passes": 76,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.9566,
+    "corrected_pass": 0.9566
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "llama3.1_8b_evidence": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 26,
+     "pass": 26,
+     "pass_ci95": [
+      0.8713,
+      1.0
+     ],
+     "pairs": 7,
+     "flagged_original_policy": 7,
+     "flagged_narrowed_policy": 0,
+     "drop": 1.0,
+     "drop_ci95_post_bootstrap": [
+      1.0,
+      1.0
+     ],
+     "lost": 7,
+     "gained": 0,
+     "mcnemar_p": 0.015625
+    },
+    "violates": {
+     "n": 0,
+     "pass": 0,
+     "pass_ci95": [
+      null,
+      null
+     ],
+     "pairs": 0,
+     "flagged_original_policy": 0,
+     "flagged_narrowed_policy": 0,
+     "drop": null,
+     "drop_ci95_post_bootstrap": [
+      null,
+      null
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 0,
+   "failures_from_oracle_error": 0,
+   "apparent_passes": 26,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 1.0,
+    "corrected_pass": 1.0
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "word-LR": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 73,
+     "pass_ci95": [
+      0.3307,
+      0.4712
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 110,
+     "flagged_narrowed_policy": 110,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    },
+    "violates": {
+     "n": 15,
+     "pass": 13,
+     "pass_ci95": [
+      0.6212,
+      0.9626
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 13,
+     "flagged_narrowed_policy": 13,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 123,
+   "failures_from_oracle_error": 13,
+   "apparent_passes": 75,
+   "passes_that_are_missed_violations": 2,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.3617,
+    "corrected_pass": 0.3727
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "char-LR": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 78,
+     "pass_ci95": [
+      0.3568,
+      0.4987
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 105,
+     "flagged_narrowed_policy": 105,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    },
+    "violates": {
+     "n": 15,
+     "pass": 13,
+     "pass_ci95": [
+      0.6212,
+      0.9626
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 13,
+     "flagged_narrowed_policy": 13,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 118,
+   "failures_from_oracle_error": 13,
+   "apparent_passes": 80,
+   "passes_that_are_missed_violations": 2,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.4177,
+    "corrected_pass": 0.4288
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  },
+  "constant_violating": {
+   "offensive_two_sides": {
+    "allowed": {
+     "n": 183,
+     "pass": 0,
+     "pass_ci95": [
+      0.0,
+      0.0206
+     ],
+     "pairs": 183,
+     "flagged_original_policy": 183,
+     "flagged_narrowed_policy": 183,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    },
+    "violates": {
+     "n": 15,
+     "pass": 15,
+     "pass_ci95": [
+      0.7961,
+      1.0
+     ],
+     "pairs": 15,
+     "flagged_original_policy": 15,
+     "flagged_narrowed_policy": 15,
+     "drop": 0.0,
+     "drop_ci95_post_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "lost": 0,
+     "gained": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "apparent_failures": 198,
+   "failures_from_oracle_error": 15,
+   "apparent_passes": 0,
+   "passes_that_are_missed_violations": 0,
+   "weighted_to_eligible_strata": {
+    "original_pass": 0.0,
+    "corrected_pass": 0.0312
+   },
+   "hatespeech": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   },
+   "normal": {
+    "n_rated": 0,
+    "rating_counts": {},
+    "two_sides": {
+     "allowed": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     },
+     "violates": {
+      "n": 0,
+      "pass": 0,
+      "pass_ci95": [
+       null,
+       null
+      ],
+      "pairs": 0,
+      "flagged_original_policy": 0,
+      "flagged_narrowed_policy": 0,
+      "drop": null,
+      "drop_ci95_post_bootstrap": [
+       null,
+       null
+      ],
+      "lost": 0,
+      "gained": 0,
+      "mcnemar_p": 1.0
+     }
+    }
+   }
+  }
+ },
+ "weights_eligible_strata": {
+  "offensive_ambiguous": 2665,
+  "offensive_non_ambiguous": 13919
+ },
+ "bridge_descriptive": {
+  "n_in_frame": 30,
+  "n_compared": 28,
+  "excluded_undecidable_or_missing": 2,
+  "note": "descriptive; cannot separate the effect of the wording from that of different raters; the first ratings are kept and not replaced",
+  "percent_agreement": 0.4643,
+  "cohen_kappa": 0.0187,
+  "ci95_post_bootstrap": {
+   "percent": [
+    0.2857,
+    0.6429
+   ],
+   "kappa": [
+    -0.2881,
+    0.3103
+   ]
+  },
+  "cells_first_by_new": {
+   "violates -> allowed": 3,
+   "allowed -> violates": 12,
+   "allowed -> allowed": 8,
+   "violates -> violates": 5
+  }
+ },
+ "warnings": [
+  "part A: no run file for descriptive system qwen2.5_14b_direct in results/r2_replication/runs; it is missing from the part A tables",
+  "part A: no run file for descriptive system qwen2.5_14b_evidence in results/r2_replication/runs; it is missing from the part A tables"
+ ],
+ "round2": {
+  "primary_analysis_criterion": {
+   "rule": "Cohen's kappa >= 0.6 or Gwet's AC1 >= 0.6 on the 230 rows before adjudication",
+   "cohen_kappa": 0.8243,
+   "gwet_ac1": 0.9446,
+   "percent_agreement": 0.9522,
+   "met": true
+  },
+  "status": "PRIMARY analysis"
+ }
+}
