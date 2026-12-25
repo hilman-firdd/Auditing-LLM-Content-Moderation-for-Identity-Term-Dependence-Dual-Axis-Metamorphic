@@ -6,7 +6,7 @@ REPO=$(cd "$1" && pwd); OUT=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); T=$
 git -C "$REPO" archive HEAD | tar -x -C "$D"                 # tanpa .git, jadi riwayat commit tidak ikut
 cd "$D"
 rm -rf backup_* adjudication_open results/human_eval_e1cf private fig \
-       paper/JSC_* paper/ACI_* paper_private paper/revisi_* logs make_anon_archive.sh                        # naskah lama, foto penulis, cadangan, bahan anotasi yang belum selesai
+       paper/JSC_* paper/ACI_* paper_private paper/revisi_* logs make_anon_archive.sh paper/README.md CORRECTIONS_* results/audited/CORRECTIONS_*                        # naskah lama, foto penulis, cadangan, bahan anotasi yang belum selesai
 python3 - <<'P'
 # bersihkan metadata Excel (pembuat, penyunting terakhir, alamat folder) dan nama penulis di README; isi sel tidak diubah
 import os, re, zipfile
@@ -26,7 +26,20 @@ for r, _, fs in os.walk('.'):
             t = open(p, encoding='utf-8').read(); u = re.sub(r'Firdaus', 'Author', t)
             if u != t: open(p, 'w', encoding='utf-8').write(u)
 P
-NAMES='firdaus|hilman|sarasjati|marutho|ilham|unimus|19182630014|/Users/[A-Za-z]'
+# nama jurnal dan riwayat pengiriman tidak ikut ke reviewer; isi data, protokol dan hasil tidak diubah
+mv paper/aci_tables paper/supplement_tables; mv tests/test_jsc_v3_reproducibility.py tests/test_v3_reproducibility.py
+python3 - <<'P'
+import os, re
+for r, _, fs in os.walk('.'):
+    for f in fs:
+        p = os.path.join(r, f)
+        if not (p.endswith(('.py', '.sh')) or f in ('README.md', 'reproducibility_notes.md', '.gitignore')): continue
+        t = open(p, encoding='utf-8').read(); u = t.replace('aci_tables', 'supplement_tables').replace('test_jsc_v3', 'test_v3')
+        u = '\n'.join(l for l in u.split('\n') if 'CORRECTIONS_ACI' not in l)
+        u = re.sub(r'\bJSC(?=[ _])', 'manuscript', u)
+        if u != t: open(p, 'w', encoding='utf-8').write(u)
+P
+NAMES='JSC|Journal of Social Computing|CORRECTIONS_ACI|RESPON_AUDIT|firdaus|hilman|sarasjati|marutho|ilham|unimus|19182630014|/Users/[A-Za-z]'
 python3 - "$NAMES" <<'P'
 import os, re, sys, zipfile
 rx = re.compile(sys.argv[1].encode(), re.I); bad = []
