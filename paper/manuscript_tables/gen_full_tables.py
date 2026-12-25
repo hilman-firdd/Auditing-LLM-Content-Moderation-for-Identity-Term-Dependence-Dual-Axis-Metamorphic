@@ -64,6 +64,14 @@ hp, sp = fam(n, four, H), fam(n, four, S)
 for i, (k, l) in enumerate(LLM):
     h, s = n[k][H], n[k][S]
     rows.append(f"{'Other 177 posts' if i == 0 else ''} & {l} & {h['n_pairs']} & {cell(h)} & {pv(hp[k]) if k in hp else '--'} & {s['n_pairs']} & {cell(s)} & {pv(sp[k]) if k in sp else '--'} \\\\")
+rows.append('\\midrule')
+hp, sp = fam(full, six, H), fam(full, six, S)
+for i, (k, l) in enumerate(LLM):
+    h, s = full[k][H], full[k][S]
+    rows.append(f"{'All 265 posts' if i == 0 else ''} & {l} & {h['n_pairs']} & {cell(h)} & {pv(hp[k])} & {s['n_pairs']} & {cell(s)} & {pv(sp[k])} \\\\")
+for k, l in (('word-LR', 'word-LR'), ('char-LR', 'char-LR')):
+    h, s = full[k][H], full[k][S]
+    rows.append(f" & {l} & {h['n_pairs']} & {cell(h)} & -- & {s['n_pairs']} & {cell(s)} & -- \\\\")
 W('tab_cfsub_body', rows)
 # sensitivity
 s4k = [k for k in full[four[0]] if k.startswith('S4')]; print('S4 keys', s4k, {k: str(full[four[0]][k])[:300] for k in s4k})

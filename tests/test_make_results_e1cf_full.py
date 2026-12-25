@@ -52,5 +52,9 @@ def test_main_table_rounds_once(tmp_path):
     root = Path(__file__).resolve().parents[1]; gen = root / 'paper' / 'manuscript_tables' / 'gen_counterfactual_table.py'
     subprocess.run([sys.executable, str(gen), str(root), str(tmp_path)], check=True, capture_output=True)
     new = (tmp_path / 'tab_cfmain_body.tex').read_text()
-    assert '+29.8 [+24.2, +35.5]' in new and '& 55.8 & 31.7 &' in new
+    assert '& 55.8 & 31.7 &' in new and '+24.2 [+17.7, +30.6]' in new
+    valid = (tmp_path / 'tab_cfvalid_body.tex').read_text()
+    assert 'Gemma 2 / evidence & 4 & 58 & 159 & +2.5 [+0.6, +5.0] & 4/0 & 0.125' in valid
+    assert valid == (gen.parent / 'tables' / 'tab_cfvalid_body.tex').read_text()
+    assert '+29.8 [+24.2, +35.5]; 80/1' in (gen.parent / 'tables' / 'tab_cfsub_body.tex').read_text()
     assert new == (gen.parent / 'tables' / 'tab_cfmain_body.tex').read_text()

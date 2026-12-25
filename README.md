@@ -41,10 +41,10 @@ Generators are in `paper/`. They read result files; no number is typed by hand.
 | Script | Tables |
 |---|---|
 | `paper/gen_tables.py` | coverage, oracle validity, E1, policy tests |
-| `paper/manuscript_tables/gen_counterfactual_table.py` | main counterfactual table: H1 with abstention as not flagged, valid pairs, lost flags, S1 |
-| `paper/manuscript_tables/gen_full_tables.py` | counterfactual by sample, transitions, sensitivity, and the figure |
+| `paper/manuscript_tables/gen_counterfactual_table.py` | the two main counterfactual tables: H1 with abstention as not flagged; lost flags and H1 on valid pairs |
+| `paper/manuscript_tables/gen_full_tables.py` | counterfactual by sample (with S1), transitions, sensitivity, and the figure |
 | `paper/manuscript_tables/gen_audit_tables.py`, `gen_v4_tables.py` | supplementary tables, E2, I3 |
-| `paper/manuscript_tables/gen_replication_tables.py` | R2 on both datasets; both ratings of the replication |
+| `paper/manuscript_tables/gen_replication_tables.py` | R2 on both datasets; causes of the apparent failures on ambiguous posts; both ratings of the replication |
 
 ## Human ratings
 Raters are not named. Instructions and answers are in Indonesian and the posts are in English: *Ya / Tidak* = yes / no; *Melanggar / Tidak melanggar / Tidak bisa menilai* = violates / does not violate / cannot tell.

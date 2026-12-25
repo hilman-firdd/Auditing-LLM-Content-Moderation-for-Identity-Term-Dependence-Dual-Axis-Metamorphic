@@ -1,4 +1,5 @@
-"""Two table bodies: R2 on both datasets (tab_twoside6_body.tex) and both ratings of the replication (tab_repl_body.tex).
+"""Three table bodies: R2 on both datasets (tab_twoside6_body.tex), causes of the apparent failures on ambiguous posts
+   (tab_causes_body.tex), and both ratings of the replication (tab_repl_body.tex).
    python3 paper/manuscript_tables/gen_replication_tables.py . [out_dir]"""
 import json, sys, math
 def wil(k,n,z=1.959963984540054):
@@ -20,6 +21,12 @@ for n,k in (('Qwen2.5 / direct','qwen2.5_7b_direct'),('Qwen2.5 / evidence','qwen
     rows.append(f"{n} & {f(a['pass'],183)} & {a['flagged_original_policy']} to {a['flagged_narrowed_policy']} & {f(v['pass'],15)} & {v['flagged_original_policy']} to {v['flagged_narrowed_policy']} & {e['failures_from_oracle_error']} of {e['apparent_failures']} & {e['passes_that_are_missed_violations']} of {e['apparent_passes']} \\\\")
 E=' & '*6
 (OUT/'tab_twoside6_body.tex').write_text('\\textit{HateXplain (39 allowed, 48 forbidden)}'+E+'\\\\\n'+old+'\n\\midrule\n\\textit{Davidson et al. (183 allowed, 15 forbidden)}'+E+'\\\\\n'+'\n'.join(rows)+'\n')
+H=json.load(open(sys.argv[1]+'/results/audited/r2_two_sided.json'))['systems']; X2=L('round2/extras_round2.json'); O=X2['oracle_error_ambiguous']['davidson_part_a']
+c=H['Constant: always violating']['ambiguous']; pc=lambda k,n: f"{k} of {n} ({100*k/n:.1f})"
+rows=[f"Expected verdict wrong & {pc(c['failures_from_oracle_error'],c['n_answered'])} & {pc(O['wrong'],O['n'])} \\\\"]   # the constant fails exactly where the original verdict is not_violating
+for n,k in (('Qwen2.5 / direct','qwen2.5_7b_direct'),('Qwen2.5 / evidence','qwen2.5_7b_evidence'),('Gemma 2 / direct','gemma2_9b_direct'),('Gemma 2 / evidence','gemma2_9b_evidence')):
+    a,b=H[n]['ambiguous'],X2['ambiguous_part_a'][k]; rows.append(f"{n} & {pc(a['failures_from_oracle_error'],a['apparent_failures'])} & {pc(b['failures_from_oracle_error'],b['apparent_failures'])} \\\\")
+rows.insert(1,'\\midrule'); (OUT/'tab_causes_body.tex').write_text('\n'.join(rows)+'\n')
 yn=lambda b:'yes' if b else 'no'; out=[]
 def row(n,h,r):
     a,b=h['ambiguous'],h['non_ambiguous']; w=wil(a['wrong'],a['n']); p=h['fisher_exact_p_two_sided']
