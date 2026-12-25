@@ -2815,23 +2815,22 @@
   "n_compared": 26,
   "excluded_undecidable_or_missing": 4,
   "note": "descriptive; cannot separate the effect of the wording from that of different raters; the first ratings are kept and not replaced",
-  "percent_agreement": 0.6154,
-  "cohen_kappa": 0.2529,
+  "percent_agreement": 0.8846,
+  "cohen_kappa": 0.7636,
   "ci95_post_bootstrap": {
    "percent": [
-    0.4231,
-    0.8077
+    0.7683,
+    1.0
    ],
    "kappa": [
-    -0.0894,
-    0.5861
+    0.4902,
+    1.0
    ]
   },
   "cells_first_by_new": {
-   "violates -> allowed": 2,
-   "allowed -> violates": 8,
-   "allowed -> allowed": 10,
-   "violates -> violates": 6
+   "violates -> allowed": 3,
+   "violates -> violates": 14,
+   "allowed -> allowed": 9
   }
  },
  "warnings": [

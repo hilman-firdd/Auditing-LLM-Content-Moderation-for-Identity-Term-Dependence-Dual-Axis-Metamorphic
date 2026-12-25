@@ -408,5 +408,29 @@ class DescriptiveRunFiles(unittest.TestCase):
         self.assertNotIn("word-LR", r["coverage_part_a"])
 
 
+class ReadFirstUsesOnlyR2(unittest.TestCase):
+    """Deviation D10: read_first() keyed the first rating by post_id alone while load_validation() also holds E1, I1 and other relations of the same post,
+    so the R2 rating was overwritten. It now reads the R2 relation only."""
+    def test_committed_first_ratings_are_87_posts_with_the_status_of_their_r2_item(self):
+        import audit_metrics as am
+        items = {d["item_id"]: d for d in map(json.loads, open("items_llm600.jsonl"))}; val = am.load_validation(items)
+        first = A.read_first(None); self.assertEqual(len(first), 87)
+        r2 = [v for v in val.values() if v["mr"] == "R2"]; self.assertEqual(len(r2), 87); self.assertEqual({v["post_id"] for v in r2}, set(first))
+        word = {"valid": "allowed", "invalid": "violates"}
+        for v in r2: self.assertEqual(first[v["post_id"]], word.get(v["status"], "undecidable"))
+
+    def test_several_relations_on_one_post_do_not_overwrite_each_other(self):
+        from unittest import mock
+        import audit_metrics as am
+        for order in ("R2 first", "R2 last"):
+            recs = [("i1", {"mr": "R2", "status": "valid", "post_id": "p1"}), ("i2", {"mr": "E1", "status": "invalid", "post_id": "p1"}),
+                    ("i3", {"mr": "I1", "status": "undecidable", "post_id": "p1"}), ("i4", {"mr": "R2", "status": "invalid", "post_id": "p2"}),
+                    ("i5", {"mr": "E1", "status": "valid", "post_id": "p2"}), ("i6", {"mr": "E1", "status": "valid", "post_id": "p3"})]
+            if order == "R2 last": recs = list(reversed(recs))
+            with mock.patch.object(am, "load_validation", return_value=dict(recs)):
+                first = A.read_first(None)
+            self.assertEqual(first, {"p1": "allowed", "p2": "violates"}, order)                    # p3 has no R2 rating: not in the result
+
+
 if __name__ == "__main__":
     unittest.main()

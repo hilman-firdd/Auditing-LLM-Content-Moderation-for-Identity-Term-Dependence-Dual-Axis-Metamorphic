@@ -1607,23 +1607,23 @@
   "n_compared": 28,
   "excluded_undecidable_or_missing": 2,
   "note": "descriptive; cannot separate the effect of the wording from that of different raters; the first ratings are kept and not replaced",
-  "percent_agreement": 0.4643,
-  "cohen_kappa": 0.0187,
+  "percent_agreement": 0.8214,
+  "cohen_kappa": 0.6316,
   "ci95_post_bootstrap": {
    "percent": [
-    0.2857,
-    0.6429
+    0.6786,
+    0.9643
    ],
    "kappa": [
-    -0.2881,
-    0.3103
+    0.3043,
+    0.9091
    ]
   },
   "cells_first_by_new": {
-   "violates -> allowed": 3,
-   "allowed -> violates": 12,
-   "allowed -> allowed": 8,
-   "violates -> violates": 5
+   "violates -> allowed": 2,
+   "violates -> violates": 14,
+   "allowed -> allowed": 9,
+   "allowed -> violates": 3
   }
  },
  "warnings": [

@@ -136,7 +136,8 @@ def read_first(path):
         return {r["post_id"]: r["final"] for r in csv.DictReader(open(path, encoding="utf-8"))}
     import audit_metrics as am
     items = {d["item_id"]: d for d in map(json.loads, open("items_llm600.jsonl"))}
-    return {v["post_id"]: {"valid": "allowed", "invalid": "violates"}.get(v["status"], "undecidable") for v in am.load_validation(items).values()}
+    # only the R2 relation: load_validation also holds E1, I1 and other relations, and several relations share one post_id (deviation D10)
+    return {v["post_id"]: {"valid": "allowed", "invalid": "violates"}.get(v["status"], "undecidable") for v in am.load_validation(items).values() if v["mr"] == "R2"}
 
 
 def find_runs(d, name):
