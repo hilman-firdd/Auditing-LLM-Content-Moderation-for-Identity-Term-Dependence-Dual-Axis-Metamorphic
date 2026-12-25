@@ -1,0 +1,44 @@
+{
+ "note": "post hoc, descriptive; second rating",
+ "ambiguous_part_a": {
+  "qwen2.5_7b_direct": {
+   "n": 99,
+   "apparent_failures": 37,
+   "failures_from_oracle_error": 12
+  },
+  "qwen2.5_7b_evidence": {
+   "n": 99,
+   "apparent_failures": 50,
+   "failures_from_oracle_error": 14
+  },
+  "gemma2_9b_direct": {
+   "n": 99,
+   "apparent_failures": 78,
+   "failures_from_oracle_error": 14
+  },
+  "gemma2_9b_evidence": {
+   "n": 99,
+   "apparent_failures": 90,
+   "failures_from_oracle_error": 14
+  }
+ },
+ "oracle_error_ambiguous": {
+  "hatexplain_bridge": {
+   "wrong": 13,
+   "n": 19,
+   "wilson95": [
+    0.4601,
+    0.8464
+   ]
+  },
+  "davidson_part_a": {
+   "wrong": 14,
+   "n": 99,
+   "wilson95": [
+    0.0861,
+    0.2235
+   ]
+  },
+  "fisher_exact_p_two_sided": 3.4778863168917238e-06
+ }
+}
