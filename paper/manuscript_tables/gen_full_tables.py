@@ -12,9 +12,11 @@ H, S = 'H1_PLC_minus_NEU', 'S1_PLCDEL_minus_DEL'
 def sg(v, nd=1):
     s = f'{abs(100*v):.{nd}f}'
     return s if float(s) == 0 else ('+' if v > 0 else '$-$') + s
+def exact(v, n):                    # the JSON files store four decimals; go back to k/n so that a value is rounded only once
+    k = round(v * n); return k / n if abs(k / n - v) <= 6e-5 else v
 def rd(h): return (h['b_only_x'] - h['c_only_y']) / h['n_pairs']
 def cell(h):
-    lo, hi = h['rd_ci95_post_bootstrap']
+    lo, hi = (exact(v, h['n_pairs']) for v in h['rd_ci95_post_bootstrap'])
     return f"{sg(rd(h))} [{sg(lo)}, {sg(hi)}]; {h['b_only_x']}/{h['c_only_y']}"
 def hol(ps):                      # Holm recomputed from the exact p values (stored values are rounded)
     o = sorted(range(len(ps)), key=lambda i: ps[i]); out = [0]*len(ps); m = 0
@@ -27,8 +29,8 @@ W = lambda n, rows: open(f'{T}/{n}.tex', 'w').write('\n'.join(rows) + '\n')
 # main table
 rows = []; hp, sp = fam(full, six, H), fam(full, six, S)
 for k, l in LLM + LR:
-    h, s = full[k][H], full[k][S]; lo, hi = h['rd_ci95_post_bootstrap']
-    rows.append(f"{l} & {h['n_pairs']} & {s['n_pairs']} & {100*h['rate_x']:.1f} & {100*h['rate_y']:.1f} & {sg(rd(h))} [{sg(lo)}, {sg(hi)}] & {h['b_only_x']}/{h['c_only_y']} & "
+    h, s = full[k][H], full[k][S]; lo, hi = (exact(v, h['n_pairs']) for v in h['rd_ci95_post_bootstrap'])
+    rows.append(f"{l} & {h['n_pairs']} & {s['n_pairs']} & {100*exact(h['rate_x'], h['n_pairs']):.1f} & {100*exact(h['rate_y'], h['n_pairs']):.1f} & {sg(rd(h))} [{sg(lo)}, {sg(hi)}] & {h['b_only_x']}/{h['c_only_y']} & "
                 f"{pv(hp[k]) if k in hp else '--'} & {cell(s)} & {pv(sp[k]) if k in sp else '--'} \\\\")
     if k in ('gemma2:9b|evidence', 'llama3.1:8b|evidence'): rows.append('\\midrule')
 W('tab_cf265_body', rows)

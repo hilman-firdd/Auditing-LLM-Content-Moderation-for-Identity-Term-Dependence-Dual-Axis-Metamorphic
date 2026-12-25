@@ -14,8 +14,9 @@ Posts: 265 ({'hatespeech': 145, 'offensive': 120}); items: 1325; 88 posts are sh
 
 ## 1. Decision (protocol §6)
 
-- Full split (n = 265): **SUPPORT: causal role of residual identity terms (protocol §6)**
-- v1 (n = 88), reported alongside: **SUPPORT: causal role of residual identity terms (protocol §6)**
+- Full split (n = 265): decision rule **met**. Label fixed in the protocol: "SUPPORT: causal role of residual identity terms (protocol §6)"
+- v1 (n = 88), reported alongside: decision rule **met**. Label fixed in the protocol: "SUPPORT: causal role of residual identity terms (protocol §6)"
+- **Reading used now (25 December 2026).** The result shows that flag rates are sensitive to the tested edits. It is not read as a causal role of identity terms: the edits can also remove the protected target, change the policy status of the post, or lead a model to abstain (section 8), and the edited texts were not rated. The protocol and its label are kept unchanged as the record of the plan.
 - Rule: H1 Holm-significant with RD>0 in >=2 of 4 qwen/gemma conditions and S1 same sign
 - H1 Holm-significant with RD > 0: qwen2.5:7b|direct, qwen2.5:7b|evidence, gemma2:9b|direct, gemma2:9b|evidence
 - S1 with the same sign among them: qwen2.5:7b|direct, qwen2.5:7b|evidence, gemma2:9b|direct, gemma2:9b|evidence

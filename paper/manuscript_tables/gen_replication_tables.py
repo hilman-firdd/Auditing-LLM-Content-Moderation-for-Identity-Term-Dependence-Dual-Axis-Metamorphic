@@ -1,5 +1,5 @@
 """Two table bodies: R2 on both datasets (tab_twoside6_body.tex) and both ratings of the replication (tab_repl_body.tex).
-   python3 paper/aci_tables/gen_replication_tables.py . [out_dir]"""
+   python3 paper/manuscript_tables/gen_replication_tables.py . [out_dir]"""
 import json, sys, math
 def wil(k,n,z=1.959963984540054):
     p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d; h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d; return c-h,c+h

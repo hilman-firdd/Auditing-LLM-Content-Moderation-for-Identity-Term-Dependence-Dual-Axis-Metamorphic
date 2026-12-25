@@ -101,7 +101,7 @@ for l in old:
     if l.startswith('\\midrule'): rows.append(l); continue
     k, f, lab = S[j]; j += 1; c = [x.strip() for x in l.rstrip('\\ ').split('&')]; assert c[0] == lab, (c[0], lab)
     a, b = ps[k, 'offensive_ambiguous'], ps[k, 'offensive_control']
-    fr = lambda v, n: f"{round(float(v)*int(n))}/{n} ({100*float(v):.1f})"
+    fr = lambda v, n: f"{round(float(v)*int(n))}/{n} ({100*round(float(v)*int(n))/int(n):.1f})"
     for v, n in ((a['B_validated_original_oracle'], a['B_n']), (a['C_validated_corrected_oracle'], a['B_n']), (b['C_validated_corrected_oracle'], b['B_n'])):
         assert abs(round(float(v)*int(n))/int(n) - float(v)) < 6e-5, (k, v, n)
     if 'LR' in k: r1 = '--'

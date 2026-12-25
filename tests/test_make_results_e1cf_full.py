@@ -18,6 +18,9 @@ class MakeResults(unittest.TestCase):
     def test_deterministic(self):
         self.assertEqual(self.txt, open(self.o2).read())
 
+    def test_report_separates_the_protocol_label_from_the_reading(self):
+        self.assertIn("Label fixed in the protocol", self.txt); self.assertIn("not read as a causal role of identity terms", self.txt); self.assertNotIn("**SUPPORT", self.txt)
+
     def test_decision_label_is_the_json_one(self):
         self.assertIn(self.A["decision"]["verdict"], self.txt)
 
@@ -40,3 +43,14 @@ class MakeResults(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_main_table_rounds_once(tmp_path):
+    """64/265 is stored as 0.2415; it must be printed as 24.2, not 24.1 (rounding a rounded value)."""
+    import subprocess, sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]; gen = root / 'paper' / 'manuscript_tables' / 'gen_counterfactual_table.py'
+    subprocess.run([sys.executable, str(gen), str(root), str(tmp_path)], check=True, capture_output=True)
+    new = (tmp_path / 'tab_cfmain_body.tex').read_text()
+    assert '+29.8 [+24.2, +35.5]' in new and '& 55.8 & 31.7 &' in new
+    assert new == (gen.parent / 'tables' / 'tab_cfmain_body.tex').read_text()

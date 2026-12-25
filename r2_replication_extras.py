@@ -1,7 +1,8 @@
 """Post hoc, descriptive counts that the manuscript quotes and analysis_round2.json does not hold. Reads only, writes one JSON.
    python3 r2_replication_extras.py
 1. Second dataset, ambiguous posts only: apparent failures under the original expected verdict (anything but not_violating) and how many are oracle errors.
-2. Oracle error among ambiguous posts, second rating: bridge (HateXplain) against part A (Davidson et al.), Fisher exact test."""
+2. Oracle error among ambiguous posts, second rating: bridge (HateXplain) against part A (Davidson et al.), Fisher exact test.
+3. Second rating: rows by type of agreement, rows left undecided. Agreement of the two raters on the same 230 rows in both ratings."""
 import csv, json, math
 from pathlib import Path
 from scipy.stats import fisher_exact
@@ -21,6 +22,16 @@ def failures(verdicts, final):
     bad = [p for p in final if verdicts[p] != 'not_violating']
     return {'n': len(final), 'apparent_failures': len(bad), 'failures_from_oracle_error': sum(final[p] == 'violates' for p in bad)}
 
+def accounting(rows):
+    """rows: (rater1, rater2) answers. Definite agreement, joint "cannot tell", different answers."""
+    joint = sum(a == b == 'Tidak bisa menilai' for a, b in rows); same = sum(a == b for a, b in rows)
+    return {'n': len(rows), 'same_answer': same, 'definite_agreement': same - joint, 'both_cannot_tell': joint, 'different_answers': len(rows) - same}
+
+def kappa(rows):
+    n = len(rows); po = sum(a == b for a, b in rows) / n
+    pe = sum(sum(a == k for a, _ in rows) * sum(b == k for _, b in rows) for k in ANSWER) / n ** 2
+    return round((po - pe) / (1 - pe), 4)
+
 def main():
     post = {i['item_id']: i['post_id'] for f in (D / 'items_r2_replication.jsonl', R / 'items_llm600.jsonl') for i in jsonl(f) if i['mr'] == 'R2'}
     frame = {post[f['item_id']]: (f['part'], f['stratum']) for f in jsonl(D / 'round2' / 'rating_frame_round2.jsonl')}
@@ -35,6 +46,11 @@ def main():
     out['oracle_error_ambiguous'] = {'hatexplain_bridge': {'wrong': k['bridge'], 'n': len(bridge), 'wilson95': wilson(k['bridge'], len(bridge))},
         'davidson_part_a': {'wrong': k['part_a'], 'n': len(new), 'wilson95': wilson(k['part_a'], len(new))},
         'fisher_exact_p_two_sided': float(fisher_exact([[k['bridge'], len(bridge) - k['bridge']], [k['part_a'], len(new) - k['part_a']]])[1])}
+    second = list(csv.DictReader(open(D / 'round2' / 'ratings_final_round2.csv', encoding='utf-8'))); first = {r['post_id']: r for r in csv.DictReader(open(D / 'ratings_final.csv', encoding='utf-8'))}
+    s2 = [(r['rater1'], r['rater2']) for r in second]; s1 = [(first[r['post_id']]['rater1'], first[r['post_id']]['rater2']) for r in second]
+    out['second_rating_rows'] = {**accounting(s2), 'adjudicated': sum(bool(r['adjudicator']) for r in second),
+        'undecided_after_adjudication': {n: sum(final[p] == 'undecidable' for p in final if frame[p][0] == k) for n, k in (('davidson_part_a', 'A'), ('hatexplain_bridge', 'bridge'))}}
+    out['agreement_on_the_same_230_rows'] = {'first_rating': {**accounting(s1), 'cohen_kappa': kappa(s1)}, 'second_rating': {**accounting(s2), 'cohen_kappa': kappa(s2)}}
     (D / 'round2' / 'extras_round2.json').write_text(json.dumps(out, indent=1) + '\n', encoding='utf-8'); print(json.dumps(out, indent=1))
 
 if __name__ == '__main__': main()

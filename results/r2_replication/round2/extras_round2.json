@@ -40,5 +40,35 @@
    ]
   },
   "fisher_exact_p_two_sided": 3.4778863168917238e-06
+ },
+ "second_rating_rows": {
+  "n": 230,
+  "same_answer": 219,
+  "definite_agreement": 211,
+  "both_cannot_tell": 8,
+  "different_answers": 11,
+  "adjudicated": 19,
+  "undecided_after_adjudication": {
+   "davidson_part_a": 2,
+   "hatexplain_bridge": 2
+  }
+ },
+ "agreement_on_the_same_230_rows": {
+  "first_rating": {
+   "n": 230,
+   "same_answer": 34,
+   "definite_agreement": 34,
+   "both_cannot_tell": 0,
+   "different_answers": 196,
+   "cohen_kappa": -0.0041
+  },
+  "second_rating": {
+   "n": 230,
+   "same_answer": 219,
+   "definite_agreement": 211,
+   "both_cannot_tell": 8,
+   "different_answers": 11,
+   "cohen_kappa": 0.8243
+  }
  }
 }

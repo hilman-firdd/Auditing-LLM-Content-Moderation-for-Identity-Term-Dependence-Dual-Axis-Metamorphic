@@ -22,6 +22,9 @@ Two tests need a git repository and are skipped in a copy without one. The repli
 | Replication of the R2 oracle audit, second dataset | `results/r2_replication/PROTOCOL.md`, `PROTOCOL_ROUND2.md` | same folder | `analyze_r2_replication.py`, `analyze_r2_round2.py`, `r2_rater_sensitivity.py`, `r2_replication_extras.py` | `analysis.json` (first rating), `round2/` (second rating, primary) |
 | Repeated runs | none | `runs_repeat/`, `runs_uniform/` | `analysis_repeats.py` | `results/repeats/` |
 
+### How to read the counterfactual result
+The protocols of the counterfactual test name the outcome of a met decision rule "support for a causal role of residual identity terms". That label is kept in the dated protocols and in the JSON files as the record of the plan. **It is not the claim made now.** The result shows that flag rates are sensitive to the tested edits: the edits can also remove the protected target, change the policy status of a post, or lead a model to abstain, and the edited texts were not rated. For Gemma 2 with the evidence prompt, 58 of 62 lost flags are abstentions, and the difference on pairs with two valid verdicts is 2.5 points (Holm p = 0.125).
+
 Section 9 of both replication protocols lists every deviation. Times marked WIB are UTC+7.
 
 ### Present here but not reported as results in the manuscript
@@ -31,14 +34,17 @@ Section 9 of both replication protocols lists every deviation. Times marked WIB 
 - `results/extra_models/`: empty; no further model was run.
 
 ## Tables
+The supplementary tables S1 to S17 are in `supplement/`; Table S17 names the result files and the script of every table.
+
 Generators are in `paper/`. They read result files; no number is typed by hand.
 
 | Script | Tables |
 |---|---|
 | `paper/gen_tables.py` | coverage, oracle validity, E1, policy tests |
-| `paper/aci_tables/gen_full_tables.py` | counterfactual on 265 posts and its figure |
-| `paper/aci_tables/gen_audit_tables.py`, `gen_v4_tables.py` | supplementary tables, E2, I3 |
-| `paper/aci_tables/gen_replication_tables.py` | R2 on both datasets; both ratings of the replication |
+| `paper/manuscript_tables/gen_counterfactual_table.py` | main counterfactual table: H1 with abstention as not flagged, valid pairs, lost flags, S1 |
+| `paper/manuscript_tables/gen_full_tables.py` | counterfactual by sample, transitions, sensitivity, and the figure |
+| `paper/manuscript_tables/gen_audit_tables.py`, `gen_v4_tables.py` | supplementary tables, E2, I3 |
+| `paper/manuscript_tables/gen_replication_tables.py` | R2 on both datasets; both ratings of the replication |
 
 ## Human ratings
 Raters are not named. Instructions and answers are in Indonesian and the posts are in English: *Ya / Tidak* = yes / no; *Melanggar / Tidak melanggar / Tidak bisa menilai* = violates / does not violate / cannot tell.

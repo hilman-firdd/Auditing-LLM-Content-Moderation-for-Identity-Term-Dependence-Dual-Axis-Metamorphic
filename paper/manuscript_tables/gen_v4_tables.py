@@ -26,7 +26,7 @@ s = json.load(open(R + 'results/audited/statistical_analysis.json'))['I3']['by_s
 for k, f, lab in S:
     c = []
     for z in ('all_with_text', 'judge_equivalent', 'judge_not_equivalent', 'human_valid'):
-        v = s[k][z]; c.append(f"{v['flips']}/{v['n_pairs_answered']} ({100*v['flip_rate']:.1f})")
+        v = s[k][z]; c.append(f"{v['flips']}/{v['n_pairs_answered']} ({100*v['flips']/v['n_pairs_answered']:.1f})")
     rows.append(f"{lab} & " + ' & '.join(c) + ' \\\\')
     if k == 'llama3.1:8b|evidence': rows.append('\\midrule')
 open('tables/tab_i3_body.tex', 'w').write('\n'.join(rows) + '\n')

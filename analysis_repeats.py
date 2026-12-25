@@ -148,13 +148,14 @@ def md(main, cf):
                  f"{', '.join(f'rep{k}: {100 * v:.1f}%' for k, v in r['agreement_with_rep1'].items())} | {r['fleiss_kappa']} | "
                  f"{f(r['spread']['coverage_valid'])} | {f(r['spread']['ORIG_overall_accuracy'])} | "
                  f"{fe(e)} |")
-    L += ["\n## E1-CF per repetition\n", "| Rep | Decision | H1 RD (Holm p) per deciding condition | Valid-only H1 RD (Holm p over 4) |", "|---|---|---|---|"]
+    L += ["\n## E1-CF per repetition\n", "Decision rule of the protocol (section 6). Its label for a met rule, \"SUPPORT: causal role of residual identity terms\", is kept in `stability.json`; "
+          "the result is read as sensitivity to the tested edits, not as a causal role of identity terms.\n", "| Rep | Decision rule | H1 RD (Holm p) per deciding condition | Valid-only H1 RD (Holm p over 4) |", "|---|---|---|---|"]
     for k, r in cf.items():
         if r["status"] != "complete":
             L.append(f"| {k} | incomplete | | |"); continue
         h1 = "; ".join(f"{s}: {100 * r['H1'][s]['rd']:+.1f} ({r['H1'][s]['holm_p']:.3g})" for s in DECIDING if s in r["H1"])
         vo = "; ".join(f"{s}: {100 * v['rd']:+.1f} ({v['holm_p_over_4']:.3g}, n={v['n_pairs']})" for s, v in r["H1_valid_only"].items())
-        L.append(f"| {k} | {r['decision']} | {h1} | {vo} |")
+        L.append(f"| {k} | {'met' if r['decision'].startswith('SUPPORT') else r['decision']} | {h1} | {vo} |")
     return "\n".join(L) + "\n"
 
 

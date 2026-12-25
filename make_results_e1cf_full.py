@@ -8,6 +8,9 @@ analysis.json. Nothing is typed by hand and nothing is recomputed here. Run:
 import argparse, hashlib, json, os, subprocess
 from decimal import Decimal, ROUND_HALF_UP
 
+READING = ("**Reading used now (25 December 2026).** The result shows that flag rates are sensitive to the tested edits. It is not read as a causal role of identity terms: "
+           "the edits can also remove the protected target, change the policy status of the post, or lead a model to abstain (section 8), and the edited texts were not rated. "
+           "The protocol and its label are kept unchanged as the record of the plan.")
 LLM_DECIDING = ("qwen2.5:7b|direct", "qwen2.5:7b|evidence", "gemma2:9b|direct", "gemma2:9b|evidence")
 
 
@@ -78,8 +81,9 @@ def render(d, v1d):
     L += ["", f"Posts: {A['n_posts']} ({B['labels']}); items: {B['items']}; {E['n_posts_in_v1']} posts are shared with v1; "
           f"items SHA-1 in build_summary: `{B['items_sha1']}`.", ""]
 
-    L += ["## 1. Decision (protocol §6)", "", f"- Full split (n = {A['n_posts']}): **{A['decision']['verdict']}**",
-          f"- v1 (n = {V1['n_posts']}), reported alongside: **{V1['decision']['verdict']}**",
+    L += ["## 1. Decision (protocol §6)", "", f"- Full split (n = {A['n_posts']}): decision rule **{'met' if A['decision']['verdict'].startswith('SUPPORT') else 'not met'}**. Label fixed in the protocol: \"{A['decision']['verdict']}\"",
+          f"- v1 (n = {V1['n_posts']}), reported alongside: decision rule **{'met' if V1['decision']['verdict'].startswith('SUPPORT') else 'not met'}**. Label fixed in the protocol: \"{V1['decision']['verdict']}\"",
+          f"- {READING}",
           f"- Rule: {A['decision']['rule']}",
           f"- H1 Holm-significant with RD > 0: {', '.join(A['decision']['holm_significant_positive']) or 'none'}",
           f"- S1 with the same sign among them: {', '.join(A['decision']['with_S1_same_sign']) or 'none'}",

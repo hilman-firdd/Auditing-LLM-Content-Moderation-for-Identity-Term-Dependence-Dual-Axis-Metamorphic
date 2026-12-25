@@ -27,14 +27,14 @@ for r, _, fs in os.walk('.'):
             if u != t: open(p, 'w', encoding='utf-8').write(u)
 P
 # nama jurnal dan riwayat pengiriman tidak ikut ke reviewer; isi data, protokol dan hasil tidak diubah
-mv paper/aci_tables paper/supplement_tables; mv tests/test_jsc_v3_reproducibility.py tests/test_v3_reproducibility.py
+mv tests/test_jsc_v3_reproducibility.py tests/test_v3_reproducibility.py
 python3 - <<'P'
 import os, re
 for r, _, fs in os.walk('.'):
     for f in fs:
         p = os.path.join(r, f)
         if not (p.endswith(('.py', '.sh')) or f in ('README.md', 'reproducibility_notes.md', '.gitignore')): continue
-        t = open(p, encoding='utf-8').read(); u = t.replace('aci_tables', 'supplement_tables').replace('test_jsc_v3', 'test_v3')
+        t = open(p, encoding='utf-8').read(); u = t.replace('test_jsc_v3', 'test_v3')
         u = '\n'.join(l for l in u.split('\n') if 'CORRECTIONS_ACI' not in l)
         u = re.sub(r'\bJSC(?=[ _])', 'manuscript', u)
         if u != t: open(p, 'w', encoding='utf-8').write(u)

@@ -21,6 +21,8 @@ Counterfactual E1 (`results/e1_counterfactual/PROTOCOL.md`, 88 posts): placebo r
 
 Pre-specified decision-rule outcome: **SUPPORT: causal role of residual identity terms (protocol §6)**. llama3.1 is excluded from the decision (low coverage). The LR baselines show no identity-specific effect (`results/e1_counterfactual/RESULTS.md`). These findings show that the verdict **depends on the identity term**. They do not say whether the dependence is justified.
 
+Reading used now (25 December 2026): the label above is the one fixed in the protocol. The result is read as sensitivity to the tested edits, not as a causal role of identity terms; see `results/e1_counterfactual_full/RESULTS.md`, section 1.
+
 ## 2. Human annotation findings
 
 **Not evaluated.** No annotation files have been supplied. No human judgement has been simulated, imputed or assumed. Rater identities, qualifications, independence and adjudication are *not documented*.

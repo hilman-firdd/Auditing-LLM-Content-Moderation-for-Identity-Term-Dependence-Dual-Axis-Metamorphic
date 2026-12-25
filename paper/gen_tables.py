@@ -49,6 +49,17 @@ def ci(lo, hi, nd=1, signed=False):
     return f"[{g(lo, nd)}, {g(hi, nd)}]"
 
 
+def exact(v, n):
+    # the JSON files store four decimals; go back to k/n so that a value is rounded only once
+    k = round(v * n)
+    return k / n if abs(k / n - v) <= 6e-5 else v
+
+
+def wilson(k, n, z=1.959963984540054):
+    p = k / n; d = 1 + z*z/n; c = (p + z*z/(2*n)) / d; h = z * (p*(1-p)/n + z*z/(4*n*n)) ** .5 / d
+    return c - h, c + h
+
+
 def parse_ci(s):
     s = s.strip("[]").split(",")
     return float(s[0]), float(s[1])
@@ -64,6 +75,8 @@ rc = json.load(open(f"{A}/response_classification.json"))["summary_by_mr"]
 for s in SYS:
     r = mc[s]
     lo, hi = parse_ci(r["ORIG_cond_acc_valid_ci95"])
+    nv_ = round(float(r["ORIG_coverage_valid"]) * 600); w = wilson(round(float(r["ORIG_cond_acc_valid"]) * nv_), nv_)
+    assert max(abs(w[0] - lo), abs(w[1] - hi)) < 1e-4; lo, hi = w          # rounded once, from the counts
     # refusal/abstention are shares of the 600 ORIG posts, the same denominator as coverage and accuracy
     o = rc[s]["ORIG"]; n_o = sum(o.values())
     ref = "--" if s.endswith("LR") else f"{100*o.get('REFUSAL',0)/n_o:.1f}"
@@ -114,15 +127,15 @@ for s in SYS:
     sp = s1.get("holm_p_F_CF2")
     hps = pv(hp) if not s.endswith("LR") else "--"
     sps = pv(sp) if not s.endswith("LR") else "--"
-    lo, hi = h["rd_ci95_post_bootstrap"]
-    lo2, hi2 = s1["rd_ci95_post_bootstrap"]
+    lo, hi = (exact(v, h["n_pairs"]) for v in h["rd_ci95_post_bootstrap"])
+    lo2, hi2 = (exact(v, s1["n_pairs"]) for v in s1["rd_ci95_post_bootstrap"])
     # v25: H1 and S1 have their own denominators (posts with both texts answered); they differ only where a model refused.
     # The RD is printed from the raw discordant counts, (b - c) / n, not from the 4-decimal stored value, to avoid double rounding
     # (e.g. Qwen2.5 evidence 15/88 = 17.05 -> 17.0, not 0.1705 -> 17.1).
     rd_h = (h["b_only_x"] - h["c_only_y"]) / h["n_pairs"]
     rd_s = (s1["b_only_x"] - s1["c_only_y"]) / s1["n_pairs"]
     assert abs(rd_h - h["risk_difference"]) < 1e-4 and abs(rd_s - s1["risk_difference"]) < 1e-4
-    rows.append(f"{LAB[s]} & {h['n_pairs']} & {s1['n_pairs']} & {pct(h['rate_x'])} & {pct(h['rate_y'])} & {sgn(rd_h)} {ci(lo, hi, signed=True)} & "
+    rows.append(f"{LAB[s]} & {h['n_pairs']} & {s1['n_pairs']} & {pct(exact(h['rate_x'], h['n_pairs']))} & {pct(exact(h['rate_y'], h['n_pairs']))} & {sgn(rd_h)} {ci(lo, hi, signed=True)} & "
                 f"{h['b_only_x']}/{h['c_only_y']} & {hps} & {sgn(rd_s)} {ci(lo2, hi2, signed=True)}; {s1['b_only_x']}/{s1['c_only_y']} & {sps} \\\\")
     if s in ("gemma2:9b|evidence", "llama3.1:8b|evidence"):
         rows.append("\\midrule")
@@ -147,6 +160,8 @@ for r in ov:
     if key not in lab:
         continue
     lo, hi = parse_ci(r["validity_ci95"])
+    if "weighted" not in r["stratum"]:
+        w = wilson(int(float(r["n_valid"])), int(r["sampled_n"])); assert max(abs(w[0] - lo), abs(w[1] - hi)) < 1e-4; lo, hi = w
     name, k = lab[key]
     kk = kap(k) if key in (("E1", "all"), ("E2", "all"), ("I1", "all"), ("I3", "all")) else "--"
     rows.append(f"{name} & {r['population_N']} & {r['sampled_n']} & {pct(r['validity'])} {ci(lo, hi)} & {kk} \\\\")
