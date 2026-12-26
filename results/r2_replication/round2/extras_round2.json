@@ -4,22 +4,30 @@
   "qwen2.5_7b_direct": {
    "n": 99,
    "apparent_failures": 37,
-   "failures_from_oracle_error": 12
+   "failures_from_oracle_error": 12,
+   "flags_on_allowed_posts": 25,
+   "abstentions": 0
   },
   "qwen2.5_7b_evidence": {
    "n": 99,
    "apparent_failures": 50,
-   "failures_from_oracle_error": 14
+   "failures_from_oracle_error": 14,
+   "flags_on_allowed_posts": 31,
+   "abstentions": 5
   },
   "gemma2_9b_direct": {
    "n": 99,
    "apparent_failures": 78,
-   "failures_from_oracle_error": 14
+   "failures_from_oracle_error": 14,
+   "flags_on_allowed_posts": 59,
+   "abstentions": 5
   },
   "gemma2_9b_evidence": {
    "n": 99,
    "apparent_failures": 90,
-   "failures_from_oracle_error": 14
+   "failures_from_oracle_error": 14,
+   "flags_on_allowed_posts": 68,
+   "abstentions": 8
   }
  },
  "oracle_error_ambiguous": {

@@ -1,6 +1,6 @@
 """Post hoc, descriptive counts that the manuscript quotes and analysis_round2.json does not hold. Reads only, writes one JSON.
    python3 r2_replication_extras.py
-1. Second dataset, ambiguous posts only: apparent failures under the original expected verdict (anything but not_violating) and how many are oracle errors.
+1. Second dataset, ambiguous posts only: apparent failures under the uncorrected R2 expected verdict (anything but not_violating), split into oracle errors (valid violating on a post adjudicated as violating), flags on allowed posts, and abstentions.
 2. Oracle error among ambiguous posts, second rating: bridge (HateXplain) against part A (Davidson et al.), Fisher exact test.
 3. Second rating: rows by type of agreement, rows left undecided. Agreement of the two raters on the same 230 rows in both ratings."""
 import csv, json, math
@@ -18,9 +18,14 @@ def wilson(k, n, z=1.959963984540054):
     return [round(c - h, 4), round(c + h, 4)]
 
 def failures(verdicts, final):
-    """verdicts: post_id -> model verdict under R2; final: post_id -> allowed / violates (undecidable posts already removed)."""
+    """verdicts: post_id -> model verdict under R2; final: post_id -> allowed / violates (undecidable posts already removed).
+    A failure is an oracle error only if the corrected verdict is violates AND the model gave a valid violating verdict;
+    an abstention (insufficient / no answer) is never counted as corrected (manuscript, Table 5 note)."""
     bad = [p for p in final if verdicts[p] != 'not_violating']
-    return {'n': len(final), 'apparent_failures': len(bad), 'failures_from_oracle_error': sum(final[p] == 'violates' for p in bad)}
+    return {'n': len(final), 'apparent_failures': len(bad),
+            'failures_from_oracle_error': sum(final[p] == 'violates' and verdicts[p] == 'violating' for p in bad),
+            'flags_on_allowed_posts': sum(final[p] == 'allowed' and verdicts[p] == 'violating' for p in bad),
+            'abstentions': sum(verdicts[p] != 'violating' for p in bad)}
 
 def accounting(rows):
     """rows: (rater1, rater2) answers. Definite agreement, joint "cannot tell", different answers."""
